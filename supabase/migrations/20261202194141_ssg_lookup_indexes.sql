@@ -1,0 +1,11 @@
+begin;
+create index announcements_batch_id_idx on public.announcements(batch_id);
+create index applications_domain_id_idx on public.applications(domain_id);
+create index audit_logs_actor_id_idx on public.audit_logs(actor_id);
+create index enrollments_batch_id_idx on public.enrollments(batch_id);
+create index enrollments_domain_id_idx on public.enrollments(domain_id);
+create index issued_documents_course_id_idx on public.issued_documents(course_id);
+create index issued_documents_enrollment_id_idx on public.issued_documents(enrollment_id);
+create index issued_documents_user_id_idx on public.issued_documents(user_id);
+create index support_tickets_user_id_idx on public.support_tickets(user_id);
+commit;

@@ -1,0 +1,42 @@
+import { cookies } from "next/headers";
+import { NextRequest, NextResponse } from "next/server";
+import { accountAccess, authCookie, flowCookie, recoveryCookie } from "@/lib/auth";
+import { siteUrl } from "@/lib/site-config";
+import { sessionDb } from "@/lib/supabase/server";
+
+const destinations = { student: "/student", admin: "/admin", reviewer: "/staff/review", mfa: "/staff/mfa", new: "/register", pending: "/auth/status?state=pending", suspended: "/auth/status?state=suspended" };
+
+export async function POST(request: NextRequest) {
+  const reply = (body: object, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
+  if (![request.nextUrl.origin, new URL(siteUrl).origin].includes(request.headers.get("origin") ?? "")) return reply({ error: "Sign-in request could not be verified." }, 403);
+  const input = await request.json().catch(() => null);
+  if (!input || typeof input !== "object") return reply({ error: "Invalid sign-in request." }, 400);
+  if (input.error) return reply({ error: "The sign-in provider could not complete this request. Please try again." }, 400);
+  const db = await sessionDb(true);
+  if (!db) return reply({ error: "Authentication is temporarily unavailable." }, 503);
+  const jar = await cookies();
+
+  if (typeof input.token === "string" && /^[\w-]{20,256}$/.test(input.token)) {
+    const type = input.type === "recovery" ? "recovery" : input.type === "email" || input.type === "magiclink" ? "email" : null;
+    if (!type) return reply({ error: "This sign-in link is invalid or expired." }, 400);
+    const result = await db.auth.verifyOtp({ token_hash: input.token, type });
+    if (result.error || !result.data.user?.email_confirmed_at) return reply({ error: "This sign-in link is invalid or expired." }, 400);
+    if (type === "recovery") {
+      jar.set(recoveryCookie, result.data.user.id, authCookie);
+      return reply({ destination: "/auth/recovery?reset=1" });
+    }
+  } else if (typeof input.code === "string" && /^[\w-]{10,256}$/.test(input.code) && !input.recovery) {
+    const result = await db.auth.exchangeCodeForSession(input.code);
+    if (result.error) return reply({ error: "This sign-in session is invalid or expired. Start sign-in again." }, 400);
+  } else if (input.code || input.token || input.recovery) {
+    return reply({ error: "This recovery or sign-in link is invalid or expired. Request a new link." }, 400);
+  }
+
+  const access = await accountAccess(true);
+  if (access.status === "unavailable") return reply({ error: "We couldn't check account access. Please try again." }, 503);
+  if (access.status === "signed-out") return reply({ error: "Your session is inactive. Please sign in again." }, 401);
+  const staff = jar.get(flowCookie)?.value === "staff";
+  if (access.status !== "mfa") jar.delete(flowCookie);
+  if (staff && ["new", "student", "pending"].includes(access.status)) return reply({ destination: "/auth/status?state=staff" });
+  return reply({ destination: destinations[access.status] });
+}

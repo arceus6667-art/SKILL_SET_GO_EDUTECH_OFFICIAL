@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { ThemeProvider } from "next-themes";
+import { SiteFooter, SiteHeader } from "@/components/site-shell";
+import { description, name } from "@/lib/content";
+import { siteUrl } from "@/lib/site-config";
+import "@fontsource-variable/dm-sans/wght.css";
+import "@fontsource-variable/fraunces/wght.css";
+import "@fontsource-variable/fraunces/wght-italic.css";
+import "./globals.css";
+import "./gateway.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: { default: name + " | Learn. Build. Prove.", template: "%s | " + name },
+  description,
+  openGraph: { type: "website", locale: "en_IN", siteName: name, title: name, description, images: [{ url: "/logo.webp", width: 722, height: 720, alt: name }] },
+  twitter: { card: "summary", title: name, description, images: ["/logo.webp"] },
+  icons: { icon: "/logo.webp" },
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en-IN" suppressHydrationWarning>
+    <body>
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey="ssg-theme" disableTransitionOnChange>
+        <a href="#main" className="skip-link">Skip to main content</a>
+        <SiteHeader />
+        <main id="main" tabIndex={-1}>{children}</main>
+        <SiteFooter />
+      </ThemeProvider>
+    </body>
+  </html>;
+}
