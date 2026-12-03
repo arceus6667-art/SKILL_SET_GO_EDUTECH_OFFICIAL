@@ -8,7 +8,6 @@ import { gateway, sessionDb } from "@/lib/supabase/server";
 
 export type AuthState = { message: string; ok?: boolean };
 const genericFailure = "We couldn't sign you in. Check your details and try again.";
-const genericEmail = "If the account is eligible, an email will arrive shortly. Check your inbox and spam folder.";
 
 export async function signIn(mode: "google" | "password" | "magic" | "recovery", staff: boolean, _previous: AuthState, form: FormData): Promise<AuthState> {
   const db = await sessionDb(true);
@@ -27,10 +26,7 @@ export async function signIn(mode: "google" | "password" | "magic" | "recovery",
 
   const identity = String(form.get("identity") ?? "").trim().toLowerCase();
   if (mode === "magic" || mode === "recovery") {
-    if (!emailPattern.test(identity) || identity.length > 254) return { message: "Enter a valid email address." };
-    if (mode === "magic") await db.auth.signInWithOtp({ email: identity, options: { shouldCreateUser: false, emailRedirectTo: callback } });
-    else await db.auth.resetPasswordForEmail(identity, { redirectTo: callback });
-    return { message: genericEmail, ok: true };
+    return { message: "Email sign-in and recovery are paused. Use Google or your User ID and password." };
   }
 
   const password = String(form.get("password") ?? "");
@@ -44,6 +40,39 @@ export async function signIn(mode: "google" | "password" | "magic" | "recovery",
   }
   const { error } = await db.auth.signInWithPassword({ email, password });
   if (error) return { message: genericFailure };
+  redirect("/auth/callback");
+}
+
+export type StaffSetupState = AuthState & { factor?: string; setupKey?: string };
+
+export async function setupStaffMfa(previous: StaffSetupState, form: FormData): Promise<StaffSetupState> {
+  const db = await sessionDb(true);
+  if (!db || (await accountAccess(true)).status !== "mfa") return { message: "Staff verification is unavailable." };
+  if ((await gateway("auth")).status !== "ok") return { ...previous, message: "Wait a minute and try again." };
+  const [assurance, factors] = await Promise.all([db.auth.mfa.getAuthenticatorAssuranceLevel(), db.auth.mfa.listFactors()]);
+  if (assurance.error || factors.error || factors.data.all.some((factor) => factor.status === "verified")) {
+    return { message: "Sign in again to use your enrolled authenticator." };
+  }
+  const freshPassword = assurance.data.currentAuthenticationMethods.some((method) =>
+    typeof method !== "string" && method.method === "password" && Date.now() / 1000 - method.timestamp < 900);
+  if (!freshPassword) return { message: "Sign in again with your staff ID and password to set up an authenticator." };
+  if (!previous.factor || form.get("restart") === "yes") {
+    for (const factor of factors.data.totp) {
+      if (factor.status === "unverified" && factor.friendly_name === "Skill Set Go Staff") {
+        if ((await db.auth.mfa.unenroll({ factorId: factor.id })).error) return { message: "Could not restart authenticator setup." };
+      }
+    }
+    const enrolled = await db.auth.mfa.enroll({ factorType: "totp", friendlyName: "Skill Set Go Staff", issuer: "Skill Set Go Edutech" });
+    return enrolled.error ? { message: "Could not begin authenticator setup." }
+      : { message: "", factor: enrolled.data.id, setupKey: enrolled.data.totp.secret };
+  }
+  const code = String(form.get("code") ?? "");
+  if (!/^\d{6}$/.test(code)) return { ...previous, message: "Enter the six-digit authenticator code." };
+  if (!factors.data.totp.some((factor) => factor.id === previous.factor && factor.status === "unverified")) {
+    return { message: "Authenticator setup expired. Start again." };
+  }
+  const result = await db.auth.mfa.challengeAndVerify({ factorId: previous.factor, code });
+  if (result.error) return { ...previous, message: "That code could not be verified. Try a fresh code." };
   redirect("/auth/callback");
 }
 

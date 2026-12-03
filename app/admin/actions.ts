@@ -13,6 +13,7 @@ export async function manageRecord(_: MutationState, form: FormData): Promise<Mu
   if (access.status !== "admin" || !["super_admin","administrator"].includes(access.staffRole)) return { message: "This account cannot change these records." };
   const field = (key: string) => String(form.get(key) ?? "").trim();
   const action = field("operation");
+  if (action === "invite") return { message: "Email invitations are paused. Ask the student to return using Google after enrollment approval." };
   const id = uuid(field("id"));
   const data: Record<string, unknown> = { id, decision: field("decision"), notes: field("notes") };
   if (action === "import") {
@@ -45,9 +46,9 @@ export async function manageRecord(_: MutationState, form: FormData): Promise<Mu
       missing: "The record or eligible enrollment was not found.", denied: "This account cannot change these records.", invalid: "Check the form values." };
     return { message: messages[result?.status] ?? "The changes could not be saved. Check the values and try again." };
   }
-  if (["approve","invite"].includes(action)) after(async()=>{await runAutomation();});
+  if (action === "approve") after(async()=>{await runAutomation();});
   revalidatePath("/admin", "layout");
   if (action === "configure-batch") { revalidatePath("/"); revalidatePath("/register"); }
   return { ok: true, message: action === "import" ? result.added + " new registration records saved."
-    : ["approve","invite"].includes(action) ? "Onboarding is queued." : "Changes saved." };
+    : action === "approve" ? "Enrollment approved. The student can sign in with Google to get their User ID." : "Changes saved." };
 }

@@ -32,10 +32,17 @@ export async function POST(request: NextRequest) {
     return reply({ error: "This recovery or sign-in link is invalid or expired. Request a new link." }, 400);
   }
 
+  const staff = jar.get(flowCookie)?.value === "staff";
+  if (!staff && typeof input.code === "string") {
+    const claim = await db.rpc("ssg_claim_google_enrollment");
+    if (claim.data?.status === "ok" && claim.data.needs_password) {
+      jar.delete(flowCookie);
+      return reply({ destination: "/auth/student-credentials" });
+    }
+  }
   const access = await accountAccess(true);
   if (access.status === "unavailable") return reply({ error: "We couldn't check account access. Please try again." }, 503);
   if (access.status === "signed-out") return reply({ error: "Your session is inactive. Please sign in again." }, 401);
-  const staff = jar.get(flowCookie)?.value === "staff";
   if (access.status !== "mfa") jar.delete(flowCookie);
   if (staff && ["new", "student", "pending"].includes(access.status)) return reply({ destination: "/auth/status?state=staff" });
   return reply({ destination: destinations[access.status] });

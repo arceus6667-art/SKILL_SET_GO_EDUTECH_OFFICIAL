@@ -11,7 +11,7 @@ export default async function Recovery({ searchParams }: { searchParams: Promise
   const params = await searchParams;
   if (params.token_hash || params.code || params.error) return <AuthTransit token={params.token_hash} code={params.code} error={params.error} type="recovery" recovery />;
   const reset = params.reset === "1" && (await cookies()).has(recoveryCookie);
-  return <ContentPage label="Account recovery" title={reset ? "Choose a new password" : "Reset your password"} description={reset ? "Use a password of at least 12 characters." : "Request a secure recovery link using the email linked to your account."}>
-    <RecoveryForm reset={reset} />
+  return <ContentPage label="Account recovery" title={reset ? "Choose a new password" : "Reset your password"} description={reset ? "Use a password of at least 12 characters." : "Email recovery is paused. Sign in with Google or contact support."}>
+    {reset && <RecoveryForm reset />}
   </ContentPage>;
 }

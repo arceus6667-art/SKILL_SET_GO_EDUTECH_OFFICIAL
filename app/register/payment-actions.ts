@@ -3,7 +3,7 @@
 import { cookies } from "next/headers";
 import { randomBytes } from "node:crypto";
 import { cashfreeConfigured, cashfreeMode, getReceipt, receiptHash, startCheckout } from "@/lib/payments/cashfree";
-import { gateway } from "@/lib/supabase/server";
+import { gateway, sessionDb } from "@/lib/supabase/server";
 
 export type CheckoutState = { message?: string; session?: string; mode?: "sandbox" | "production" };
 const receiptCookie = "ssg-payment-receipt";
@@ -18,15 +18,21 @@ export async function beginCheckout(_: CheckoutState, form: FormData): Promise<C
   if (!cashfreeConfigured) return { message: "Cashfree checkout is not configured." };
   if (form.get("accepted") !== "yes") return { message: "Accept the three policies before proceeding." };
   const field = (key: string) => String(form.get(key) ?? "").trim();
+  const auth = await (await sessionDb())?.auth.getUser();
+  const user = auth?.data.user;
+  const email = field("email").toLowerCase();
+  if (user?.email_confirmed_at && user.identities?.some(identity => identity.provider === "google") && user.email?.toLowerCase() !== email) {
+    return { message: "Use the email from your Google sign-in." };
+  }
   const jar = await cookies();
   const previousToken = jar.get(receiptCookie)?.value ?? "";
   const previous = await getReceipt(previousToken);
-  const token = previous?.email === field("email").toLowerCase() && previous.batch === field("batch")
+  const token = previous?.email === email && previous.batch === field("batch")
     ? previousToken : randomBytes(32).toString("hex");
   const policies = form.getAll("policy").map(String);
   if (policies.length !== 3 || policies.some((id) => !/^[a-f0-9-]{36}$/i.test(id))) return { message: messages.policies };
   const response = await gateway("begin", { receipt: receiptHash(token), batch: field("batch"), domain: field("domain"),
-    name: field("name"), email: field("email"), linkedin: field("linkedin"), motivation: field("motivation"), phone: field("phone"), policies }, "ssg_paid_intake");
+    name: field("name"), email, linkedin: field("linkedin"), motivation: field("motivation"), phone: field("phone"), policies }, "ssg_paid_intake");
   if (response.status !== "ok") return { message: messages[response.status] ?? "Enrollment is temporarily unavailable." };
   jar.set(receiptCookie, token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/register", maxAge: 60 * 60 * 24 * 30 });
   return retryCheckout();

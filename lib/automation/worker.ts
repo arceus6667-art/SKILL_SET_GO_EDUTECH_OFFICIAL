@@ -15,7 +15,7 @@ const emailPattern=/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const docBucket="ssg-student-documents";
 const templateBucket="ssg-document-templates";
 
-export const emailReady=()=>Boolean(process.env.RESEND_API_KEY && emailPattern.test(process.env.EMAIL_FROM_ADDRESS??""));
+export const emailReady=()=>Boolean(process.env.SSG_EMAIL_ENABLED === "true" && process.env.RESEND_API_KEY && emailPattern.test(process.env.EMAIL_FROM_ADDRESS??""));
 export const workerReady=()=>Boolean(process.env.SUPABASE_SECRET_KEY && process.env.SUPABASE_URL);
 export const setupReady=()=>Boolean((process.env.SSG_ACTIVATION_SECRET??"").length>=32);
 const normalizedCodes=new Set(["layout","template_page_count","template_resolution","text_does_not_fit","template_missing","manual_offer","manual_email",
@@ -149,7 +149,7 @@ export async function runAutomation(){
   const db=workerDb();
   if(!db||!workerReady())return {configured:false};
   try {
-    const onboarded=await onboard(db);
+    const onboarded=emailReady() && await onboard(db);
     const credential=await completion(db);
     const mailed=await mail(db);
     return {configured:true,onboarded,credential,mailed};

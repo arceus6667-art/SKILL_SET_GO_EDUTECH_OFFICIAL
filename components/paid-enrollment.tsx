@@ -39,9 +39,9 @@ export function RetryPayment() {
   return <><form action={action}><Button disabled={pending}>{pending ? "Checking…" : "Retry payment"}</Button></form><Checkout state={state} /></>;
 }
 
-export function PaidEnrollment({ domains, policies, selected, batch, enabled }: {
+export function PaidEnrollment({ domains, policies, selected, batch, enabled, googleEmail }: {
   domains: { slug: string; title: string; enrollmentEnabled: boolean }[];
-  policies: string[]; selected?: string; batch: string; enabled: boolean;
+  policies: string[]; selected?: string; batch: string; enabled: boolean; googleEmail?: string;
 }) {
   const [state, action, pending] = useActionState(beginCheckout, {});
   const [accepted, setAccepted] = useState(false);
@@ -53,7 +53,7 @@ export function PaidEnrollment({ domains, policies, selected, batch, enabled }: 
     {policies.map((id) => <input key={id} type="hidden" name="policy" value={id} />)}
     <div className="grid gap-4">
       <label>Full Name <span>As required on official documents</span><input required name="name" autoComplete="name" minLength={2} maxLength={140} /></label>
-      <label>Email Address<input required name="email" type="email" autoComplete="email" maxLength={254} /></label>
+      <label>Email Address<input required name="email" type="email" autoComplete="email" defaultValue={googleEmail} readOnly={Boolean(googleEmail)} maxLength={254} /></label>
       <label>LinkedIn Profile URL<input required type="url" name="linkedin" placeholder="https://www.linkedin.com/in/your-profile" maxLength={300} /></label>
       <label>Internship Domain<select required name="domain" defaultValue={selected ?? ""}><option value="" disabled>Select a domain</option>
         {domains.map((domain) => <option key={domain.slug} value={domain.slug} disabled={!domain.enrollmentEnabled}>{domain.title}</option>)}

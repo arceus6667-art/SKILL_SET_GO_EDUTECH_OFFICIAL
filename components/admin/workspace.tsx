@@ -165,7 +165,6 @@ function RecordDetail({ row, section, data, writable }: { row: Row; section: Sec
       <section className="admin-card admin-buttons">
         {row.status === "active" && <ManageForm operation="suspend" id={id} label="Suspend" variant="outline" />}
         {row.status === "suspended" && <ManageForm operation="reactivate" id={id} label="Reactivate" />}
-        <ManageForm operation="invite" id={id} label="Send Account Invitation" variant="outline" />
       </section>
     </>}
     {batches && writable && <section className="admin-card"><h2>Batch configuration</h2>
