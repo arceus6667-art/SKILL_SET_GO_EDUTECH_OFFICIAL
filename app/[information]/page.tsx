@@ -5,7 +5,7 @@ import { ContentPage } from "@/components/content-page";
 import { ContactForm } from "@/components/public-forms";
 import { faq } from "@/lib/content";
 import { getPolicies, type PolicyKind } from "@/lib/public-data";
-import { publicConfig } from "@/lib/site-config";
+import { contactContent, faqContent } from "@/lib/cms";
 import { hasGateway } from "@/lib/supabase/server";
 
 const pages = {
@@ -46,11 +46,13 @@ export default async function InformationPage({ params }: Props) {
   if (isAlias(information)) permanentRedirect("/" + aliases[information]);
   if (!isInformation(information)) notFound();
   const page = pages[information];
+  const extra = information === "faq" ? await faqContent() : null;
+  const email = information === "contact" ? (await contactContent()).email : undefined;
   const policy = "kind" in page ? (await getPolicies())?.find(({ kind }) => kind === (page.kind as PolicyKind)) : undefined;
   return <ContentPage label="Information" title={page.title} description={"description" in page ? page.description : undefined}>
-    {information === "faq" && <div className="faq-list">{faqGroups.map(({ title, questions }) => <section key={title}><h2>{title}</h2>{questions.map(({ question, answer }) => <details key={question}><summary>{question}<ChevronDown size={19} aria-hidden="true" /></summary><p>{answer}</p></details>)}</section>)}</div>}
+    {information === "faq" && <div className="faq-list">{(extra ?? faqGroups).map(({ title, questions }) => <section key={title}><h2>{title}</h2>{questions.map(({ question, answer }) => <details key={question}><summary>{question}<ChevronDown size={19} aria-hidden="true" /></summary><p>{answer}</p></details>)}</section>)}</div>}
     {information === "contact" && <>
-      {publicConfig.contactEmail && <a className="back-link" href={"mailto:" + publicConfig.contactEmail}><Mail size={17} aria-hidden="true" />{publicConfig.contactEmail}</a>}
+      {email && <a className="back-link" href={"mailto:" + email}><Mail size={17} aria-hidden="true" />{email}</a>}
       <ContactForm enabled={hasGateway} />
     </>}
     {"kind" in page && (policy ? <><p>Policy version {policy.version}</p><p className="policy-copy">{policy.body}</p></> : <p className="availability-message">The approved policy has yet to be published.</p>)}

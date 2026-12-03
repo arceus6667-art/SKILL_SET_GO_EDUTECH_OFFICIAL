@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "npm run lint && npm run typecheck && npm run build"
+  "buildCommand": "npm run lint && npm run typecheck && node scripts/check-credential.mjs && npm run build",
+  "crons": [
+    {
+      "schedule": "0 2 * * *",
+      "path": "/api/automation/run"
+    }
+  ]
 }

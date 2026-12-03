@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { description, journey, name } from "@/lib/content";
 import { getActiveBatch, getDomains } from "@/lib/public-data";
-import { publicConfig } from "@/lib/site-config";
+import { homeContent, siteAnnouncements } from "@/lib/cms";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -19,15 +19,15 @@ const benefitIcons: Record<string, LucideIcon> = { resources: BookOpen, assignme
 export const revalidate = 60;
 
 export default async function Home() {
-  const [programmes, active] = await Promise.all([getDomains(), getActiveBatch()]);
+  const [programmes, active, content, notices] = await Promise.all([getDomains(), getActiveBatch(), homeContent(), siteAnnouncements()]);
   const batch = active.batch.id ? active.batch : null;
   return <>
     <section className="hero" aria-labelledby="hero-title">
       <div className="frame hero-inner">
         <div className="hero-copy">
-          <p className="hero-label"><span /> Internship management platform</p>
-          <h1 id="hero-title"><span>Learn.</span><em>Build.</em><span>Prove Your Potential.</span></h1>
-          <p className="hero-description">{description}</p>
+          <p className="hero-label"><span /> {content.label ?? "Internship management platform"}</p>
+          <h1 id="hero-title"><span>{content.lead ?? "Learn."}</span><em>{content.emphasis ?? "Build."}</em><span>{content.title ?? "Prove Your Potential."}</span></h1>
+          <p className="hero-description">{content.description ?? description}</p>
           <div className="hero-actions">
             <Button asChild><Link href="/internships">Explore Internships <ArrowRight size={18} aria-hidden="true" /></Link></Button>
             <Button asChild variant="outline"><Link href="#how-it-works">How It Works <ArrowDown size={17} aria-hidden="true" /></Link></Button>
@@ -39,6 +39,7 @@ export default async function Home() {
       </div>
     </section>
     <div className="frame batch-wrap"><BatchPanel batch={batch} /></div>
+    {notices.length>0&&<aside className="frame section" aria-label="Announcements">{notices.map(n=><Card key={n.id}><h2>{n.title}</h2><p>{n.body}</p></Card>)}</aside>}
     <section className="frame section programmes-section" aria-labelledby="programmes-title">
       <SectionHeading label="Explore programmes" id="programmes-title" title="Find your internship domain." text="Choose from 12 professional domains and build your skills through guided projects." />
       <ProgrammeGrid programmes={programmes} batch={batch} />
@@ -52,10 +53,10 @@ export default async function Home() {
         })}</ol>
       </div>
     </section>
-    {publicConfig.benefits.length > 0 && <section className="frame section benefits-section" aria-labelledby="benefits-title">
+    {content.benefits.length > 0 && <section className="frame section benefits-section" aria-labelledby="benefits-title">
       <SectionHeading label="Programme benefits" id="benefits-title" title="What your internship includes." />
-      <div className="programme-grid">{publicConfig.benefits.map((benefit) => {
-        const Icon = benefitIcons[benefit.key];
+      <div className="programme-grid">{content.benefits.map((benefit) => {
+        const Icon = benefitIcons[benefit.key] ?? BadgeCheck;
         return <Card className="benefit-card" key={benefit.key}><Icon size={24} aria-hidden="true" /><h3>{benefit.title}</h3><p>{benefit.text}</p></Card>;
       })}</div>
       <div className="benefits-action"><Button asChild variant="outline"><Link href="/verify">Verify a credential <ArrowUpRight size={17} aria-hidden="true" /></Link></Button></div>

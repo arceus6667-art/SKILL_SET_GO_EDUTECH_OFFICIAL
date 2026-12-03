@@ -8,6 +8,7 @@ import { RefreshWorkspace } from "@/components/student/controls";
 import { Button } from "@/components/ui/button";
 import { adminRead, filters, getAdminAccess, param, uuid, type AdminData, type Choice, type Query, type Row } from "@/lib/admin/data";
 import { adminHref, canRead, currency, labelFor, modules, paymentColumns, weeklyColumns, type Section } from "@/lib/admin/modules";
+import { DeliveryWorkspace } from "./delivery-workspace";
 import { AcademicWorkspace } from "./academic-workspace";
 import { academicSections, academicRead } from "@/lib/admin/academic";
 import { ManageForm } from "./manage-form";
@@ -215,7 +216,8 @@ export async function AdminPage({ section, query, id }: { section: Section; quer
   if (id && (!uuid(id) || !["students-records","candidates","applications","payments","batches","tasks","resources","website-management","weekly-tracking","support"].includes(section))) notFound();
   const page = Math.min(10000, Math.max(1, Math.trunc(Number(param(query.page))) || 1));
   const academic = academicSections.includes(section);
-  const [data, support] = await Promise.all([academic ? null : adminRead(section, filters(id ? {} : query, id, id ? 0 : (page - 1) * 10)), canRead(access.staffRole, "support") ? academicRead("support", {}, undefined, 0, 1) : null]);
+  const delivery = section === "documents" ? "/admin/documents" : section === "email-automation" ? "/admin/email-automation" : null;
+  const [data, support] = await Promise.all([academic || delivery ? null : adminRead(section, filters(id ? {} : query, id, id ? 0 : (page - 1) * 10)), canRead(access.staffRole, "support") ? academicRead("support", {}, undefined, 0, 1) : null]);
   const title = modules.find(([slug]) => slug === section)![1];
   const writable = ["super_admin","administrator"].includes(access.staffRole);
   if (id && data?.rows.length === 0) notFound();
@@ -236,7 +238,7 @@ export async function AdminPage({ section, query, id }: { section: Section; quer
       </header>
       <div className="admin-content">
         <div className="admin-heading"><div><p className="eyebrow">Skill Set Go Edutech</p><h1>{title}</h1></div><RefreshWorkspace /></div>
-        {academic ? <AcademicWorkspace section={section} query={query} id={id} role={access.staffRole} /> : !data ? <p className="admin-card" role="alert">Records could not be loaded. Refresh to try again.</p> : id ?
+        {delivery ? <DeliveryWorkspace path={delivery} query={query} /> : academic ? <>{section === "website-management" && !id && writable && <DeliveryWorkspace path="/admin/website-management" query={query} />}<AcademicWorkspace section={section} query={query} id={id} role={access.staffRole} /></> : !data ? <p className="admin-card" role="alert">Records could not be loaded. Refresh to try again.</p> : id ?
           <RecordDetail row={data.rows[0]} section={section} data={data} writable={writable} /> : <>
           <Toolbar section={section} query={query} data={data} />
           {section === "overview" ? <>

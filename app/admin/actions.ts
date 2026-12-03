@@ -1,4 +1,6 @@
 "use server";
+import { after } from "next/server";
+import { runAutomation } from "@/lib/automation/worker";
 import { revalidatePath } from "next/cache";
 import { getAdminAccess, uuid } from "@/lib/admin/data";
 import { sessionDb } from "@/lib/supabase/server";
@@ -43,6 +45,7 @@ export async function manageRecord(_: MutationState, form: FormData): Promise<Mu
       missing: "The record or eligible enrollment was not found.", denied: "This account cannot change these records.", invalid: "Check the form values." };
     return { message: messages[result?.status] ?? "The changes could not be saved. Check the values and try again." };
   }
+  if (["approve","invite"].includes(action)) after(async()=>{await runAutomation();});
   revalidatePath("/admin", "layout");
   if (action === "configure-batch") { revalidatePath("/"); revalidatePath("/register"); }
   return { ok: true, message: action === "import" ? result.added + " new registration records saved."

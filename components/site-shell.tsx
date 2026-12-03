@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { information, name, navigation, tagline } from "@/lib/content";
-import { publicConfig } from "@/lib/site-config";
+import { contactContent } from "@/lib/cms";
 import { SiteNav } from "@/components/site-nav";
 
 export function Brand() {
@@ -18,8 +18,8 @@ export function SiteHeader() {
   </header>;
 }
 
-export function SiteFooter() {
-  const social = publicConfig.social.filter((link) => link.href);
+export async function SiteFooter() {
+  const social = (await contactContent()).social.filter((link) => link.href);
   return <footer className="site-footer">
     <div className="frame">
       <div className="footer-columns">

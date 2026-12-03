@@ -1,4 +1,6 @@
 "use server";
+import { after } from "next/server";
+import { runAutomation } from "@/lib/automation/worker";
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { getAdminAccess, uuid } from "@/lib/admin/data";
@@ -60,6 +62,7 @@ export async function academicAction(_:WorkState,form:FormData):Promise<WorkStat
   }
   const result=await db.rpc(rpc,{op,v:values}).abortSignal(AbortSignal.timeout(12000));
   if (result.data?.status!=="ok") return {message:messages[result.data?.status]??"The changes could not be saved. Check the dates, fields and permissions."};
+  if (["complete","reply"].includes(op)) after(async()=>{await runAutomation();});
   revalidatePath("/admin","layout");
   revalidatePath("/student","layout");
   if (["batch","domain"].includes(op)) {
