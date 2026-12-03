@@ -6,6 +6,7 @@ import { Bell, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { markStudentNotifications, rememberStudentEnrollment } from "@/app/student/actions";
 import { studentHref, type StudentSection } from "@/lib/student/routes";
+import { validateWorkUrl } from "@/lib/student/learning-format";
 import { deadlineLabel } from "@/lib/student/calendar";
 import Link from "next/link";
 
@@ -40,7 +41,7 @@ export function EnrollmentPicker({ section, enrollment, choices }: { section: St
   </div>;
 }
 
-type Notice = { id: string; title: string; body: string | null; kind: string; assignment_id: string | null; read_at: string | null; created_at: string };
+type Notice = { id: string; title: string; body: string | null; kind: string; assignment_id: string | null; read_at: string | null; created_at: string; cta?: string | null; floating?: boolean };
 
 export function NotificationBell({ enrollment, unread, items, unavailable }: { enrollment: string; unread: number; items: Notice[]; unavailable?: boolean }) {
   const details = useRef<HTMLDetailsElement>(null);
@@ -76,7 +77,7 @@ export function NotificationBell({ enrollment, unread, items, unavailable }: { e
               <strong>{item.title}</strong>
               {item.body && <span>{item.body}</span>}
             </Link>
-            <div className="student-notification-meta"><time dateTime={item.created_at}>{deadlineLabel(item.created_at)}</time>{!item.read_at && <Button size="sm" type="button" variant="ghost" disabled={pending} onClick={() => mark(item.id)}>Mark as read</Button>}</div>
+            {item.cta && validateWorkUrl(item.cta, "demo") && <a href={item.cta} target="_blank" rel="noreferrer">Open announcement link</a>}<div className="student-notification-meta"><time dateTime={item.created_at}>{deadlineLabel(item.created_at)}</time>{!item.read_at && <Button size="sm" type="button" variant="ghost" disabled={pending} onClick={() => mark(item.id)}>Mark as read</Button>}</div>
           </li>;
         })}
       </ul>}

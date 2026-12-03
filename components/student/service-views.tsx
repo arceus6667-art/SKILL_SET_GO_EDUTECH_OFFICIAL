@@ -78,7 +78,7 @@ export async function SupportView({ context, requestedPage }: { context: Student
     <Card className="student-card service-card">
       <h2>Support &amp; Replies</h2>
       <p className="student-muted">Send a request and read academy replies here. Your conversations are private.</p>
-      <div className="support-reload"><RefreshWorkspace label="Refresh Replies" /></div>
+      <div className="support-reload"><RefreshWorkspace label="Refresh Replies" /> <Link href={studentHref("support",enrollment)+"&view=community"} className="button button-outline button-sm">Student Community</Link></div>
       <SupportForm enrollment={enrollment} />
       <div className="support-history">
         <h3>My requests</h3>

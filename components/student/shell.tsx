@@ -11,6 +11,7 @@ import { studentHref, studentTabs, type StudentSection } from "@/lib/student/rou
 export async function StudentShell({ context, section, welcomeNotice, children }: { context: StudentContext; section: StudentSection; welcomeNotice?: ReactNode; children: ReactNode }) {
   const { enrollment, enrollments, name } = context;
   const inbox = await notifications(context).catch(() => null);
+  const floating = inbox?.items.find((item) => item.floating && !item.read_at);
   const title = studentTabs.find(([slug]) => slug === section)?.[1] ?? "Today";
   return <div className="student-workspace">
     <header className="student-header">
@@ -31,7 +32,7 @@ export async function StudentShell({ context, section, welcomeNotice, children }
       </nav>
     </header>
     <div className="student-frame">
-      {welcomeNotice}
+      {floating && <aside className="card student-card" role="status"><strong>{floating.title}</strong><p>{floating.body}</p></aside>}{welcomeNotice}
       <div className="student-heading">
         <div><p className="eyebrow">{enrollment.domain.title}</p><h1>{title}</h1></div>
         <div className="student-heading-actions">

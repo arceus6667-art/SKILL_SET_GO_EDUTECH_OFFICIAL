@@ -12,7 +12,7 @@ export function canRead(role: string, section: Section) {
   if (role === "super_admin") return true;
   if (role === "administrator") return section !== "settings";
   if (role === "reviewer") return ["weekly-tracking", "tasks", "resources", "submissions"].includes(section);
-  return role === "support_staff" && ["support", "notifications"].includes(section);
+  return role === "support_staff" && ["support", "notifications", "community-management"].includes(section);
 }
 export const weeklyColumns = ["name", "student_id", "email", "phone", "batch", "domain", "week_1", "week_2", "week_3", "week_4", "submitted", "assessed", "payment"];
 export const paymentColumns = ["name", "email", "student_id", "batch", "domain", "order_reference", "provider_reference", "amount_minor", "currency", "provider_status", "review_status", "review_notes"];

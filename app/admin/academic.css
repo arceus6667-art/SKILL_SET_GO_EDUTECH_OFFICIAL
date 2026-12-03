@@ -1,0 +1,16 @@
+.academic-card { padding:1.25rem; }
+.academic-card h2 { padding-bottom:.8rem; border-bottom:1px solid var(--border); }
+.academic-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; align-items:start; }
+.academic-wide > button { justify-self:stretch; min-height:2.65rem; }
+.academic-form details { border:1px solid var(--border); border-radius:.5rem; padding:.75rem; }
+.academic-form details[open] summary { margin-bottom:.7rem; }
+.academic-upload { padding:.75rem; border:1px dashed var(--border); border-radius:.55rem; background:var(--background); }
+.academic-list-row { display:flex; justify-content:space-between; gap:1rem; padding:.95rem 0; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }
+.academic-list-row a,.academic-record a { text-decoration:underline; text-underline-offset:.15em; }
+.academic-message { white-space:pre-wrap; overflow-wrap:anywhere; }
+.academic-tabs { margin-block:1rem; }
+.academic-tabs [aria-current] { border-color:#4d673c; }
+.academic-record { border:1px solid var(--border); background:var(--background); border-radius:.65rem; padding:1rem; margin-block:.7rem; }
+.academic-record > * + *, .academic-card > .admin-form + * { margin-top:.6rem; }
+.admin-support-count { border-radius:99px; background:#a7b83e; color:#14283f; padding:.05rem .4rem; font-size:.7rem; }
+@media(max-width:700px){ .academic-grid {grid-template-columns:1fr} .academic-list-row {flex-wrap:wrap} }

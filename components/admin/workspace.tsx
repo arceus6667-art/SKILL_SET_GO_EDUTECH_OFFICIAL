@@ -8,6 +8,8 @@ import { RefreshWorkspace } from "@/components/student/controls";
 import { Button } from "@/components/ui/button";
 import { adminRead, filters, getAdminAccess, param, uuid, type AdminData, type Choice, type Query, type Row } from "@/lib/admin/data";
 import { adminHref, canRead, currency, labelFor, modules, paymentColumns, weeklyColumns, type Section } from "@/lib/admin/modules";
+import { AcademicWorkspace } from "./academic-workspace";
+import { academicSections, academicRead } from "@/lib/admin/academic";
 import { ManageForm } from "./manage-form";
 
 const icons = [LayoutGrid, Users, ClipboardCheck, CalendarDays, Activity, UserRound, ClipboardList, ClipboardCheck, BookOpen, Inbox, FileBadge,
@@ -210,15 +212,16 @@ export async function AdminPage({ section, query, id }: { section: Section; quer
   const links = modules.filter(([slug]) => canRead(access.staffRole, slug));
   if (section === "overview" && !canRead(access.staffRole, section)) redirect(adminHref(links[0][0]));
   if (!canRead(access.staffRole, section)) notFound();
-  if (id && (!uuid(id) || !["students-records","candidates","applications","payments","batches"].includes(section))) notFound();
+  if (id && (!uuid(id) || !["students-records","candidates","applications","payments","batches","tasks","resources","website-management","weekly-tracking","support"].includes(section))) notFound();
   const page = Math.min(10000, Math.max(1, Math.trunc(Number(param(query.page))) || 1));
-  const data = await adminRead(section, filters(id ? {} : query, id, id ? 0 : (page - 1) * 10));
+  const academic = academicSections.includes(section);
+  const [data, support] = await Promise.all([academic ? null : adminRead(section, filters(id ? {} : query, id, id ? 0 : (page - 1) * 10)), canRead(access.staffRole, "support") ? academicRead("support", {}, undefined, 0, 1) : null]);
   const title = modules.find(([slug]) => slug === section)![1];
   const writable = ["super_admin","administrator"].includes(access.staffRole);
   if (id && data?.rows.length === 0) notFound();
   const nav = <nav aria-label="Administration modules">{links.map(([slug,label]) => {
     const Icon = icons[modules.findIndex(([key]) => key === slug)];
-    return <Link key={slug} href={adminHref(slug)} aria-current={section === slug ? "page" : undefined}><Icon size={16} aria-hidden="true" />{label}</Link>;
+    return <Link key={slug} href={adminHref(slug)} aria-current={section === slug ? "page" : undefined}><Icon size={16} aria-hidden="true" />{label}{slug === "support" && Boolean(support?.pending) && <small className="admin-support-count" aria-label={support?.pending+" unread conversations"}>{support?.pending}</small>}</Link>;
   })}</nav>;
   return <div className="admin-shell">
     <aside className="admin-sidebar"><Link href="/admin" className="admin-brand"><Image src="/logo.webp" alt="" height={45} width={45} />
@@ -233,7 +236,7 @@ export async function AdminPage({ section, query, id }: { section: Section; quer
       </header>
       <div className="admin-content">
         <div className="admin-heading"><div><p className="eyebrow">Skill Set Go Edutech</p><h1>{title}</h1></div><RefreshWorkspace /></div>
-        {!data ? <p className="admin-card" role="alert">Records could not be loaded. Refresh to try again.</p> : id ?
+        {academic ? <AcademicWorkspace section={section} query={query} id={id} role={access.staffRole} /> : !data ? <p className="admin-card" role="alert">Records could not be loaded. Refresh to try again.</p> : id ?
           <RecordDetail row={data.rows[0]} section={section} data={data} writable={writable} /> : <>
           <Toolbar section={section} query={query} data={data} />
           {section === "overview" ? <>

@@ -60,7 +60,12 @@ export async function assignmentDetails(context: StudentContext, id: string, wor
     reviews: (reviews?.data ?? []).filter((review) => review.submission_id === attempt.id),
   })));
   const links = new Map((relations.data ?? []).map((relation) => [relation.resource_id, relation.is_guide]));
-  return { attempts, links, resources: work.resources.filter((resource) => links.has(resource.id)) };
+  const assignment = work.assignments.find((item) => item.id === id);
+  return {
+    attempts, links,
+    resources: work.resources.filter((resource) => links.has(resource.id)
+      || (resource.category !== "guide" && (!resource.module_id || resource.module_id === assignment?.module_id))),
+  };
 }
 
 export type WorkflowResult = { status: string; attempt?: string; file?: string; path?: string; paths?: string[] };

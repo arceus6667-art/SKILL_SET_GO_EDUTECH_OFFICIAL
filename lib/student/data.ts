@@ -39,8 +39,9 @@ export type StudentContext = Awaited<ReturnType<typeof studentContext>>;
 export type Entry = { id: string; title: string; when: string; week: number | null; assignment: string | null; status: "pending" | "submitted" | "reviewed" | "completed" };
 
 export const notifications = cache(async ({ db, enrollment }: StudentContext) => {
+  await db.rpc("ssg_deliver_campaigns", { enrollment: enrollment.id }).abortSignal(signal());
   const [recent, unread] = await Promise.all([
-    db.from("student_notifications").select("id,kind,title,body,assignment_id,read_at,created_at").eq("enrollment_id", enrollment.id).order("created_at", { ascending: false }).limit(8).abortSignal(signal()),
+    db.from("student_notifications").select("id,kind,title,body,assignment_id,read_at,created_at,cta,floating").eq("enrollment_id", enrollment.id).order("created_at", { ascending: false }).limit(8).abortSignal(signal()),
     db.from("student_notifications").select("id", { count: "exact", head: true }).eq("enrollment_id", enrollment.id).is("read_at", null).abortSignal(signal()),
   ]);
   check(recent.error ?? unread.error);
