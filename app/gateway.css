@@ -48,3 +48,5 @@ body:has(.auth-transit) :is(.site-header,.site-footer){display:none}
 .public-details a{text-decoration:underline}
 .policy-copy{white-space:pre-line}
 @media(max-width:690px){.gateway-card,.gateway-form .field-pair{grid-template-columns:1fr}}
+
+.workspace-transit h1{font-size:clamp(2rem,5vw,3.15rem);text-align:center}

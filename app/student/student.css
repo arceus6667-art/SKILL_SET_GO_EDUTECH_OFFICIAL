@@ -1,0 +1,87 @@
+body:has(.student-route) :is(.site-header,.site-footer){display:none}
+.student-workspace{min-height:100svh;background:var(--background)}
+.student-header{background:var(--card);border-bottom:1px solid var(--border)}
+.student-header-row{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.8rem clamp(1rem,3vw,2.6rem);max-width:1920px;margin-inline:auto}
+.student-brand,.student-account{display:flex;align-items:center;gap:.65rem;min-width:0}
+.student-brand{font-size:.94rem;font-weight:800;flex:none}
+.student-brand img{background:#fff;border:1px solid var(--border);border-radius:.45rem;object-fit:contain}
+.student-account-name{max-width:13rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:.875rem;border:1px solid var(--border);border-radius:.55rem;padding:.53rem .75rem}
+.student-account .button{white-space:nowrap}
+.student-tabs{display:flex;gap:.25rem;border-top:1px solid var(--border);overflow-x:auto;padding-inline:clamp(1rem,3vw,2.6rem);scroll-padding-inline:1rem}
+.student-tabs a{display:block;white-space:nowrap;border-bottom:2px solid transparent;font-weight:750;padding:.95rem .95rem .85rem;font-size:.91rem}
+.student-tabs a:hover,.student-tabs a[aria-current=page]{color:var(--eyebrow)}
+.student-tabs a[aria-current=page]{border-bottom-color:var(--eyebrow)}
+.student-tabs a:focus-visible{outline-offset:-4px}
+.student-frame{width:min(calc(100% - 4rem),1516px);margin-inline:auto;padding:clamp(1.4rem,3vw,2.7rem) 0 3rem}
+.student-heading{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:1.65rem}
+.student-heading h1{font-size:clamp(2.1rem,4.25vw,3.15rem);margin-top:.38rem}
+.student-heading-actions{display:flex;align-items:center;gap:.75rem;min-width:0}
+.student-enrollment-picker{display:grid;gap:.15rem;font-size:.84rem}
+.student-enrollment-picker select{max-width:16rem;min-height:39px}
+.student-enrollment-picker p{font-size:.78rem}
+.student-muted{color:var(--muted-foreground);font-size:.92rem}
+.student-card{padding:clamp(1rem,2vw,1.55rem);margin-bottom:1.1rem;box-shadow:none}
+.student-card h2,.student-notification-panel h2{font-size:1.25rem;letter-spacing:-.025em;margin-bottom:.32rem}
+.student-welcome h2{font-size:clamp(1.35rem,2.1vw,1.78rem)}
+.student-date{font-size:.83rem;display:block;margin-bottom:.2rem}
+.student-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:1.12rem}
+.student-summary section,.student-day{border:1px solid var(--border);border-radius:.8rem;padding:1rem;min-width:0}
+.student-summary h3{font:750 .86rem var(--font-body);letter-spacing:0;margin-bottom:.5rem}
+.student-summary .button{margin-top:.6rem}
+.student-notices{display:grid;gap:.5rem;margin-bottom:1.25rem}
+.student-notice{background:color-mix(in srgb,var(--lime) 10%,var(--card));border:1px solid color-mix(in srgb,var(--olive) 42%,var(--border));border-radius:.75rem;padding:.9rem 1rem}
+.student-notice p{color:var(--muted-foreground);font-size:.92rem;white-space:pre-line;overflow-wrap:anywhere}
+.student-deadlines li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.6rem 0;border-top:1px solid var(--border)}
+.student-deadlines time{color:var(--muted-foreground);font-size:.8rem;display:block}
+.student-deadlines a:hover,.student-calendar-event a:hover{text-decoration:underline}
+.student-state{font-size:.74rem;padding:.2rem .55rem;border:1px solid var(--border);border-radius:2rem}
+.student-state[data-status=completed]{color:var(--eyebrow);background:var(--muted)}
+.student-calendar-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.05rem;flex-wrap:wrap}
+.student-week-controls,.student-date-form{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}
+.student-week-range{font-weight:650;font-size:.84rem;white-space:nowrap}
+.student-date-form input{border:1px solid var(--border);border-radius:.6rem;min-height:42px;padding:.25rem .4rem;color:var(--foreground);background:var(--card);font:inherit;font-size:.88rem}
+.student-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.55rem}
+.student-day{min-height:168px;padding:.7rem}
+.student-day[data-today=true]{border-color:var(--eyebrow)}
+.student-weekday{font-size:.76rem;color:var(--muted-foreground);display:block}
+.student-day time{font-weight:750;display:block;margin:.25rem 0 .5rem}
+.student-day time[aria-current=date]{color:var(--eyebrow)}
+.student-calendar-event{font-size:.8rem;line-height:1.35;border:1px solid color-mix(in srgb,var(--olive) 32%,var(--border));border-radius:.55rem;background:color-mix(in srgb,var(--lime) 12%,var(--card));padding:.5rem;margin:.35rem 0;overflow-wrap:anywhere}
+.student-calendar-event[data-status=completed]{background:var(--muted)}
+.student-calendar-event a{display:block;font-weight:750}
+.student-event-week{color:var(--eyebrow);font-weight:750}
+.student-calendar-event small{color:var(--muted-foreground);display:block;margin-top:.2rem}
+.student-calendar-message{margin-top:.65rem}
+.student-boundary p + p{margin-top:.45rem}
+.student-error-actions{margin-top:1rem}
+.student-notifications{position:relative;z-index:2}
+.student-notifications summary{position:relative;cursor:pointer;list-style:none}
+.student-notifications summary::-webkit-details-marker{display:none}
+.student-unread{position:absolute;top:-.35rem;right:-.32rem;border-radius:2rem;background:var(--accent);color:var(--accent-foreground);padding:.08rem .3rem;font-size:.67rem;line-height:1.25}
+.student-notification-panel{position:absolute;right:0;top:calc(100% + .45rem);width:min(22rem,calc(100vw - 2rem));max-height:min(34rem,75dvh);overflow:auto;padding:.85rem}
+.student-notification-top,.student-notification-meta{display:flex;align-items:center;justify-content:space-between;gap:.35rem}
+.student-notification-panel li{border-top:1px solid var(--border);padding:.45rem .45rem;margin-top:.25rem;overflow-wrap:anywhere}
+.student-notification-panel li[data-unread=true]{background:var(--muted);border-radius:.45rem}
+.student-notification-panel li a{display:grid;font-size:.89rem}
+.student-notification-panel li a:hover strong{text-decoration:underline}
+.student-notification-meta time{font-size:.73rem;color:var(--muted-foreground)}
+@media(max-width:940px){.student-day{padding:.48rem}.student-calendar{gap:.32rem}.student-frame{width:calc(100% - 2.4rem)}}
+@media(max-width:700px){
+ .student-header-row{flex-wrap:wrap;gap:.5rem;min-height:0}
+ .student-account{margin-left:auto;gap:.4rem}
+ .student-account-name{max-width:8rem}
+ .student-heading{align-items:flex-start}
+ .student-heading-actions{align-items:flex-end;flex-direction:column-reverse;gap:.35rem}
+ .student-enrollment-picker select{max-width:min(12rem,45vw)}
+ .student-calendar{grid-template-columns:1fr;gap:.43rem}
+ .student-day{min-height:0;display:grid;grid-template-columns:2.2rem 1.4rem 1fr;gap:.2rem;align-items:start;padding:.55rem .65rem}
+ .student-day time{margin:0}.student-weekday{padding-top:.14rem}.student-calendar-event{margin:0 0 .35rem}
+}
+@media(max-width:520px){
+ .student-frame{width:calc(100% - 1.5rem)}
+ .student-summary{grid-template-columns:1fr}
+ .student-account{justify-content:flex-end;width:100%}
+ .student-brand img{width:40px;height:40px}
+ .student-notification-panel{position:fixed;top:auto;right:.75rem;margin-top:.45rem}
+ .student-tabs a{padding:.7rem .68rem}
+}

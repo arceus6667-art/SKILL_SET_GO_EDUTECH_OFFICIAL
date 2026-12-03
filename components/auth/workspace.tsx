@@ -16,6 +16,5 @@ export async function WorkspaceBoundary({ role }: { role: "student" | "admin" | 
   </ContentPage>;
 }
 
-export function WorkspaceLoading() {
-  return <div className="auth-transit"><section className="card auth-transit-card"><h1>Loading your workspace...</h1><p role="status"><span className="auth-spinner" aria-hidden="true" />Checking workspace access.</p></section></div>;
-}
+
+export { WorkspaceLoading } from "@/components/auth/workspace-loading";
