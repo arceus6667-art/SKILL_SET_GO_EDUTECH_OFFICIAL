@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { redirect } from "next/navigation";
 import { accountAccess } from "@/lib/auth";
 import { sessionDb } from "@/lib/supabase/server";
 import { orderPattern } from "@/lib/payments/cashfree";
@@ -13,6 +14,15 @@ export type AdminData = {
   metrics: Record<string, number>; weekly: Row[]; register: Row[]; payments: Row[];
 };
 export const getAdminAccess = cache(accountAccess);
+
+export async function requireAdminPage() {
+  const access = await getAdminAccess();
+  if (access.status === "signed-out") redirect("/staff/login");
+  if (access.status === "mfa") redirect("/staff/mfa");
+  if (access.status === "suspended") redirect("/auth/status?state=suspended");
+  if (access.status !== "admin" && access.status !== "unavailable") redirect("/auth/status?state=staff");
+  return access;
+}
 export const uuid = (value: unknown) => typeof value === "string" && orderPattern.test(value) ? value : null;
 export const param = (value: Query[string]) => typeof value === "string" ? value : "";
 export function filters(query: Query, id?: string, offset = 0, limit = 10) {

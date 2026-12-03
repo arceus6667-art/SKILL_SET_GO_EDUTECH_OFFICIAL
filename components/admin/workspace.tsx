@@ -1,20 +1,14 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { Activity, Bell, BookOpen, CalendarDays, ClipboardCheck, ClipboardList, CreditCard, FileBadge, Inbox, LayoutGrid, LifeBuoy, Mail, Menu, Settings, Users, UserRound, Globe, MessagesSquare } from "lucide-react";
-import { signOut } from "@/app/login/actions";
-import { ThemeSwitch } from "@/components/site-nav";
 import { RefreshWorkspace } from "@/components/student/controls";
 import { Button } from "@/components/ui/button";
-import { adminRead, filters, getAdminAccess, param, uuid, type AdminData, type Choice, type Query, type Row } from "@/lib/admin/data";
+import { adminRead, filters, requireAdminPage, param, uuid, type AdminData, type Choice, type Query, type Row } from "@/lib/admin/data";
 import { adminHref, canRead, currency, labelFor, modules, paymentColumns, weeklyColumns, type Section } from "@/lib/admin/modules";
 import { DeliveryWorkspace } from "./delivery-workspace";
 import { AcademicWorkspace } from "./academic-workspace";
-import { academicSections, academicRead } from "@/lib/admin/academic";
+import { academicSections } from "@/lib/admin/academic";
 import { ManageForm } from "./manage-form";
 
-const icons = [LayoutGrid, Users, ClipboardCheck, CalendarDays, Activity, UserRound, ClipboardList, ClipboardCheck, BookOpen, Inbox, FileBadge,
-  CreditCard, MessagesSquare, Bell, LifeBuoy, Mail, Globe, Settings];
 const metrics = [
   ["registeredStudents","Registered students"], ["existingCandidates","Existing candidates"], ["paidCandidates","Paid enrollment candidates"],
   ["activeCandidates","Active candidates"], ["approvedCompletions","Approved completions"], ["assessedSubmissions","Assessed submissions"],
@@ -37,7 +31,7 @@ const defaultColumns: Partial<Record<Section, string[]>> = {
 
 function value(row: Row, key: string) {
   const cell = row[key];
-  if (cell === null || cell === undefined || cell === "") return "—";
+  if (cell === null || cell === undefined || cell === "") return "-";
   if (key === "amount_minor") return currency(Number(cell), String(row.currency ?? "INR"));
   if (typeof cell === "boolean") return cell ? "Yes" : "No";
   if (typeof cell === "number" || typeof cell === "string") {
@@ -47,7 +41,7 @@ function value(row: Row, key: string) {
     if (["status", "provider_status", "review_status", "registration_mode", "source"].includes(key)) return labelFor(String(cell));
     return String(cell);
   }
-  return "—";
+  return "-";
 }
 
 function Table({ title, rows, columns, section }: { title?: string; rows: Row[]; columns: string[]; section?: Section }) {
@@ -203,12 +197,8 @@ function EnrollmentForms({ data }: { data: AdminData }) {
 }
 
 export async function AdminPage({ section, query, id }: { section: Section; query: Query; id?: string }) {
-  const access = await getAdminAccess();
-  if (access.status === "signed-out") redirect("/staff/login");
-  if (access.status === "mfa") redirect("/staff/mfa");
-  if (access.status === "suspended") redirect("/auth/status?state=suspended");
-  if (access.status === "unavailable") return <div className="admin-access"><h1>Administration is temporarily unavailable</h1><RefreshWorkspace /></div>;
-  if (access.status !== "admin") redirect("/auth/status?state=staff");
+  const access = await requireAdminPage();
+  if (access.status !== "admin") return <div className="admin-content"><p className="admin-card" role="alert">Administration is temporarily unavailable.</p><RefreshWorkspace /></div>;
   const links = modules.filter(([slug]) => canRead(access.staffRole, slug));
   if (section === "overview" && !canRead(access.staffRole, section)) redirect(adminHref(links[0][0]));
   if (!canRead(access.staffRole, section)) notFound();
@@ -216,47 +206,30 @@ export async function AdminPage({ section, query, id }: { section: Section; quer
   const page = Math.min(10000, Math.max(1, Math.trunc(Number(param(query.page))) || 1));
   const academic = academicSections.includes(section);
   const delivery = section === "documents" ? "/admin/documents" : section === "email-automation" ? "/admin/email-automation" : null;
-  const [data, support] = await Promise.all([academic || delivery ? null : adminRead(section, filters(id ? {} : query, id, id ? 0 : (page - 1) * 10)), canRead(access.staffRole, "support") ? academicRead("support", {}, undefined, 0, 1) : null]);
+  const data = academic || delivery ? null : await adminRead(section, filters(id ? {} : query, id, id ? 0 : (page - 1) * 10));
   const title = modules.find(([slug]) => slug === section)![1];
   const writable = ["super_admin","administrator"].includes(access.staffRole);
   if (id && data?.rows.length === 0) notFound();
-  const nav = <nav aria-label="Administration modules">{links.map(([slug,label]) => {
-    const Icon = icons[modules.findIndex(([key]) => key === slug)];
-    return <Link key={slug} href={adminHref(slug)} aria-current={section === slug ? "page" : undefined}><Icon size={16} aria-hidden="true" />{label}{slug === "support" && Boolean(support?.pending) && <small className="admin-support-count" aria-label={support?.pending+" unread conversations"}>{support?.pending}</small>}</Link>;
-  })}</nav>;
-  return <div className="admin-shell">
-    <aside className="admin-sidebar"><Link href="/admin" className="admin-brand"><Image src="/logo.webp" alt="" height={45} width={45} />
-      <span>Skill Set Go <small>Edutech</small></span></Link>{nav}</aside>
-    <div className="admin-main">
-      <header className="admin-header">
-        <details className="admin-mobile-menu"><summary aria-label="Administration modules"><Menu size={20} /></summary>{nav}</details>
-        <strong>Academy Administration</strong>
-        <div className="admin-account"><ThemeSwitch /><span title={access.email}>{access.email}</span>
-          <form action={signOut}><Button size="sm" variant="outline">Sign Out</Button></form>
-        </div>
-      </header>
-      <div className="admin-content">
-        <div className="admin-heading"><div><p className="eyebrow">Skill Set Go Edutech</p><h1>{title}</h1></div><RefreshWorkspace /></div>
-        {delivery ? <DeliveryWorkspace path={delivery} query={query} /> : academic ? <>{section === "website-management" && !id && writable && <DeliveryWorkspace path="/admin/website-management" query={query} />}<AcademicWorkspace section={section} query={query} id={id} role={access.staffRole} /></> : !data ? <p className="admin-card" role="alert">Records could not be loaded. Refresh to try again.</p> : id ?
-          <RecordDetail row={data.rows[0]} section={section} data={data} writable={writable} /> : <>
-          <Toolbar section={section} query={query} data={data} />
-          {section === "overview" ? <>
-            <Metrics values={data.metrics} definitions={metrics} />
-            <div className="admin-split"><Table title="Weekly submission overview" rows={data.weekly} columns={["week","submitted","assessed"]} />
-              <Table title="Batch-wise enrollment register" rows={data.register} columns={["batch","domain","enrolled"]} /></div>
-            <Table title="Payment register" rows={data.payments} columns={["name","batch","domain","amount_minor","provider_status","review_status"]} />
-            <Button size="sm" variant="outline" asChild><a href={"/admin/export" + queryString(query,{kind:"payments"})}>Export Payments CSV</a></Button>
-          </> : <>
-            {section === "enrollment" && <><Metrics values={data.metrics} definitions={enrollmentMetrics} />{writable && <EnrollmentForms data={data} />}</>}
-            {section === "payments" && <Metrics values={data.metrics} definitions={[["verifiedTotal","Verified payment total"],["paymentsAwaiting","Payments awaiting verification"]]} />}
-            <Table section={section} rows={data.rows} columns={defaultColumns[section] ?? Object.keys(data.rows[0] ?? {}).filter((key) => key !== "id")} />
-            {data.total > 10 && <div className="admin-buttons admin-pagination"><span>Page {page} of {Math.ceil(data.total / 10)}</span>
-              {page > 1 && <Button size="sm" variant="outline" asChild><Link href={queryString(query,{page:String(page-1)})}>Previous</Link></Button>}
-              {page*10 < data.total && <Button size="sm" variant="outline" asChild><Link href={queryString(query,{page:String(page+1)})}>Next</Link></Button>}
-            </div>}
-          </>}
-        </>}
-      </div>
-    </div>
+  return <div className="admin-content">
+    <div className="admin-heading"><div><p className="eyebrow">Skill Set Go Edutech</p><h1>{title}</h1></div><RefreshWorkspace /></div>
+    {delivery ? <DeliveryWorkspace path={delivery} query={query} /> : academic ? <>{section === "website-management" && !id && writable && <DeliveryWorkspace path="/admin/website-management" query={query} />}<AcademicWorkspace section={section} query={query} id={id} role={access.staffRole} /></> : !data ? <p className="admin-card" role="alert">Records could not be loaded. Refresh to try again.</p> : id ?
+      <RecordDetail row={data.rows[0]} section={section} data={data} writable={writable} /> : <>
+      <Toolbar section={section} query={query} data={data} />
+      {section === "overview" ? <>
+        <Metrics values={data.metrics} definitions={metrics} />
+        <div className="admin-split"><Table title="Weekly submission overview" rows={data.weekly} columns={["week","submitted","assessed"]} />
+          <Table title="Batch-wise enrollment register" rows={data.register} columns={["batch","domain","enrolled"]} /></div>
+        <Table title="Payment register" rows={data.payments} columns={["name","batch","domain","amount_minor","provider_status","review_status"]} />
+        <Button size="sm" variant="outline" asChild><a href={"/admin/export" + queryString(query,{kind:"payments"})}>Export Payments CSV</a></Button>
+      </> : <>
+        {section === "enrollment" && <><Metrics values={data.metrics} definitions={enrollmentMetrics} />{writable && <EnrollmentForms data={data} />}</>}
+        {section === "payments" && <Metrics values={data.metrics} definitions={[["verifiedTotal","Verified payment total"],["paymentsAwaiting","Payments awaiting verification"]]} />}
+        <Table section={section} rows={data.rows} columns={defaultColumns[section] ?? Object.keys(data.rows[0] ?? {}).filter((key) => key !== "id")} />
+        {data.total > 10 && <div className="admin-buttons admin-pagination"><span>Page {page} of {Math.ceil(data.total / 10)}</span>
+          {page > 1 && <Button size="sm" variant="outline" asChild><Link href={queryString(query,{page:String(page-1)})}>Previous</Link></Button>}
+          {page*10 < data.total && <Button size="sm" variant="outline" asChild><Link href={queryString(query,{page:String(page+1)})}>Next</Link></Button>}
+        </div>}
+      </>}
+    </>}
   </div>;
 }
