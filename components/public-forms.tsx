@@ -1,13 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState } from "react";
-import { searchDocument, submitApplication, submitContact, type PublicState } from "@/app/public-actions";
+import { searchDocument, submitContact, type PublicState } from "@/app/public-actions";
 import { Button } from "@/components/ui/button";
 
 const initial: PublicState = { message: "" };
-const policyLinks = { terms: "/terms-and-conditions", privacy: "/privacy-policy", refund: "/refund-policy" };
-const policyLabels = { terms: "Terms and conditions", privacy: "Privacy policy", refund: "Refund policy" };
 
 function Feedback({ state }: { state: PublicState }) {
   return state.message ? <p className="auth-feedback" role={state.ok ? "status" : "alert"}>{state.message}</p> : null;
@@ -15,34 +12,6 @@ function Feedback({ state }: { state: PublicState }) {
 
 function Honeypot() {
   return <div hidden><label htmlFor="website">Leave this field empty</label><input id="website" name="website" autoComplete="off" tabIndex={-1} /></div>;
-}
-
-export function ApplyForm({ domain, batch, policies, linkedinRequired }: { domain: string; batch: string; policies: { id: string; kind: keyof typeof policyLinks; version: string }[]; linkedinRequired: boolean }) {
-  const [state, action, pending] = useActionState(submitApplication, initial);
-  if (state.ok && state.reference) return <div><Feedback state={state} /><p>Application reference <strong>{state.reference}</strong></p></div>;
-  return <form action={action} className="gateway-form full-width">
-    <input type="hidden" name="domain" value={domain} /><input type="hidden" name="batch" value={batch} />
-    <Honeypot />
-    <label htmlFor="legal-name">Full legal name</label><input id="legal-name" name="legal_name" autoComplete="name" required minLength={2} maxLength={140} />
-    <div className="field-pair">
-      <div><label htmlFor="apply-email">Email address</label><input id="apply-email" name="email" type="email" autoComplete="email" required maxLength={254} /></div>
-      <div><label htmlFor="apply-phone">Phone number</label><input id="apply-phone" name="phone" type="tel" autoComplete="tel" required maxLength={23} /></div>
-    </div>
-    <div className="field-pair">
-      <div><label htmlFor="country">Country</label><input id="country" name="country" autoComplete="country-name" required minLength={2} maxLength={140} /></div>
-      <div><label htmlFor="institution">College or institution</label><input id="institution" name="institution" autoComplete="organization" required minLength={2} maxLength={140} /></div>
-    </div>
-    <div className="field-pair">
-      <div><label htmlFor="degree">Degree and specialization</label><input id="degree" name="degree" required minLength={2} maxLength={140} /></div>
-      <div><label htmlFor="academic-year">Academic year</label><input id="academic-year" name="academic_year" required maxLength={40} /></div>
-    </div>
-    <label htmlFor="linkedin">LinkedIn profile {linkedinRequired ? "" : "(optional)"}</label><input id="linkedin" name="linkedin" type="url" autoComplete="url" required={linkedinRequired} maxLength={250} />
-    <fieldset><legend>Enrollment policies</legend>
-      <ul>{policies.map(({ id, kind, version }) => <li key={id}><input type="hidden" name="policy" value={id} /><Link className="back-link" href={policyLinks[kind]}>{policyLabels[kind]} · {version}</Link></li>)}</ul>
-      <label className="checkbox-line"><input type="checkbox" name="accepted" value="yes" required /> I have reviewed and accept the policy versions listed above.</label>
-    </fieldset>
-    <Button type="submit" disabled={pending}>{pending ? "Submitting…" : "Submit application"}</Button><Feedback state={state} />
-  </form>;
 }
 
 export function ContactForm({ enabled }: { enabled: boolean }) {

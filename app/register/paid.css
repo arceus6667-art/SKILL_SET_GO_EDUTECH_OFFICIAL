@@ -1,0 +1,10 @@
+.paid-form { display:grid; gap:1.25rem; max-width:44rem; }
+.paid-form label { display:block; font-weight:650; }
+.paid-form label span { display:block; color:var(--muted-foreground); font-size:.86rem; font-weight:400; }
+.paid-form label :is(input,select,textarea) { display:block; width:100%; margin-top:.4rem; padding:.65rem .8rem; border:1px solid var(--border); border-radius:.55rem; background:var(--card); color:var(--foreground); }
+.paid-form a, .paid-receipt a:not([data-slot]) { text-decoration:underline; text-underline-offset:.16em; }
+.paid-plan,.paid-message { border:1px solid var(--border); border-radius: .85rem; background:var(--card); padding:1.2rem; }
+.paid-plan h2 { font-family:var(--font-display); font-size:2.4rem; }
+.paid-plan small { font:600 1rem var(--font-sans); }
+.paid-plan ul { list-style:disc; padding-inline-start:1.3rem; }
+.paid-receipt { display:grid; gap:.9rem; overflow-wrap:anywhere; }

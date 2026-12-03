@@ -4,7 +4,7 @@ import { accountAccess, authCookie, flowCookie, recoveryCookie } from "@/lib/aut
 import { siteUrl } from "@/lib/site-config";
 import { sessionDb } from "@/lib/supabase/server";
 
-const destinations = { student: "/student", admin: "/admin", reviewer: "/staff/review", mfa: "/staff/mfa", new: "/register", pending: "/auth/status?state=pending", suspended: "/auth/status?state=suspended" };
+const destinations = { student: "/student", admin: "/admin", mfa: "/staff/mfa", new: "/register", pending: "/auth/status?state=pending", suspended: "/auth/status?state=suspended" };
 
 export async function POST(request: NextRequest) {
   const reply = (body: object, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });

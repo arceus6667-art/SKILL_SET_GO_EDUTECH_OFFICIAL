@@ -6,36 +6,7 @@ import { gateway } from "@/lib/supabase/server";
 export type PublicState = { message: string; ok?: boolean; reference?: string; record?: Record<string, unknown> };
 
 const field = (form: FormData, key: string) => String(form.get(key) ?? "").trim();
-const entity = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const uuid = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const verificationCode = /^[a-z0-9-]{12,96}$/i;
-
-export async function submitApplication(_previous: PublicState, form: FormData): Promise<PublicState> {
-  const values = { legal_name: field(form, "legal_name"), email: field(form, "email").toLowerCase(), phone: field(form, "phone"), country: field(form, "country"),
-    institution: field(form, "institution"), degree: field(form, "degree"), academic_year: field(form, "academic_year"), linkedin: field(form, "linkedin"),
-    domain: field(form, "domain"), batch: field(form, "batch"), policies: form.getAll("policy").map(String) };
-  if (field(form, "website")) return { message: "The application could not be submitted." };
-  if ([values.legal_name, values.country, values.institution, values.degree].some((v) => v.length < 2 || v.length > 140)
-    || values.academic_year.length < 1 || values.academic_year.length > 40 || !emailPattern.test(values.email) || values.email.length > 254
-    || !/^[+\d][\d ()-]{6,22}$/.test(values.phone) || !entity.test(values.domain) || values.domain.length > 100 || !/^[\w/-]{1,64}$/.test(values.batch)) {
-    return { message: "Check your personal details, contact information and programme selection." };
-  }
-  if (values.linkedin && (values.linkedin.length > 250 || !/^https:\/\/(?:[a-z]{2,3}\.|www\.)?linkedin\.com\/in\/[a-z0-9_%/-]+(?:\?[\w%&=.-]+)?$/i.test(values.linkedin))) {
-    return { message: "Enter a valid LinkedIn profile URL." };
-  }
-  if (form.get("accepted") !== "yes" || values.policies.length !== 3 || !values.policies.every((id) => uuid.test(id))) return { message: "Review and accept the current enrollment policies." };
-  const result = await gateway("apply", values);
-  if (result.status === "ok" && typeof result.reference === "string") return { message: "Your application was received. Workspace access begins after enrollment approval.", ok: true, reference: result.reference };
-  const messages: Record<string, string> = {
-    closed: "Registration for this programme and batch is closed.",
-    full: "This batch has reached capacity.",
-    duplicate: "An application could not be submitted for these details. If you already applied, contact support for assistance.",
-    policies: "The enrollment policies changed. Refresh the page, review the current versions and try again.",
-    linkedin: "A LinkedIn profile is required for this enrollment.",
-    limited: "Too many attempts. Please wait a minute and retry.",
-  };
-  return { message: messages[result.status] ?? "Registration is temporarily unavailable. Try again later." };
-}
 
 export async function submitContact(_previous: PublicState, form: FormData): Promise<PublicState> {
   const values = { email: field(form, "email").toLowerCase(), subject: field(form, "subject"), category: field(form, "category"), message: field(form, "message") };

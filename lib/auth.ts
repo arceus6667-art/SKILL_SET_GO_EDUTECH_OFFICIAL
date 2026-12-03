@@ -31,11 +31,12 @@ export async function accountAccess(mutable = false) {
   if (profile.data?.status === "suspended") return { status: "suspended" } as const;
   const roles = new Set(assignments.data.map(({ role }) => role));
   if (profile.data?.status === "active") {
-    if (roles.has("administrator") || roles.has("reviewer")) {
+    const staffRole = ["super_admin", "administrator", "reviewer", "support_staff"].find((role) => roles.has(role));
+    if (staffRole) {
       const assurance = await db.auth.mfa.getAuthenticatorAssuranceLevel();
       if (assurance.error) return { status: "unavailable" } as const;
       if (assurance.data.currentLevel !== "aal2") return { status: "mfa" } as const;
-      return { status: roles.has("administrator") ? "admin" : "reviewer" } as const;
+      return { status: "admin", staffRole, email: user.email ?? "" } as const;
     }
     if (roles.has("student") && enrollments.data.length) {
       if (!enrollments.data.some((item) => item.domain && item.batch)) return { status: "unavailable" } as const;

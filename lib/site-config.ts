@@ -29,7 +29,6 @@ const hasValidSchedule = timestamps.every((value) => /T\d{2}:\d{2}:\d{2}\+05:30$
 
 export const publicConfig = {
   batch: process.env.SSG_BATCH_ENABLED !== "false" && hasValidSchedule ? batch : null,
-  enrollmentUrl: httpsUrl(process.env.SSG_ENROLLMENT_URL),
   studentPortalUrl: httpsUrl(process.env.SSG_STUDENT_PORTAL_URL),
   staffPortalUrl: httpsUrl(process.env.SSG_STAFF_PORTAL_URL),
   verificationUrl: httpsUrl(process.env.SSG_VERIFICATION_URL),

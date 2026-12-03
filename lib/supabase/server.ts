@@ -29,13 +29,13 @@ export async function sessionDb(mutable = false) {
 
 type GatewayResult = { status: string; [key: string]: unknown };
 
-export async function gateway(action: string, data: Record<string, unknown> = {}): Promise<GatewayResult> {
+export async function gateway(action: string, data: Record<string, unknown> = {}, rpc = "ssg_gateway"): Promise<GatewayResult> {
   const secret = process.env.SSG_GATEWAY_SECRET;
   const db = publicDb();
   if (!secret || !db) return { status: "unavailable" };
   const request = await headers();
   const ip = request.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   const bucket = createHmac("sha256", secret).update(ip).digest("hex");
-  const { data: result, error } = await db.rpc("ssg_gateway", { p_secret: secret, p_bucket: bucket, p_action: action, p_data: data });
+  const { data: result, error } = await db.rpc(rpc, { p_secret: secret, p_bucket: bucket, p_action: action, p_data: data });
   return error || !result ? { status: "unavailable" } : result as GatewayResult;
 }

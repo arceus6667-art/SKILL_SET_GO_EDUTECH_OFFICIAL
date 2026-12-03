@@ -9,7 +9,7 @@ export type Course = { slug: string; title: string; summary: string; description
 export type PolicyKind = "terms" | "privacy" | "refund";
 export type Policy = { id: string; kind: PolicyKind; version: string; body: string; published_at: string };
 export type Domain = Programme & { overview?: string; objectives?: string[]; eligibility?: string; prerequisites?: string; roadmap?: string[]; resources?: string[]; benefits?: string[]; fee?: number; currency?: string };
-export type ActiveBatch = { batch: Batch; mode: "internal" | "external" | "closed"; url?: string };
+export type ActiveBatch = { batch: Batch; mode: "internal" | "closed" };
 
 const strings = (value: unknown) => Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : undefined;
 
@@ -45,18 +45,18 @@ export const getPolicies = cache(async (): Promise<Policy[] | null> => {
 export const getActiveBatch = cache(async (): Promise<ActiveBatch> => {
   const db = publicDb();
   const fallback: ActiveBatch = {
-    batch: publicConfig.batch ? { ...publicConfig.batch, registrationClosed: !publicConfig.enrollmentUrl } : { id: "", opensAt: "", closesAt: "", startsAt: "", announcementEnabled: false, registrationClosed: true },
-    mode: publicConfig.enrollmentUrl ? "external" : "closed", url: publicConfig.enrollmentUrl,
+    batch: publicConfig.batch ? { ...publicConfig.batch, registrationClosed: true } : { id: "", opensAt: "", closesAt: "", startsAt: "", announcementEnabled: false, registrationClosed: true },
+    mode: "closed",
   };
   if (!db) return fallback;
-  const { data, error } = await db.from("batches").select("code,starts_at,opens_at,closes_at,registration_mode,external_url,announcement_enabled").order("starts_at");
-  if (error || !data.length) return { ...fallback, mode: "closed", url: undefined, batch: { ...fallback.batch, registrationClosed: true } };
+  const { data, error } = await db.from("batches").select("code,starts_at,opens_at,closes_at,registration_mode,announcement_enabled").order("starts_at");
+  if (error || !data.length) return { ...fallback, mode: "closed", batch: { ...fallback.batch, registrationClosed: true } };
   const now = Date.now();
   const selected = data.find((item) => Date.parse(item.opens_at) <= now && Date.parse(item.closes_at) > now)
     ?? data.find((item) => Date.parse(item.starts_at) > now) ?? data.at(-1)!;
-  return { mode: selected.registration_mode, url: selected.external_url ?? undefined, batch: {
+  return { mode: selected.registration_mode === "internal" ? "internal" : "closed", batch: {
     id: selected.code, startsAt: selected.starts_at, opensAt: selected.opens_at, closesAt: selected.closes_at,
-    announcementEnabled: selected.announcement_enabled, registrationClosed: selected.registration_mode === "closed",
+    announcementEnabled: selected.announcement_enabled, registrationClosed: selected.registration_mode !== "internal",
   } };
 });
 

@@ -1,2 +1,2 @@
-import { WorkspaceBoundary } from "@/components/auth/workspace";
-export default function Reviewer() { return <WorkspaceBoundary role="reviewer" />; }
+import { redirect } from "next/navigation";
+export default function Reviewer() { redirect("/admin"); }

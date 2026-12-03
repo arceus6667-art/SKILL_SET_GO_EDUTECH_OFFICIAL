@@ -6,7 +6,7 @@ import { ContentPage } from "@/components/content-page";
 import { Button } from "@/components/ui/button";
 import { batchDate } from "@/lib/batch";
 import { programmes } from "@/lib/content";
-import { enrollmentAvailability, formatFee, getDomains } from "@/lib/public-data";
+import { enrollmentAvailability, getDomains } from "@/lib/public-data";
 
 type Props = { params: Promise<{ slug: string }> };
 export const revalidate = 60;
@@ -30,7 +30,7 @@ export default async function InternshipDetail({ params }: Props) {
     ["Four-week learning roadmap", programme.roadmap], ["Project overview", programme.project],
     ["Learning resources", programme.resources], ["Programme benefits", programme.benefits],
   ] as const;
-  const fee = formatFee(programme.fee, programme.currency);
+  const fee = "₹500 Enrollment Fee";
   return <ContentPage title={programme.title} label={programme.category + " internship"} description={programme.summary}>
     <div className="programme-meta"><span><Clock3 size={16} aria-hidden="true" />{programme.duration}</span><span><Monitor size={16} aria-hidden="true" />{programme.delivery}</span></div>
     <div className="public-details">{details.map(([name, value]) => {
