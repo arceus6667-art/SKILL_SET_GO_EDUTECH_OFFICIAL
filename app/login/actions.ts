@@ -57,8 +57,8 @@ export async function setupStaffMfa(previous: StaffSetupState, form: FormData): 
     typeof method !== "string" && method.method === "password" && Date.now() / 1000 - method.timestamp < 900);
   if (!freshPassword) return { message: "Sign in again with your staff ID and password to set up an authenticator." };
   if (!previous.factor || form.get("restart") === "yes") {
-    for (const factor of factors.data.totp) {
-      if (factor.status === "unverified" && factor.friendly_name === "Skill Set Go Staff") {
+    for (const factor of factors.data.all) {
+      if (factor.factor_type === "totp" && factor.status === "unverified" && factor.friendly_name === "Skill Set Go Staff") {
         if ((await db.auth.mfa.unenroll({ factorId: factor.id })).error) return { message: "Could not restart authenticator setup." };
       }
     }
@@ -68,7 +68,7 @@ export async function setupStaffMfa(previous: StaffSetupState, form: FormData): 
   }
   const code = String(form.get("code") ?? "");
   if (!/^\d{6}$/.test(code)) return { ...previous, message: "Enter the six-digit authenticator code." };
-  if (!factors.data.totp.some((factor) => factor.id === previous.factor && factor.status === "unverified")) {
+  if (!factors.data.all.some((factor) => factor.factor_type === "totp" && factor.id === previous.factor && factor.status === "unverified")) {
     return { message: "Authenticator setup expired. Start again." };
   }
   const result = await db.auth.mfa.challengeAndVerify({ factorId: previous.factor, code });
