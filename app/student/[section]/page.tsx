@@ -1,23 +1,25 @@
 import { notFound } from "next/navigation";
-import { Card } from "@/components/ui/card";
-import { StudentShell } from "@/components/student/shell";
 import { ScheduleView } from "@/components/student/views";
 import { ResourcesView, TasksView } from "@/components/student/learning-views";
+import { CertificationView, ProfileView, SupportView } from "@/components/student/service-views";
 import { studentContext } from "@/lib/student/data";
 import { firstString, studentTabs, type StudentQuery } from "@/lib/student/routes";
 
-type LearningQuery = StudentQuery & { week?: string | string[]; category?: string | string[] };
+type WorkspaceQuery = StudentQuery & { week?: string | string[]; category?: string | string[]; page?: string | string[] };
 
-export default async function StudentSection({ params, searchParams }: { params: Promise<{ section: string }>; searchParams: Promise<LearningQuery> }) {
+export default async function StudentSection({ params, searchParams }: { params: Promise<{ section: string }>; searchParams: Promise<WorkspaceQuery> }) {
   const [{ section }, query] = await Promise.all([params, searchParams]);
   const tab = studentTabs.find(([slug]) => slug === section && slug !== "today");
   if (!tab) notFound();
-  const [slug, label] = tab;
+  const [slug] = tab;
   const context = await studentContext(firstString(query.enrollment));
-  if (slug === "schedule") return <ScheduleView context={context} date={firstString(query.date)} />;
-  if (slug === "tasks") return <TasksView context={context} requestedWeek={firstString(query.week)} assignment={firstString(query.assignment)} />;
-  if (slug === "resources") return <ResourcesView context={context} category={firstString(query.category)} requestedWeek={firstString(query.week)} />;
-  return <StudentShell context={context} section={slug}>
-    <Card className="student-card student-boundary"><h2>{label} is coming in a later release</h2><p className="student-muted">Today, Schedule, Tasks and Resources are available for this enrollment.</p></Card>
-  </StudentShell>;
+  switch (slug) {
+    case "schedule": return <ScheduleView context={context} date={firstString(query.date)} />;
+    case "tasks": return <TasksView context={context} requestedWeek={firstString(query.week)} assignment={firstString(query.assignment)} />;
+    case "resources": return <ResourcesView context={context} category={firstString(query.category)} requestedWeek={firstString(query.week)} />;
+    case "certification": return <CertificationView context={context} />;
+    case "support": return <SupportView context={context} requestedPage={firstString(query.page)} />;
+    case "profile": return <ProfileView context={context} />;
+    default: notFound();
+  }
 }

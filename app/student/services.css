@@ -1,0 +1,51 @@
+.service-card h2{margin-bottom:.25rem}
+.credential-eligibility,.credential-history{
+ border:1px solid color-mix(in srgb,var(--olive) 53%,var(--border));border-radius:.75rem;
+ background:color-mix(in srgb,var(--lime) 9%,var(--card));margin:1rem 0;padding:.9rem 1rem
+}
+.credential-eligibility h3{display:flex;align-items:center;gap:.45rem;font-size:1.08rem;margin-bottom:.45rem}
+.credential-eligibility svg{flex:none;color:var(--eyebrow)}
+.credential-eligibility p{color:var(--muted-foreground);font-size:.91rem;margin:.24rem 0;overflow-wrap:anywhere}
+.credential-eligibility strong{color:var(--foreground)}
+.credential-history{padding:0}
+.credential-history ul{display:grid;gap:.65rem;margin:.35rem 0}
+.credential-history li{border-top:1px solid var(--border);padding:.5rem .2rem 0}
+.credential-history li p{font-size:.88rem;color:var(--muted-foreground)}
+.credential-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1rem}
+.credential-document{border:1px solid var(--border);border-radius:.75rem;padding:1rem;min-width:0}
+.credential-document h3{font-size:1.15rem;margin:.35rem 0}
+.credential-source{color:var(--eyebrow);font-size:.76rem;text-transform:uppercase;font-weight:800;letter-spacing:.055em}
+.credential-state{font-size:.88rem;font-weight:750}
+.credential-document time{display:block;margin-top:.38rem}
+.credential-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-top:.65rem}
+.credential-actions a:not(.button){display:inline-flex;align-items:center;gap:.3rem;color:var(--eyebrow);font-size:.83rem;font-weight:700}
+.credential-actions a:hover{text-decoration:underline}
+.support-reload{margin:.55rem 0 .9rem}
+.service-form{margin:.7rem 0 0}
+.service-form fieldset{border:0;padding:0;margin:0;min-width:0}
+.service-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.service-form-stack,.service-reply-grid{display:grid;gap:.55rem}
+.service-form label{display:flex;flex-direction:column;gap:.25rem;font-size:.84rem;font-weight:750;min-width:0}
+.service-form label small{color:var(--muted-foreground);font-size:.75rem;font-weight:500}
+.service-form :is(input,textarea,select){
+  border:1px solid var(--border);border-radius:.5rem;min-height:43px;padding:.5rem .65rem;
+  width:100%;color:var(--foreground);background:var(--card);font:inherit
+}
+.service-form input[readonly]{background:var(--muted);color:var(--muted-foreground)}
+.service-form textarea{resize:vertical;flex:1}
+.service-form .button{margin-top:.65rem}
+.service-form .button + .button{margin-left:.5rem}
+.service-full-button{width:100%}
+.service-form .learning-feedback,.service-form .learning-feedback-error{margin-top:.6rem;overflow-wrap:anywhere}
+.support-history{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)}
+.support-history h3{font-size:1.12rem;margin-bottom:.25rem}
+.support-messages{display:grid;gap:.5rem;margin-top:.45rem}
+.support-messages li{border:1px solid var(--border);border-radius:.55rem;padding:.52rem .65rem}
+.support-messages li>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem}
+.support-messages time{font-size:.77rem;color:var(--muted-foreground)}
+.support-messages li p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:.22rem;font-size:.91rem}
+.support-pages{display:flex;justify-content:space-between;gap:.6rem;color:var(--eyebrow);font-weight:750;font-size:.85rem}
+.profile-identity{margin-bottom:.8rem;padding-bottom:.55rem;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.profile-identity a{color:var(--eyebrow);text-decoration:underline}
+@media(max-width:880px){.credential-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.credential-grid,.service-form-grid{grid-template-columns:minmax(0,1fr)}}

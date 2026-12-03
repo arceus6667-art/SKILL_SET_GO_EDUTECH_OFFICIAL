@@ -9,11 +9,11 @@ import { studentHref, type StudentSection } from "@/lib/student/routes";
 import { deadlineLabel } from "@/lib/student/calendar";
 import Link from "next/link";
 
-export function RefreshWorkspace() {
+export function RefreshWorkspace({ label = "Refresh" }: { label?: string } = {}) {
   const router = useRouter();
   const [pending, start] = useTransition();
   return <Button type="button" size="sm" variant="outline" disabled={pending} onClick={() => start(() => router.refresh())}>
-    <RefreshCw size={15} aria-hidden="true" /> {pending ? "Refreshing…" : "Refresh"}
+    <RefreshCw size={15} aria-hidden="true" /> {pending ? "Refreshing…" : label}
   </Button>;
 }
 
@@ -70,7 +70,7 @@ export function NotificationBell({ enrollment, unread, items, unavailable }: { e
       {unavailable ? <p role="status">Notifications could not be loaded. Refresh to try again.</p> : items.length === 0 ? <p>No notifications yet.</p> : <ul>
         {items.map((item) => {
           const target = item.assignment_id ? studentHref("tasks", enrollment, { assignment: item.assignment_id }) :
-            studentHref(item.kind === "document_issued" ? "certification" : "today", enrollment);
+            studentHref(item.kind === "document_issued" ? "certification" : item.kind === "support_reply" ? "support" : "today", enrollment);
           return <li key={item.id} data-unread={!item.read_at}>
             <Link href={target} onClick={() => { if (details.current) details.current.open = false; }}>
               <strong>{item.title}</strong>

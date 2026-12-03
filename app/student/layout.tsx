@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./student.css";
 import "./learning.css";
+import "./services.css";
 
 export const metadata: Metadata = { title: "Student Workspace", robots: { index: false, follow: false } };
 
