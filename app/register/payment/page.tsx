@@ -25,7 +25,7 @@ export default async function PaymentPage() {
         <p>Thank you for registering with Skill Set Go Edutech.</p>
         {receipt.applicationStatus === "reviewing" && <p>Your payment has been received and is awaiting final enrollment verification. After approval, sign in with the same Google account to get your User ID and choose your password.</p>}
         <p><Link href="/auth/student-credentials">Check approval and get your Student ID</Link></p>
-      </> : <p>We're waiting for a successful payment confirmation from Cashfree. Check your status before making a new payment.</p>}
+      </> : <p>We are waiting for a successful payment confirmation from Cashfree. Check your status before making a new payment.</p>}
       <dl className="grid sm:grid-cols-2 gap-3">{Object.entries({
         "Application reference": receipt.application, "Student name": receipt.name, "Internship domain": receipt.domain,
         [paid ? "Amount paid" : "Enrollment fee"]: "₹500 INR", "Payment reference": receipt.paymentReference ?? receipt.order,
