@@ -3,7 +3,6 @@ import { cache } from "react";
 import { redirect, notFound } from "next/navigation";
 import { accountAccess } from "@/lib/auth";
 import { sessionDb } from "@/lib/supabase/server";
-import { uuidPattern } from "@/lib/student/routes";
 
 const verifyAccount = cache(accountAccess);
 const openDb = cache(sessionDb);
@@ -37,7 +36,7 @@ export const studentContext = cache(async (requested?: string) => {
 
 export type StudentContext = Awaited<ReturnType<typeof studentContext>>;
 
-export type Entry = { id: string; title: string; when: string; week: number | null; assignment: string | null; status: "pending" | "submitted" | "completed" };
+export type Entry = { id: string; title: string; when: string; week: number | null; assignment: string | null; status: "pending" | "submitted" | "reviewed" | "completed" };
 
 export const notifications = cache(async ({ db, enrollment }: StudentContext) => {
   const [recent, unread] = await Promise.all([
@@ -50,20 +49,25 @@ export const notifications = cache(async ({ db, enrollment }: StudentContext) =>
 
 const programmeWork = cache(async ({ db, enrollment }: StudentContext) => {
   const scope = { batch_id: enrollment.batch_id, domain_id: enrollment.domain_id };
-  const [modules, tasks, submissions] = await Promise.all([
+  const [modules, tasks, submissions, attempts] = await Promise.all([
     db.from("weekly_modules").select("id,week_number,required").match(scope).order("week_number").abortSignal(signal()),
     db.from("assignments").select("id,module_id,title,required,due_at").match(scope).order("id").abortSignal(signal()),
     db.from("submission_summaries").select("assignment_id,status,submitted_at").eq("enrollment_id", enrollment.id).order("id").abortSignal(signal()),
+    db.from("submissions").select("assignment_id,attempt,status").eq("enrollment_id", enrollment.id).neq("status", "draft").order("attempt").abortSignal(signal()),
   ]);
-  check(modules.error ?? tasks.error ?? submissions.error);
+  check(modules.error ?? tasks.error ?? submissions.error ?? attempts.error);
   const summaries = new Map((submissions.data ?? []).map((item) => [item.assignment_id, item]));
   const weekById = new Map((modules.data ?? []).map((item) => [item.id, item.week_number]));
   const required = (modules.data ?? []).filter((item) => item.required);
-  const submitted = required.filter((item) => {
+  const latest = new Map((attempts.data ?? []).map((item) => [item.assignment_id, item.status]));
+  const countCompletedWeeks = (completed: (id: string) => boolean) => required.filter((item) => {
     const assignments = (tasks.data ?? []).filter((task) => task.module_id === item.id && task.required);
-    return assignments.length > 0 && assignments.every((task) => summaries.get(task.id)?.submitted_at);
+    return assignments.length > 0 && assignments.every((task) => completed(task.id));
   }).length;
-  return { tasks: tasks.data ?? [], summaries, weekById, required: required.length, submitted };
+  const submitted = countCompletedWeeks((id) => Boolean(summaries.get(id)?.submitted_at));
+  const assessed = countCompletedWeeks((id) => summaries.get(id)?.status === "assessed");
+  const approved = countCompletedWeeks((id) => latest.get(id) === "approved");
+  return { tasks: tasks.data ?? [], summaries, latest, weekById, required: required.length, submitted, assessed, approved };
 });
 
 export async function studentTimeline(context: StudentContext, start: string, end?: string) {
@@ -75,7 +79,10 @@ export async function studentTimeline(context: StudentContext, start: string, en
   check(events.error);
   const state = (assignment: string | null): Entry["status"] => {
     const summary = assignment ? work.summaries.get(assignment) : null;
-    return summary?.status === "assessed" ? "completed" : summary?.submitted_at && summary.status !== "draft" ? "submitted" : "pending";
+    const latest = assignment ? work.latest.get(assignment) : null;
+    if (latest === "approved" || (!latest && summary?.status === "assessed")) return "completed";
+    if (latest === "reviewed") return "reviewed";
+    return summary?.submitted_at && summary.status !== "draft" ? "submitted" : "pending";
   };
   const taskById = new Map(work.tasks.map((task) => [task.id, task]));
   const records: Entry[] = (events.data ?? []).map((event) => ({
@@ -93,7 +100,7 @@ export async function studentTimeline(context: StudentContext, start: string, en
     if (timestamp < startMs || timestamp >= endMs || dedup.has(task.id + ":" + timestamp)) continue;
     records.push({ id: task.id, title: task.title, when, week: work.weekById.get(task.module_id) ?? null, assignment: task.id, status: state(task.id) });
   }
-  return { entries: records.sort((a, b) => Date.parse(a.when) - Date.parse(b.when) || a.title.localeCompare(b.title)), required: work.required, submitted: work.submitted };
+  return { entries: records.sort((a, b) => Date.parse(a.when) - Date.parse(b.when) || a.title.localeCompare(b.title)), required: work.required, submitted: work.submitted, assessed: work.assessed, approved: work.approved };
 }
 
 export const studentToday = cache(async (context: StudentContext, start: string) => {
@@ -113,10 +120,3 @@ export function isOffer(type: string) {
   return /^(?:internship[\s_-]+)?offer[\s_-]+letter$/i.test(type.trim());
 }
 
-export async function getTask(context: StudentContext, id: string | undefined) {
-  if (!id || !uuidPattern.test(id)) return null;
-  const { db, enrollment } = context;
-  const result = await db.from("assignments").select("id,title,due_at").match({ id, batch_id: enrollment.batch_id, domain_id: enrollment.domain_id }).abortSignal(signal()).maybeSingle();
-  check(result.error);
-  return result.data;
-}

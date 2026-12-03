@@ -7,7 +7,7 @@ import { studentToday, studentTimeline, type Entry, type StudentContext } from "
 import { studentHref } from "@/lib/student/routes";
 import { StudentShell } from "@/components/student/shell";
 
-const labels = { pending: "Pending", submitted: "Submitted", completed: "Completed" };
+const labels = { pending: "Pending", submitted: "Submitted", reviewed: "Reviewed", completed: "Completed" };
 
 function EventName({ entry, enrollment }: { entry: Entry; enrollment: string }) {
   const title = <>{entry.week !== null && <span className="student-event-week">Week {entry.week} · </span>}{entry.title}</>;
@@ -29,6 +29,7 @@ export async function TodayView({ context }: { context: StudentContext }) {
       <div className="student-summary">
         <section><h3>Application</h3><p>{applicationLabel}</p></section>
         <section><h3>Weekly Work</h3><p>{data.required ? data.submitted + " / " + data.required + " submitted" : "No required weeks published"}</p>
+          {data.required > 0 && <p className="student-muted">{data.assessed} assessed · {data.approved} approved</p>}
           <Button asChild variant="outline" size="sm"><Link href={studentHref("tasks", enrollment.id)}>Open Tasks <ArrowRight size={15} aria-hidden="true" /></Link></Button>
         </section>
         <section><h3>Offer Letter</h3><p>{data.offer?.student_storage_path ? "Your internship offer is available." : data.offer ? "Issued. The download file is not attached yet." : "No offer letter has been issued."}</p>

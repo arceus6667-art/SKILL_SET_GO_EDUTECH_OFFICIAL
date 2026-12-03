@@ -1,0 +1,42 @@
+.learning-card h2{margin-bottom:.65rem}
+.learning-week-tabs,.learning-editor-actions,.learning-resource-filters,.learning-task-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.learning-week-tabs{margin-bottom:.7rem}
+.learning-week-active{background:var(--olive);color:#fff;border-color:var(--olive)}
+.learning-week-active:hover{filter:brightness(.92)}
+.learning-task{margin-top:1.05rem;padding-top:1.05rem;border-top:1px solid var(--border)}
+.learning-task h3,.learning-resource-group h3{font-size:1.25rem;letter-spacing:-.018em}
+.learning-task-meta{color:var(--muted-foreground);font-size:.85rem;margin:.38rem 0 .8rem}
+.learning-task-copy{margin:.65rem 0}
+.learning-task-copy h4{font-size:.9rem;font-weight:750;margin:0}
+.learning-copy{white-space:pre-line;overflow-wrap:anywhere;color:var(--muted-foreground);font-size:.92rem}
+.learning-accordion{border:1px solid var(--border);border-radius:.68rem;margin:.6rem 0;overflow-wrap:anywhere}
+.learning-accordion summary{padding:.62rem .75rem;cursor:pointer;font-weight:750;font-size:.9rem}
+.learning-accordion summary span{color:var(--eyebrow);margin-left:.5rem;font-size:.78rem}
+.learning-accordion>div{padding:.15rem .75rem .65rem}
+.learning-resource-list{display:grid;gap:.42rem;margin:.6rem 0}
+.learning-resource-item{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .65rem;border:1px solid var(--border);border-radius:.55rem}
+.learning-resource-info{display:flex;align-items:flex-start;gap:.45rem;min-width:0;overflow-wrap:anywhere}
+.learning-resource-info svg{flex:none;margin-top:.18rem;color:var(--eyebrow)}
+.learning-resource-info span{font-size:.75rem;margin-left:.5rem;color:var(--muted-foreground)}
+.learning-resource-info p{font-size:.85rem;color:var(--muted-foreground)}
+.learning-resource-filters{align-items:end;margin-top:.8rem}
+.learning-resource-filters label,.submission-editor label{display:grid;gap:.24rem;font-size:.86rem;font-weight:700}
+.learning-resource-filters a,.learning-file-links a,.learning-task>p a{color:var(--eyebrow);text-decoration:underline}
+.learning-resource-group,.learning-attempts{margin-top:1rem}
+.submission-editor{display:grid;gap:.6rem;margin:.7rem 0}
+.submission-editor:empty{display:none}
+.submission-editor :is(input[type=url],textarea){border:1px solid var(--border);border-radius:.55rem;padding:.53rem .62rem;background:var(--card);color:var(--foreground);width:100%;font:inherit}
+.learning-upload{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.85rem;border:1px dashed var(--ring);border-radius:.65rem}
+.learning-upload svg{color:var(--eyebrow)}
+.learning-upload-progress{width:100%}
+.learning-upload-progress progress{width:100%;accent-color:var(--olive)}
+.learning-draft-files li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-bottom:1px solid var(--border)}
+.learning-draft-files span{overflow-wrap:anywhere}
+.learning-draft-files small{color:var(--muted-foreground);margin-left:.35rem}
+.learning-review-history li{border-top:1px solid var(--border);padding:.45rem 0;font-size:.87rem}
+.learning-feedback,.learning-feedback-error{padding:.55rem .65rem;border-radius:.5rem;background:var(--muted);font-size:.9rem}
+.learning-feedback-error{border:1px solid var(--gold)}
+.learning-dialog{margin:auto;padding:1.25rem;max-width:min(28rem,calc(100% - 2rem));color:var(--foreground)}
+.learning-dialog::backdrop{background:#14283f90}
+.learning-dialog p{margin:.5rem 0 .85rem}
+@media(max-width:520px){.learning-resource-item{align-items:flex-start}.learning-resource-item .button{white-space:nowrap}.learning-resource-info span{display:block;margin-left:0}}
