@@ -2,6 +2,8 @@
 
 import { emailPattern } from "@/lib/auth";
 import { gateway } from "@/lib/supabase/server";
+import { cookies } from "next/headers";
+import { signApplication } from "@/lib/payment-security";
 
 export type PublicState = { message: string; ok?: boolean; reference?: string; record?: Record<string, unknown> };
 
@@ -25,7 +27,10 @@ export async function submitApplication(_previous: PublicState, form: FormData):
   }
   if (form.get("accepted") !== "yes" || values.policies.length !== 3 || !values.policies.every((id) => uuid.test(id))) return { message: "Review and accept the current enrollment policies." };
   const result = await gateway("apply", values);
-  if (result.status === "ok" && typeof result.reference === "string") return { message: "Your application was received. Workspace access begins after enrollment approval.", ok: true, reference: result.reference };
+  if (result.status === "ok" && typeof result.reference === "string") {
+    (await cookies()).set("ssg-application", signApplication(result.reference,process.env.SSG_GATEWAY_SECRET!),{httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"lax",path:"/",maxAge:7*86400});
+    return { message: "Your application is saved. Proceed to the secure ₹500 enrollment payment below.", ok: true, reference: result.reference };
+  }
   const messages: Record<string, string> = {
     closed: "Registration for this programme and batch is closed.",
     full: "This batch has reached capacity.",

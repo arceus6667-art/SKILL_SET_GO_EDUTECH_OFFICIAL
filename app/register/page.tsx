@@ -8,11 +8,13 @@ import { Button } from "@/components/ui/button";
 import { batchDate } from "@/lib/batch";
 import { enrollmentAvailability, formatFee, getDomains, getPolicies } from "@/lib/public-data";
 import { gateway, hasGateway } from "@/lib/supabase/server";
+import { applicationReference } from "@/lib/cashfree";
 
 export const metadata: Metadata = { title: "Internship enrollment", alternates: { canonical: "/register" } };
 
 export default async function Register({ searchParams }: { searchParams: Promise<{ domain?: string | string[] }> }) {
   const { domain } = await searchParams;
+  const existingApplication=await applicationReference();
   const [domains, active, policies] = await Promise.all([getDomains(), enrollmentAvailability(), getPolicies()]);
   const selected = domains.find((item) => item.slug === domain);
   const { batch, phase, mode, url } = active;
@@ -25,6 +27,7 @@ export default async function Register({ searchParams }: { searchParams: Promise
 
   return <ContentPage label="Internship enrollment" title={selected?.title ?? "Get started"} description={message}>
     <Image className="registration-logo" src="/logo.webp" alt="Skill Set Go Edutech" width={110} height={110} />
+    {existingApplication && <p className="availability-message">Already applied in this browser? <Link className="back-link" href="/payment/return">Resume checkout or check payment status</Link>.</p>}
     <form className="selection-form" action="/register" method="get">
       <label htmlFor="domain">Internship domain</label>
       <div><select defaultValue={selected?.slug ?? ""} id="domain" name="domain" required>

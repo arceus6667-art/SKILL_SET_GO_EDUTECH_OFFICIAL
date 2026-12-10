@@ -11,14 +11,13 @@ function httpsUrl(value?: string) {
   }
 }
 
-const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-export const siteUrl = httpsUrl(process.env.SITE_URL) ?? (vercelHost ? httpsUrl("https://" + vercelHost) : undefined) ?? "https://skillsetgoedu.in";
+export const siteUrl = httpsUrl(process.env.SITE_URL) ?? "https://skillsetgoedu.in";
 
 const batch: Batch = {
   id: process.env.SSG_BATCH_ID?.trim() || "SSG-DEC-2026",
   startsAt: process.env.SSG_BATCH_START_AT || "2026-12-15T00:00:00+05:30",
   opensAt: process.env.SSG_BATCH_REGISTRATION_OPENS_AT || "2026-11-25T00:00:00+05:30",
-  closesAt: process.env.SSG_BATCH_REGISTRATION_CLOSES_AT || "2026-12-07T23:59:59+05:30",
+  closesAt: process.env.SSG_BATCH_REGISTRATION_CLOSES_AT || "2026-12-14T23:59:59+05:30",
   announcementEnabled: process.env.SSG_BATCH_ANNOUNCEMENT_ENABLED !== "false",
 };
 

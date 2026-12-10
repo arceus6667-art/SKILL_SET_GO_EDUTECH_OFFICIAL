@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { searchDocument, submitApplication, submitContact, type PublicState } from "@/app/public-actions";
 import { Button } from "@/components/ui/button";
+import { CashfreeCheckout } from "@/components/cashfree-checkout";
 
 const initial: PublicState = { message: "" };
 const policyLinks = { terms: "/terms-and-conditions", privacy: "/privacy-policy", refund: "/refund-policy" };
@@ -19,7 +20,7 @@ function Honeypot() {
 
 export function ApplyForm({ domain, batch, policies, linkedinRequired }: { domain: string; batch: string; policies: { id: string; kind: keyof typeof policyLinks; version: string }[]; linkedinRequired: boolean }) {
   const [state, action, pending] = useActionState(submitApplication, initial);
-  if (state.ok && state.reference) return <div><Feedback state={state} /><p>Application reference <strong>{state.reference}</strong></p></div>;
+  if (state.ok && state.reference) return <div><Feedback state={state} /><p>Application reference <strong>{state.reference}</strong></p><CashfreeCheckout/><Link className="back-link" href="/payment/return">Resume or check payment status</Link></div>;
   return <form action={action} className="gateway-form full-width">
     <input type="hidden" name="domain" value={domain} /><input type="hidden" name="batch" value={batch} />
     <Honeypot />

@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/card";
 import { description, journey, name } from "@/lib/content";
 import { getActiveBatch, getDomains } from "@/lib/public-data";
 import { publicConfig } from "@/lib/site-config";
+import { EnrollmentOffer } from "@/components/enrollment-offer";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -60,6 +61,7 @@ export default async function Home() {
       })}</div>
       <div className="benefits-action"><Button asChild variant="outline"><Link href="/verify">Verify a credential <ArrowUpRight size={17} aria-hidden="true" /></Link></Button></div>
     </section>}
+    <EnrollmentOffer />
     <EnrollmentNotice batch={batch} />
   </>;
 }

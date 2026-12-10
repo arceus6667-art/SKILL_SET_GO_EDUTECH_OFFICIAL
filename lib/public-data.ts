@@ -4,6 +4,7 @@ import { batchPhase, type Batch } from "@/lib/batch";
 import { programmes, type Programme } from "@/lib/content";
 import { publicConfig } from "@/lib/site-config";
 import { publicDb } from "@/lib/supabase/server";
+import { enrollmentFeeMinor, offerBenefits } from "@/lib/offer";
 
 export type Course = { slug: string; title: string; summary: string; description: string | null; difficulty: string; availability: string | null };
 export type PolicyKind = "terms" | "privacy" | "refund";
@@ -15,13 +16,13 @@ const strings = (value: unknown) => Array.isArray(value) ? value.filter((item): 
 
 export const getDomains = cache(async (): Promise<Domain[]> => {
   const db = publicDb();
-  if (!db) return [...programmes];
+  if (!db) return programmes.map(item=>({...item,fee:enrollmentFeeMinor,currency:"INR",benefits:offerBenefits}));
   const { data, error } = await db.from("internship_domains").select("slug,title,category,summary,duration,delivery,enrollment_enabled,overview,objectives,eligibility,prerequisites,roadmap,project,resources,benefits,fee_minor,currency");
-  if (error) return [...programmes];
+  if (error) return programmes.map(item=>({...item,fee:enrollmentFeeMinor,currency:"INR",benefits:offerBenefits}));
   return data.map((row) => ({
     slug: row.slug, title: row.title, category: row.category, summary: row.summary, duration: row.duration, delivery: row.delivery, enrollmentEnabled: row.enrollment_enabled,
     overview: row.overview ?? undefined, objectives: strings(row.objectives), eligibility: row.eligibility ?? undefined, prerequisites: row.prerequisites ?? undefined,
-    roadmap: strings(row.roadmap), project: row.project ?? "", resources: strings(row.resources), benefits: strings(row.benefits), fee: row.fee_minor ?? undefined, currency: row.currency ?? undefined,
+    roadmap: strings(row.roadmap), project: row.project ?? "", resources: strings(row.resources), benefits: offerBenefits, fee: enrollmentFeeMinor, currency: "INR",
   })).sort((a, b) => {
     const rank = (slug: string) => programmes.findIndex((programme) => programme.slug === slug);
     return (rank(a.slug) + programmes.length + 1) % (programmes.length + 1) - (rank(b.slug) + programmes.length + 1) % (programmes.length + 1) || a.title.localeCompare(b.title);

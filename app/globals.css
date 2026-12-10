@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+.enrollment-offer { display:grid; grid-template-columns:1.35fr 1fr; gap:3rem; align-items:start; }
+.enrollment-offer h2 {font-size:clamp(2rem,3vw,3rem);margin-bottom:1.5rem;}
+.enrollment-offer p {line-height:1.85; margin-bottom:1.2rem;}
+.enrollment-offer ul {list-style:none;padding:0;display:grid;gap:1rem;margin:2rem 0;font-size:1.08rem;}
+.enrollment-offer li span {color:var(--gold);margin-right:.6rem;}
+.pramman-feature {background:var(--card);border:1px solid var(--border);padding:2rem;border-radius:1rem;}
+.pramman-feature h3 {font-size:1.8rem;margin-bottom:1rem;}
+.offer-note,.cashfree-checkout small {font-size:.9rem;color:var(--muted-foreground);}
+.cashfree-checkout {padding:1.5rem;border:1px solid var(--border);border-radius:1rem;background:var(--card);margin:1.5rem 0;}
+@media(max-width:760px){.enrollment-offer{grid-template-columns:1fr;gap:2rem}.pramman-feature{padding:1.5rem}}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
