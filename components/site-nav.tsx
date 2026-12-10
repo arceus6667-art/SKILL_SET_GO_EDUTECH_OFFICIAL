@@ -8,7 +8,7 @@ import { useRef, useState } from "react";
 import { navigation } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 
-function ThemeSwitch() {
+export function ThemeSwitch() {
   const { resolvedTheme, setTheme } = useTheme();
   return <Button type="button" variant="outline" size="icon" aria-label="Toggle light and dark theme" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
     <Moon className="light-icon" size={17} aria-hidden="true" /><Sun className="dark-icon" size={17} aria-hidden="true" />

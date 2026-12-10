@@ -1,0 +1,398 @@
+body:has(.academy-admin) > .site-header,
+body:has(.academy-admin) > .site-footer {
+  display: none;
+}
+.academy-admin {
+  --admin-line: #dbe4f0;
+  --admin-paper: #f5f7fc;
+  --admin-ink: #10253f;
+  min-height: 100dvh;
+  background: var(--admin-paper);
+  color: var(--admin-ink);
+  font-size: 14px;
+}
+.academy-admin-sidebar {
+  width: 218px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: #10243e;
+  color: #d6e1f3;
+  overflow-y: auto;
+  padding: 36px 15px;
+  scrollbar-width: thin;
+  scrollbar-color: #6a7b91 #10243e;
+  z-index: 35;
+}
+.academy-admin-label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+  color: #e9bf68;
+  margin: 0 8px 38px;
+}
+.academy-admin-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.academy-admin-sidebar nav a {
+  padding: 14px 14px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.academy-admin-sidebar nav a:hover {
+  background: #1b3553;
+  color: white;
+}
+.academy-admin-sidebar nav a[aria-current="page"] {
+  background: #25415f;
+  box-shadow: inset 3px 0 #d6ac48;
+  color: white;
+}
+.academy-admin-main {
+  margin-left: 218px;
+  min-width: 0;
+}
+.academy-admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 40px;
+  background: white;
+  border-bottom: 1px solid var(--admin-line);
+  min-height: 96px;
+}
+.academy-admin-brand {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+.academy-admin-brand .brand span {
+  display: none;
+}
+.academy-admin-brand .brand-logo {
+  width: 50px;
+  height: 50px;
+}
+.academy-admin-brand > strong {
+  font-size: 14px;
+}
+.academy-admin-account {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.academy-admin-account > span {
+  padding: 10px 14px;
+  border: 1px solid #cedaeb;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 650;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.academy-admin-account button {
+  font-size: 14px;
+  border-color: #cedaeb;
+  border-radius: 7px;
+}
+.academy-admin-content {
+  padding: 36px clamp(24px, 4.5vw, 85px) 65px;
+  max-width: 1900px;
+  margin: auto;
+}
+.academy-admin-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 34px;
+  gap: 20px;
+}
+.academy-admin-title .eyebrow {
+  font-size: 11px;
+  color: #a57829;
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+}
+.academy-admin-title h1 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 450;
+  margin: 0;
+}
+.academy-admin-title > a {
+  display: inline-flex;
+  padding: 9px 16px;
+  border: 1px solid #cedaeb;
+  background: white;
+  border-radius: 7px;
+  font-weight: 600;
+}
+.academy-admin-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 15px;
+  background: white;
+  padding: 24px;
+  border: 1px solid var(--admin-line);
+  border-radius: 16px;
+  margin-bottom: 23px;
+}
+.academy-admin-filters label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+}
+.academy-admin-filters select,
+.academy-admin-filters input {
+  font-size: 14px;
+  min-height: 40px;
+  border: 1px solid #cedaeb;
+  border-radius: 6px;
+  background: white;
+  color: var(--admin-ink);
+  padding: 8px 12px;
+  max-width: 260px;
+}
+.academy-admin-filters input {
+  max-width: 220px;
+}
+.academy-admin-filters button,
+.academy-export {
+  border: 1px solid #cedaeb;
+  padding: 9px 15px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  background: white;
+}
+.academy-clear {
+  font-size: 13px;
+  color: #526981;
+  text-decoration: underline;
+}
+.academy-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 23px;
+}
+.academy-metric-grid article {
+  background: white;
+  border: 1px solid var(--admin-line);
+  border-radius: 16px;
+  padding: 24px;
+  min-height: 116px;
+}
+.academy-metric-grid article > span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+.academy-metric-grid strong {
+  font-family: var(--font-display);
+  font-weight: 450;
+  font-size: 30px;
+  line-height: 1.1;
+}
+.academy-admin-panel {
+  background: white;
+  border: 1px solid var(--admin-line);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.academy-admin-panel h2 {
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 7px;
+}
+.academy-admin-panel > p,
+.academy-record-count {
+  font-size: 14px;
+  color: #62738a;
+  margin-bottom: 20px;
+}
+.academy-admin .admin-table {
+  border-color: var(--admin-line);
+  background: white;
+}
+.academy-admin .admin-table th {
+  background: #f5f7fc;
+  color: #15304c;
+  font-size: 13px;
+  font-weight: 600;
+}
+.academy-admin .admin-table td {
+  font-size: 14px;
+  color: #203b57;
+}
+.academy-admin .admin-table th,
+.academy-admin .admin-table td {
+  border-color: var(--admin-line);
+}
+.academy-admin .admin-empty {
+  background: white;
+  border: 1px solid var(--admin-line);
+  border-radius: 14px;
+}
+.academy-admin .admin-empty p {
+  color: #62738a;
+}
+.academy-admin-mobile {
+  display: none;
+}
+.dark .academy-admin {
+  --admin-paper: #121f2d;
+  --admin-ink: #e4edf7;
+  --admin-line: #34475c;
+}
+.dark .academy-admin-header,
+.dark .academy-admin-filters,
+.dark .academy-metric-grid article,
+.dark .academy-admin-panel,
+.dark .academy-admin .admin-table,
+.dark .academy-admin .admin-empty,
+.dark .academy-admin-title > a,
+.dark .academy-admin-filters button,
+.dark .academy-export,
+.dark .academy-admin-filters select,
+.dark .academy-admin-filters input {
+  background: #1b2c3e;
+  color: #e4edf7;
+}
+.dark .academy-admin .admin-table th {
+  background: #21364b;
+  color: #e4edf7;
+}
+.dark .academy-admin .admin-table td {
+  color: #d3e0ef;
+}
+.dark .academy-admin-panel > p,
+.dark .academy-record-count {
+  color: #acbfd4;
+}
+@media (max-width: 1550px) {
+  .academy-metric-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .academy-admin-content {
+    padding-inline: 35px;
+  }
+  .academy-metric-grid article {
+    padding: 22px 20px;
+  }
+}
+@media (max-width: 1100px) {
+  .academy-metric-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .academy-admin-header {
+    padding: 20px 25px;
+  }
+  .academy-admin-account > span {
+    max-width: 200px;
+  }
+  .academy-admin-brand {
+    gap: 12px;
+  }
+  .academy-admin-brand > strong {
+    display: none;
+  }
+  .academy-admin-content {
+    padding-inline: 25px;
+  }
+}
+@media (max-width: 760px) {
+  .academy-admin-sidebar {
+    display: none;
+  }
+  .academy-admin-main {
+    margin: 0;
+  }
+  .academy-admin-header {
+    padding: 15px 18px;
+    gap: 10px;
+    min-height: 75px;
+  }
+  .academy-admin-brand .brand-logo {
+    width: 38px;
+    height: 38px;
+  }
+  .academy-admin-account > span {
+    max-width: 160px;
+    font-size: 12px;
+    padding: 9px;
+  }
+  .academy-admin-account button {
+    font-size: 13px;
+  }
+  .academy-admin-content {
+    padding: 24px 18px 45px;
+  }
+  .academy-admin-title {
+    margin-bottom: 22px;
+  }
+  .academy-admin-title h1 {
+    font-size: 28px;
+  }
+  .academy-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .academy-metric-grid article {
+    padding: 19px;
+    min-height: 110px;
+  }
+  .academy-metric-grid article > span {
+    font-size: 13px;
+  }
+  .academy-admin-filters {
+    padding: 19px;
+    gap: 12px;
+  }
+  .academy-admin-filters label {
+    flex: 1;
+    min-width: 120px;
+  }
+  .academy-admin-filters input,
+  .academy-admin-filters select {
+    width: 100%;
+    max-width: none;
+  }
+  .academy-admin-panel {
+    padding: 19px;
+  }
+  .academy-admin-mobile {
+    display: block;
+    background: #10243e;
+    color: white;
+    padding: 15px 20px;
+  }
+  .academy-admin-mobile summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .academy-admin-mobile nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .academy-admin-mobile a {
+    padding: 9px;
+    border-radius: 5px;
+  }
+  .academy-admin-mobile a[aria-current="page"] {
+    background: #25415f;
+    color: #e9bf68;
+  }
+}
