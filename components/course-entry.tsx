@@ -52,7 +52,7 @@ export async function CourseEntry() {
           </h2>
           <ul>
             {[
-              "Two Infosys Springboard courses",
+              "Simplilearn SkillUp + Infosys Springboard",
               "Three practical assignments",
               "30 questions + a dashboard operation",
               "Progress saved to your Google account",
@@ -77,7 +77,7 @@ export async function CourseEntry() {
           )}
           <small>
             {course
-              ? "Confirm your official certificate name before opening course links. Your course enrollment is separate from internships."
+              ? "Complete your registration and confirm your certificate name before opening course links. Your course enrollment is separate from internships."
               : "Course sign-in is temporarily unavailable. Please try again shortly."}
           </small>
         </Card>
@@ -85,13 +85,14 @@ export async function CourseEntry() {
       <div className="course-entry-notes">
         <h2>Learn. Apply. Demonstrate.</h2>
         <p>
-          Complete each external course on Infosys Springboard, then upload its
-          certificate for review. All three approved practical assignments count
-          as one milestone. A passed final assessment completes the fourth.
+          Complete each external course with its listed provider, then upload
+          its certificate for review. All three approved practical assignments
+          count as one milestone. A passed final assessment completes the
+          fourth.
         </p>
         <p>
-          External course access follows Infosys Springboard policies. Skill Set
-          Go Edutech issues the program credential after completion requirements
+          External course access follows each provider’s policies. Skill Set Go
+          Edutech issues the program credential after completion requirements
           are met.
         </p>
       </div>

@@ -111,13 +111,13 @@ export function CourseMilestones({
           </p>
           <Button asChild variant="outline">
             <a href={item.url} target="_blank" rel="noopener noreferrer">
-              Open on Infosys Springboard{" "}
+              Open on {item.provider}{" "}
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </Button>
           <small>
-            Opens a new tab. Your destination is retained through Infosys
-            sign-in.
+            Opens a new tab on {item.provider}. Follow the provider’s sign-in
+            instructions.
           </small>
           <CourseSubmission
             evidence={evidence.find((e) => e.slot === item.slot)}
@@ -144,7 +144,7 @@ export function CourseMilestones({
           of 3 practical submissions approved
         </p>
         <Button asChild variant="outline">
-          <Link href={`${coursePortal}?tab=assignments`}>View assignments</Link>
+          <Link href={`${coursePortal}?tab=tasks`}>View assignments</Link>
         </Button>
       </Card>
       <Card className="course-milestone">
@@ -159,7 +159,9 @@ export function CourseMilestones({
           {reviewLabel[exam?.status ?? "not_available"]}
         </span>
         <Button asChild variant="outline">
-          <Link href={`${coursePortal}?tab=exam`}>View examination</Link>
+          <Link href={`${coursePortal}?tab=tasks#final-exam`}>
+            View examination
+          </Link>
         </Button>
       </Card>
     </div>

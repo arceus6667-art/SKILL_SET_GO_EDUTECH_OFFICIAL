@@ -21,7 +21,7 @@ export function AuthTransit({ code, token, type, error, recovery = false }: { co
       const result = await response.json();
       if (!response.ok || !result.destination) { setMessage(result.error ?? "Sign-in could not be completed."); return; }
       setLoadingWorkspace(/^\/(student|admin|staff\/review)$/.test(result.destination));
-      router.replace(result.destination);
+      window.location.replace(result.destination);
     }).catch(() => setMessage("We couldn't verify your session. Check your connection and sign in again."));
   }, [code, token, type, error, recovery, router]);
 

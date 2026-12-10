@@ -1,12 +1,13 @@
 "use client";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   confirmCourseName,
   courseStaffAction,
   type CourseActionState,
 } from "@/app/courses/actions";
 import { Button } from "@/components/ui/button";
-import type { CourseConfig } from "@/lib/course-model";
+import { coursePortal, type CourseConfig } from "@/lib/course-model";
 const initial: CourseActionState = { message: "" };
 
 export function CertificateNameForm({
@@ -18,6 +19,10 @@ export function CertificateNameForm({
 }) {
   const [value, setValue] = useState(name);
   const [state, action, pending] = useActionState(confirmCourseName, initial);
+  const router = useRouter();
+  useEffect(() => {
+    if (state.ok && !name) router.replace(coursePortal);
+  }, [state.ok, name, router]);
   return (
     <form action={action} className="gateway-form course-form">
       <label htmlFor="course-email">Google email</label>
@@ -78,6 +83,11 @@ export function CourseConfigForm({ config }: { config: CourseConfig }) {
   );
   return (
     <form action={action} className="gateway-form course-form">
+      <p>
+        Program allocation: 28 hours. The replacement course has 6 hours of
+        video learning; an additional 5 h 32 min of learning is awaiting the
+        program owner’s content details before publication.
+      </p>
       {config.external_courses.map((item, i) => (
         <fieldset key={item.slot}>
           <legend>External course {i + 1}</legend>
@@ -89,6 +99,16 @@ export function CourseConfigForm({ config }: { config: CourseConfig }) {
             required
             maxLength={180}
           />
+          <label htmlFor={`provider-${i}`}>Provider</label>
+          <select
+            id={`provider-${i}`}
+            name={`provider_${i + 1}`}
+            defaultValue={item.provider}
+            required
+          >
+            <option>Infosys Springboard</option>
+            <option>Simplilearn SkillUp</option>
+          </select>
           <label htmlFor={`minutes-${i}`}>Estimated minutes</label>
           <input
             id={`minutes-${i}`}
@@ -99,7 +119,7 @@ export function CourseConfigForm({ config }: { config: CourseConfig }) {
             defaultValue={item.minutes}
             required
           />
-          <label htmlFor={`url-${i}`}>Infosys sign-in destination URL</label>
+          <label htmlFor={`url-${i}`}>Course destination URL</label>
           <input
             id={`url-${i}`}
             name={`url_${i + 1}`}

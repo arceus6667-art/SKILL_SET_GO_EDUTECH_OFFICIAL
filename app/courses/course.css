@@ -431,3 +431,117 @@
 .course-review-queue h2 {
   font-size: 1.7rem;
 }
+
+.exam-workspace {
+  display: grid;
+  gap: 1.5rem;
+}
+.exam-summary {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 5;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.exam-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.exam-summary-row [role="timer"] {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.7rem;
+}
+.exam-navigator {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.5rem;
+}
+.exam-navigator button {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+}
+.exam-navigator button[data-answered="true"] {
+  background: var(--muted);
+}
+.exam-navigator button[aria-current="step"] {
+  outline: 2px solid var(--ring);
+}
+.exam-choice {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  margin: 0.7rem 0;
+}
+.exam-choice input {
+  margin-top: 0.3rem;
+  accent-color: var(--accent);
+}
+.exam-workspace legend {
+  font-weight: 650;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+.exam-observation {
+  width: 100%;
+  padding: 1rem;
+  min-height: 110px;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+}
+@media (max-width: 600px) {
+  .exam-navigator {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .exam-summary {
+    position: static;
+  }
+  .exam-summary-row h2 {
+    font-size: 1.3rem;
+  }
+}
+.course-store { display: grid; gap: 1.5rem; }
+.course-store h2 { font-size:clamp(1.65rem,3vw,2.25rem); line-height:1.2; margin-bottom:.6rem; }
+.store-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; }
+.store-card { align-content: start; }
+.store-price { font-size: 2rem; }
+.store-price small { display: inline; font-weight: 400; }
+.store-delivery { border-top: 1px solid var(--border); padding-top: 1rem; display:grid; gap:1rem; }
+.store-purchased { color: #247747; display:flex; gap:.5rem; align-items:flex-start; overflow-wrap:anywhere; }
+.dark .store-purchased { color:#89dba8; }
+.store-feedback { white-space:pre-wrap; overflow-wrap:anywhere; }
+.course-store input:not([type="checkbox"]),.course-store select,.course-store textarea { width:100%; min-width:0; min-height:44px; padding:.75rem; border:1px solid var(--border); border-radius:.65rem; background:var(--card); color:var(--foreground); font:inherit; }
+.course-store label { display:grid; gap:.4rem; }
+.course-store .store-policy { display:flex; align-items:flex-start; gap:.7rem; }
+.store-policy input { margin-top:.4rem; min-width:20px; min-height:20px; }
+.course-store a { overflow-wrap:anywhere; }
+.course-tabs a { min-height:44px; display:flex; align-items:center; justify-content:center; }
+@media(max-width:600px) {
+ .store-grid { grid-template-columns:minmax(0,1fr); }
+ .course-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .course-tabs a { padding:.7rem .4rem; font-size:.9rem; }
+ .course-store .button { width:100%; white-space:normal; }
+}
+.registration-card {margin-block:2rem;}
+.registration-form {display:grid;gap:1.5rem;}
+.registration-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;}
+.registration-form label {display:grid;gap:.5rem;min-width:0;font-weight:600;}
+.registration-form input:not([type="checkbox"]) {width:100%;min-width:0;min-height:46px;padding:.8rem;border:1px solid var(--border);border-radius:.65rem;background:var(--card);color:var(--foreground);font:inherit;font-weight:400;}
+.registration-form input[readonly] {background:var(--muted);}
+.registration-policies {min-width:0;display:grid;gap:1rem;border:1px solid var(--border);border-radius:.65rem;padding:1.25rem;}
+.registration-policies a {text-decoration:underline;text-underline-offset:3px;}
+.registration-form .registration-accept {display:flex;align-items:flex-start;gap:.75rem;font-weight:400;}
+.registration-accept input {min-width:20px;min-height:20px;margin-top:.25rem;accent-color:var(--accent);}
+.registration-form > .button {justify-self:start;min-height:46px;white-space:normal;}
+@media(max-width:600px){.registration-fields{grid-template-columns:minmax(0,1fr);}.registration-card{padding:1.25rem;}.registration-form > .button{width:100%;}}

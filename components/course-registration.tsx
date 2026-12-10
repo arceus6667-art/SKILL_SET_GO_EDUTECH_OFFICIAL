@@ -1,0 +1,193 @@
+"use client";
+import { useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { coursePortal } from "@/lib/course-model";
+import {
+  policyLinks,
+  registrationDetails,
+  type RegistrationState,
+  type RegistrationDetails,
+} from "@/lib/course-registration";
+export function CourseRegistrationForm({
+  initial,
+}: {
+  initial: RegistrationState;
+}) {
+  const [details, setDetails] = useState<RegistrationDetails>({
+    name: initial.name ?? "",
+    phone: initial.profile.phone ?? "",
+    country: initial.profile.country ?? "",
+    institution: initial.profile.institution ?? "",
+    degree: initial.profile.degree ?? "",
+    specialization: initial.profile.specialization ?? "",
+    academic_year: initial.profile.academic_year ?? "",
+    linkedin: initial.profile.linkedin ?? "",
+  });
+  const [policies, setPolicies] = useState(initial.policies),
+    [accepted, setAccepted] = useState(false),
+    [busy, setBusy] = useState(false),
+    [message, setMessage] = useState("");
+  const lock = useRef(false);
+  const valid =
+    Boolean(registrationDetails(details)) && accepted && policies.length === 3;
+  const labels: [keyof RegistrationDetails, string, string, number][] = [
+    ["name", "Official certificate name", "text", 160],
+    ["phone", "Phone number with country code", "tel", 22],
+    ["country", "Country", "text", 80],
+    ["institution", "College or institution", "text", 180],
+    ["degree", "Degree", "text", 120],
+    ["specialization", "Specialization", "text", 120],
+    ["academic_year", "Academic year", "text", 40],
+    ["linkedin", "LinkedIn profile URL (optional)", "url", 1000],
+  ];
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (lock.current || !valid) return;
+    lock.current = true;
+    setBusy(true);
+    setMessage("");
+    try {
+      const response = await fetch("/api/courses/registration", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...details,
+          accepted,
+          policy_ids: policies.map((p) => p.id),
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        if (result.policies) {
+          setPolicies(result.policies);
+          setAccepted(false);
+        }
+        throw Error(
+          result.error || "Your registration could not be saved. Please retry.",
+        );
+      }
+      window.location.replace(coursePortal + "?tab=home");
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Your registration could not be saved. Please retry.",
+      );
+      setBusy(false);
+      lock.current = false;
+    }
+  }
+  return (
+    <Card className="course-panel registration-card">
+      <form onSubmit={submit} className="registration-form">
+        <div className="registration-fields">
+          <label>
+            Google email
+            <input
+              value={initial.email}
+              readOnly
+              type="email"
+              autoComplete="email"
+            />
+            <small>
+              Verified by Google. This address cannot be changed here.
+            </small>
+          </label>
+          {labels.map(([key, label, type, max]) => (
+            <label key={key}>
+              {label}
+              <input
+                name={key}
+                type={type}
+                value={details[key]}
+                onChange={(e) =>
+                  setDetails((d) => ({ ...d, [key]: e.target.value }))
+                }
+                required={key !== "linkedin"}
+                maxLength={max}
+                autoComplete={
+                  key === "name"
+                    ? "name"
+                    : key === "phone"
+                      ? "tel"
+                      : key === "country"
+                        ? "country-name"
+                        : key === "institution"
+                          ? "organization"
+                          : "off"
+                }
+                placeholder={
+                  key === "phone"
+                    ? "+91 98765 43210"
+                    : key === "linkedin"
+                      ? "https://www.linkedin.com/in/your-name"
+                      : undefined
+                }
+                dir={key === "name" ? "auto" : undefined}
+              />
+              {key === "phone" && (
+                <small>Include + and your country calling code.</small>
+              )}
+            </label>
+          ))}
+        </div>
+        <div className="course-name-preview">
+          <span>Certificate name preview</span>
+          <strong>
+            <bdi>{details.name.trim() || "Your official name"}</bdi>
+          </strong>
+          <small>Power BI Applied Analytics · Skill Set Go Edutech</small>
+        </div>
+        <fieldset className="registration-policies">
+          <legend>Review the current policy versions</legend>
+          {policies.map((p) => (
+            <p key={p.id}>
+              <a
+                href={policyLinks[p.kind].href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {policyLinks[p.kind].label} ↗
+              </a>
+              <small>
+                Version {p.version} · Published{" "}
+                {new Intl.DateTimeFormat("en-IN", {
+                  dateStyle: "long",
+                  timeZone: "Asia/Kolkata",
+                }).format(new Date(p.published_at))}
+              </small>
+            </p>
+          ))}
+          {policies.length !== 3 && (
+            <p role="alert">
+              The current policies could not be loaded. Please retry before
+              continuing.
+            </p>
+          )}
+          <label className="registration-accept">
+            <input
+              type="checkbox"
+              checked={accepted}
+              onChange={(e) => setAccepted(e.target.checked)}
+              required
+            />
+            <span>
+              I have reviewed and accept the policy versions listed above.
+            </span>
+          </label>
+        </fieldset>
+        <Button type="submit" variant="accent" disabled={!valid || busy}>
+          {busy
+            ? "Saving registration…"
+            : message
+              ? "Retry · Continue to Portal"
+              : "Continue to Portal"}
+        </Button>
+        <p role={message ? "alert" : "status"}>
+          {message || "Your course opens after your registration is saved."}
+        </p>
+      </form>
+    </Card>
+  );
+}

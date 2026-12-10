@@ -1,3 +1,8 @@
+import {
+  SessionNavigationProvider,
+  PublicNavigationOnly,
+} from "@/components/session-navigation";
+import { navigationSession } from "@/lib/navigation-server";
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
@@ -11,22 +16,59 @@ import "./gateway.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: name + " | Learn. Build. Prove.", template: "%s | " + name },
+  title: {
+    default: name + " | Learn. Build. Prove.",
+    template: "%s | " + name,
+  },
   description,
-  openGraph: { type: "website", locale: "en_IN", siteName: name, title: name, description, images: [{ url: "/logo.webp", width: 722, height: 720, alt: name }] },
-  twitter: { card: "summary", title: name, description, images: ["/logo.webp"] },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: name,
+    title: name,
+    description,
+    images: [{ url: "/logo.webp", width: 722, height: 720, alt: name }],
+  },
+  twitter: {
+    card: "summary",
+    title: name,
+    description,
+    images: ["/logo.webp"],
+  },
   icons: { icon: "/logo.webp" },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-IN" suppressHydrationWarning>
-    <body>
-      <ThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey="ssg-theme" disableTransitionOnChange>
-        <a href="#main" className="skip-link">Skip to main content</a>
-        <SiteHeader />
-        <main id="main" tabIndex={-1}>{children}</main>
-        <SiteFooter />
-      </ThemeProvider>
-    </body>
-  </html>;
+export default async function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  const navigation = await navigationSession();
+  return (
+    <html lang="en-IN" suppressHydrationWarning>
+      <body>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          storageKey="ssg-theme"
+          disableTransitionOnChange
+        >
+          <a href="#main" className="skip-link">
+            Skip to main content
+          </a>
+          <SessionNavigationProvider
+            initial={navigation}
+            key={navigation.key + navigation.kind}
+          >
+            <SiteHeader />
+            <main id="main" tabIndex={-1}>
+              {children}
+            </main>
+            <PublicNavigationOnly>
+              <SiteFooter />
+            </PublicNavigationOnly>
+          </SessionNavigationProvider>
+        </ThemeProvider>
+      </body>
+    </html>
+  );
 }

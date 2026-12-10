@@ -59,7 +59,7 @@ export async function courseStaffAction(
           external_courses: [1, 2].map((n) => ({
             slot: `external_${n}`,
             title: String(form.get(`title_${n}`) ?? "").trim(),
-            provider: "Infosys Springboard",
+            provider: String(form.get(`provider_${n}`) ?? "").trim(),
             minutes: Number(form.get(`minutes_${n}`)),
             url: String(form.get(`url_${n}`) ?? "").trim(),
           })),
@@ -82,7 +82,7 @@ export async function courseStaffAction(
     return {
       message:
         mode === "configure"
-          ? "Check both titles, positive durations, and the full Infosys sign-in destination links."
+          ? "Check both titles, providers, durations and approved course destination links."
           : "Review was not saved. Add feedback for requested changes, or refresh if this record changed.",
     };
   for (const path of [
