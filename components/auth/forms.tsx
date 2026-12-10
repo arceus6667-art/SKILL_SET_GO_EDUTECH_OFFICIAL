@@ -15,16 +15,12 @@ function Feedback({ state }: { state: AuthState }) {
 export function SignInForms({ staff, updated = false, enabled }: { staff: boolean; updated?: boolean; enabled: boolean }) {
   const [mode, setMode] = useState<"password" | "magic">("password");
   const [visible, setVisible] = useState(false);
-  const [google, googleAction, googlePending] = useActionState(signIn.bind(null, "google", staff), initial);
   const [password, passwordAction, passwordPending] = useActionState(signIn.bind(null, "password", staff), initial);
   const [magic, magicAction, magicPending] = useActionState(signIn.bind(null, "magic", staff), initial);
   return <>
     {updated && <p role="status" className="auth-feedback">Password updated. Sign in with your new password.</p>}
     {!enabled && <p role="status" className="auth-feedback">Online sign-in is temporarily unavailable.</p>}
-    <form action={googleAction} className="gateway-form">
-      <Button type="submit" variant="outline" disabled={googlePending || !enabled}>{googlePending ? "Opening Google…" : "Continue with Google"}</Button>
-      <Feedback state={google} />
-    </form>
+    <GoogleSignIn staff={staff} enabled={enabled} />
     <p className="auth-divider">or use your email</p>
     <div className="auth-modes" role="group" aria-label="Sign-in method">
       <Button type="button" variant={mode === "password" ? "outline" : "ghost"} size="sm" aria-pressed={mode === "password"} onClick={() => setMode("password")}>User ID &amp; Password</Button>
@@ -49,6 +45,15 @@ export function SignInForms({ staff, updated = false, enabled }: { staff: boolea
       <Link href={staff ? "/login" : "/staff/login"}>{staff ? "Student sign-in" : "Staff Access"}</Link>
     </div>
   </>;
+}
+
+export function GoogleSignIn({ staff = false, enabled, returnTo }: { staff?: boolean; enabled: boolean; returnTo?: string }) {
+  const [state, action, pending] = useActionState(signIn.bind(null, "google", staff), initial);
+  return <form action={action} className="gateway-form">
+    {returnTo && <input type="hidden" name="returnTo" value={returnTo} />}
+    <Button type="submit" variant="outline" disabled={pending || !enabled}>{pending ? "Opening Google…" : "Continue with Google"}</Button>
+    <Feedback state={state} />
+  </form>;
 }
 
 export function RecoveryForm({ reset }: { reset: boolean }) {

@@ -9,7 +9,7 @@ export function AdminShell({
   email,
   children,
 }: {
-  view: AdminView;
+  view: AdminView | "courses";
   email: string;
   children: React.ReactNode;
 }) {
@@ -28,7 +28,7 @@ export function AdminShell({
         <Link href="/" className="academy-admin-label">
           SKILL SET GO / STAFF
         </Link>
-        <nav aria-label="Admin sections">{links}</nav>
+        <nav aria-label="Admin sections">{links}<Link href="/admin/courses" aria-current={view === "courses" ? "page" : undefined}>Course management</Link></nav>
       </aside>
       <div className="academy-admin-main">
         <header className="academy-admin-header">
@@ -46,7 +46,7 @@ export function AdminShell({
         </header>
         <details className="academy-admin-mobile">
           <summary>Administration sections</summary>
-          <nav aria-label="Mobile admin sections">{links}</nav>
+          <nav aria-label="Mobile admin sections">{links}<Link href="/admin/courses" aria-current={view === "courses" ? "page" : undefined}>Course management</Link></nav>
         </details>
         <div className="academy-admin-content">{children}</div>
       </div>

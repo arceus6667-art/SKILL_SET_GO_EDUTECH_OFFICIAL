@@ -1,0 +1,360 @@
+.course-area h1 {
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  max-width: 900px;
+  margin: 1rem 0 1.25rem;
+}
+.course-entry-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  margin: 2rem 0 4rem;
+}
+.course-symbol {
+  display: inline-flex;
+  padding: 1rem;
+  background: var(--muted);
+  color: var(--eyebrow);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+.course-facts {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
+.course-facts span {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+.course-entry-card {
+  padding: 2.5rem;
+  display: grid;
+  gap: 1.2rem;
+}
+.course-entry-card h2 {
+  font-size: 2.5rem;
+}
+.course-entry-card ul {
+  display: grid;
+  gap: 1rem;
+  margin: 0.75rem 0;
+}
+.course-entry-card li {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+.course-entry-card li svg {
+  flex: none;
+  color: var(--eyebrow);
+}
+.course-area small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.course-entry-notes {
+  max-width: 800px;
+  display: grid;
+  gap: 1rem;
+}
+.course-entry-notes h2 {
+  font-size: 2rem;
+}
+.course-entry-notes p {
+  color: var(--muted-foreground);
+}
+.course-workspace {
+  max-width: 1100px;
+  padding-block: 2rem 5rem;
+}
+.course-workspace-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.course-account {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 0.6rem 1rem;
+  max-width: 75%;
+  overflow-wrap: anywhere;
+}
+.course-account summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.course-account > a {
+  display: block;
+  padding-block: 0.8rem;
+}
+.course-subtitle {
+  color: var(--muted-foreground);
+}
+.course-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  padding-block: 1rem;
+  margin-bottom: 1.5rem;
+}
+.course-tabs a {
+  padding: 0.6rem 1rem;
+  border-radius: 0.65rem;
+  font-weight: 600;
+}
+.course-tabs a[aria-current="page"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.course-panel,
+.course-progress-card,
+.course-milestone {
+  padding: 2rem;
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.course-panel h2,
+.course-progress-card h2,
+.course-milestone h2 {
+  font-size: 1.75rem;
+}
+.course-panel h3 {
+  font-size: 1.4rem;
+}
+.course-panel > p,
+.course-milestone > p {
+  color: var(--muted-foreground);
+}
+.course-progress-card {
+  margin-bottom: 1.5rem;
+  background: var(--hero);
+}
+.course-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.course-progress-heading strong {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+}
+.course-progress-heading .eyebrow {
+  margin-bottom: 0.7rem;
+}
+.course-progress-track {
+  height: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.course-progress-track span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.course-progress-card > p {
+  font-size: 0.9rem;
+  color: var(--muted-foreground);
+}
+.course-progress-card > .button {
+  justify-self: start;
+}
+.course-milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.course-milestone {
+  align-content: start;
+  scroll-margin-top: 2rem;
+}
+.course-milestone-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.course-milestone-heading svg {
+  color: var(--eyebrow);
+}
+.course-step {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.6rem;
+  font-weight: 650;
+}
+.course-status {
+  display: inline-block;
+  justify-self: start;
+  padding: 0.35rem 0.65rem;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.course-status[data-status="approved"] {
+  color: var(--eyebrow);
+}
+.course-submission {
+  display: grid;
+  gap: 0.8rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+  margin-top: 0.4rem;
+}
+.course-file-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: underline;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.course-form {
+  width: 100%;
+  max-width: 620px;
+  margin-block: 1rem;
+}
+.course-form input,
+.course-form select,
+.course-form textarea,
+.course-upload input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 0.75rem;
+  font: inherit;
+}
+.course-form input[readonly] {
+  background: var(--muted);
+}
+.course-form fieldset {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+}
+.course-name-preview {
+  display: grid;
+  gap: 0.75rem;
+  background: var(--hero);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.course-name-preview span {
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+.course-name-preview strong {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+}
+.course-form .course-check {
+  display: flex;
+  gap: 0.7rem;
+  align-items: start;
+  font-weight: 400;
+}
+.course-check input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-top: 0.2rem;
+  accent-color: var(--accent);
+}
+.course-assignment {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.8rem;
+}
+.course-onboarding {
+  max-width: 760px;
+  margin-inline: auto;
+}
+.course-onboarding > .course-symbol {
+  justify-self: start;
+}
+.course-admin-heading {
+  margin-top: 2rem;
+}
+.course-panel summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.course-upload input::file-selector-button {
+  background: var(--muted);
+  color: var(--foreground);
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  margin-right: 0.5rem;
+}
+@media (max-width: 760px) {
+  .course-entry-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+  .course-entry-card {
+    padding: 1.5rem;
+  }
+  .course-milestone-grid {
+    grid-template-columns: 1fr;
+  }
+  .course-panel,
+  .course-progress-card,
+  .course-milestone {
+    padding: 1.25rem;
+  }
+  .course-tabs {
+    gap: 0.15rem;
+  }
+  .course-tabs a {
+    padding: 0.6rem 0.7rem;
+    font-size: 0.9rem;
+  }
+  .course-area h1 {
+    font-size: 2.6rem;
+  }
+  .course-progress-heading h2 {
+    font-size: 1.4rem;
+  }
+  .course-progress-heading strong {
+    font-size: 2rem;
+  }
+  .course-progress-card > .button {
+    width: 100%;
+  }
+  .course-workspace-top {
+    margin-bottom: 1.5rem;
+  }
+  .course-facts {
+    margin-top: 1.2rem;
+  }
+  .course-name-preview {
+    padding: 1rem;
+  }
+}

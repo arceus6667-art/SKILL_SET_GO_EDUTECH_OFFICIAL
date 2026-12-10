@@ -1,0 +1,74 @@
+import "server-only";
+import { publicDb, sessionDb } from "@/lib/supabase/server";
+import {
+  courseSlug,
+  type CourseConfig,
+  type CourseEnrollment,
+  type Evidence,
+  type ExamRecord,
+} from "@/lib/course-model";
+
+export async function getPowerBi() {
+  const db = publicDb();
+  if (!db) return null;
+  const { data: course } = await db
+    .from("courses")
+    .select("id,title,summary")
+    .eq("slug", courseSlug)
+    .maybeSingle();
+  if (!course) return null;
+  const { data: config } = await db
+    .from("course_configuration")
+    .select("*")
+    .eq("course_id", course.id)
+    .maybeSingle();
+  return config ? { ...course, config: config as CourseConfig } : null;
+}
+export async function courseSession(mutable = false) {
+  const db = await sessionDb(mutable);
+  const user = db ? (await db.auth.getUser()).data.user : null;
+  return { db, user };
+}
+export async function getCourseState() {
+  const { db, user } = await courseSession();
+  if (!db || !user?.email_confirmed_at) return { kind: "signed-out" as const };
+  const enrolled = await db.rpc("ssg_course_action", {
+    p_action: "enroll",
+    p_data: {},
+  });
+  if (enrolled.error || !enrolled.data?.id)
+    return {
+      kind: "unavailable" as const,
+      message: enrolled.error?.message ?? "Course access is unavailable.",
+    };
+  const enrollment = enrolled.data as CourseEnrollment;
+  const [evidence, exam, certificate] = await Promise.all([
+    db
+      .from("course_evidence")
+      .select("id,slot,status,feedback,object_path,submitted_at")
+      .eq("enrollment_id", enrollment.id),
+    db
+      .from("course_exam_results")
+      .select("status,passed_at")
+      .eq("enrollment_id", enrollment.id)
+      .maybeSingle(),
+    db
+      .from("course_credentials")
+      .select("issued_at,document_number")
+      .eq("enrollment_id", enrollment.id)
+      .maybeSingle(),
+  ]);
+  if (evidence.error || exam.error || certificate.error)
+    return {
+      kind: "unavailable" as const,
+      message: "Your saved course status could not be loaded. Please retry.",
+    };
+  return {
+    kind: "ready" as const,
+    user,
+    enrollment,
+    evidence: evidence.data as Evidence[],
+    exam: exam.data as ExamRecord | null,
+    certificate: certificate.data,
+  };
+}

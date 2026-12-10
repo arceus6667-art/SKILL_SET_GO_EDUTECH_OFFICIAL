@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { accountAccess, authCookie, flowCookie, recoveryCookie } from "@/lib/auth";
 import { siteUrl } from "@/lib/site-config";
 import { sessionDb } from "@/lib/supabase/server";
+import { courseReturn, courseReturnCookie } from "@/lib/course-model";
 
 const destinations = { student: "/student", admin: "/admin", reviewer: "/staff/review", mfa: "/staff/mfa", new: "/register", pending: "/auth/status?state=pending", suspended: "/auth/status?state=suspended" };
 
@@ -32,6 +33,15 @@ export async function POST(request: NextRequest) {
     return reply({ error: "This recovery or sign-in link is invalid or expired. Request a new link." }, 400);
   }
 
+  const returnTo = courseReturn(jar.get(courseReturnCookie)?.value);
+  if (returnTo && jar.get(flowCookie)?.value !== "staff") {
+    const enrolled = await db.rpc("ssg_course_action", { p_action: "enroll", p_data: {} });
+    if (enrolled.error) return reply({ error: "Course sign-in could not be verified. Continue with Google from Courses and try again." }, 403);
+    jar.delete(courseReturnCookie);
+    jar.delete(flowCookie);
+    return reply({ destination: returnTo });
+  }
+  jar.delete(courseReturnCookie);
   const access = await accountAccess(true);
   if (access.status === "unavailable") return reply({ error: "We couldn't check account access. Please try again." }, 503);
   if (access.status === "signed-out") return reply({ error: "Your session is inactive. Please sign in again." }, 401);

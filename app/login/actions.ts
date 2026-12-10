@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { accountAccess, authCookie, emailPattern, flowCookie, recoveryCookie, studentIdPattern } from "@/lib/auth";
 import { siteUrl } from "@/lib/site-config";
 import { gateway, sessionDb } from "@/lib/supabase/server";
+import { courseReturn, courseReturnCookie } from "@/lib/course-model";
 
 export type AuthState = { message: string; ok?: boolean };
 const genericFailure = "We couldn't sign you in. Check your details and try again.";
@@ -18,6 +19,9 @@ export async function signIn(mode: "google" | "password" | "magic" | "recovery",
   const jar = await cookies();
   const callback = new URL(mode === "recovery" ? "/auth/recovery" : "/auth/callback", siteUrl).href;
   jar.set(flowCookie, staff ? "staff" : "student", authCookie);
+  jar.delete(courseReturnCookie);
+  const returnTo = courseReturn(form.get("returnTo"));
+  if (mode === "google" && !staff && returnTo) jar.set(courseReturnCookie, returnTo, authCookie);
 
   if (mode === "google") {
     const { data, error } = await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: callback, skipBrowserRedirect: true } });

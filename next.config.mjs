@@ -1,4 +1,5 @@
 const config = {
+  experimental: { serverActions: { bodySizeLimit: "10mb" } },
   poweredByHeader: false,
   async headers() {
     return [{
