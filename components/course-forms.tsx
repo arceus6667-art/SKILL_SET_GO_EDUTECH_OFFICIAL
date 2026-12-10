@@ -2,12 +2,11 @@
 import { useActionState, useState } from "react";
 import {
   confirmCourseName,
-  uploadCourseEvidence,
   courseStaffAction,
   type CourseActionState,
 } from "@/app/courses/actions";
 import { Button } from "@/components/ui/button";
-import type { CourseConfig, Evidence } from "@/lib/course-model";
+import type { CourseConfig } from "@/lib/course-model";
 const initial: CourseActionState = { message: "" };
 
 export function CertificateNameForm({
@@ -70,38 +69,7 @@ export function CertificateNameForm({
   );
 }
 
-export function EvidenceUpload({
-  slot,
-  label,
-}: {
-  slot: string;
-  label: string;
-}) {
-  const [state, action, pending] = useActionState(
-    uploadCourseEvidence.bind(null, slot),
-    initial,
-  );
-  return (
-    <form action={action} className="gateway-form course-upload">
-      <label htmlFor={`upload-${slot}`}>{label}</label>
-      <input
-        id={`upload-${slot}`}
-        name="file"
-        type="file"
-        accept="application/pdf,.pdf"
-        required
-        aria-describedby={`hint-${slot}`}
-      />
-      <small id={`hint-${slot}`}>
-        PDF only · up to 3 MB · private staff review
-      </small>
-      <Button type="submit" variant="outline" disabled={pending}>
-        {pending ? "Submitting…" : "Upload for review"}
-      </Button>
-      <p role={state.ok ? "status" : "alert"}>{state.message}</p>
-    </form>
-  );
-}
+export { EvidenceUpload } from "@/components/course-upload";
 
 export function CourseConfigForm({ config }: { config: CourseConfig }) {
   const [state, action, pending] = useActionState(
@@ -144,40 +112,6 @@ export function CourseConfigForm({ config }: { config: CourseConfig }) {
       ))}
       <Button type="submit" disabled={pending}>
         {pending ? "Saving…" : "Save course configuration"}
-      </Button>
-      <p role={state.ok ? "status" : "alert"}>{state.message}</p>
-    </form>
-  );
-}
-
-export function EvidenceReview({ evidence }: { evidence: Evidence }) {
-  const [state, action, pending] = useActionState(
-    courseStaffAction.bind(null, "review"),
-    initial,
-  );
-  return (
-    <form action={action} className="gateway-form course-form">
-      <input type="hidden" name="id" value={evidence.id} />
-      <input type="hidden" name="object_path" value={evidence.object_path} />
-      <label htmlFor={`status-${evidence.id}`}>Review decision</label>
-      <select
-        id={`status-${evidence.id}`}
-        name="status"
-        defaultValue="changes_requested"
-      >
-        <option value="changes_requested">Changes requested</option>
-        <option value="approved">Approved</option>
-      </select>
-      <label htmlFor={`feedback-${evidence.id}`}>
-        Feedback (required for changes)
-      </label>
-      <textarea
-        id={`feedback-${evidence.id}`}
-        name="feedback"
-        maxLength={2000}
-      />
-      <Button type="submit" disabled={pending}>
-        {pending ? "Saving…" : "Save review"}
       </Button>
       <p role={state.ok ? "status" : "alert"}>{state.message}</p>
     </form>

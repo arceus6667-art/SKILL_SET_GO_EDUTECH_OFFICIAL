@@ -14,16 +14,32 @@ export async function GET(
     return fail(404);
   const { db, user } = await courseSession();
   if (!db || !user) return fail(401);
-  const { data, error } = await db
-    .from("course_evidence")
-    .select("object_path")
+  let { data, error } = await db
+    .from("course_submission_versions")
+    .select("object_path,file_name")
     .eq("id", id)
     .maybeSingle();
+  if (!data && !error) {
+    const current = await db
+      .from("course_evidence")
+      .select("current_version_id")
+      .eq("id", id)
+      .maybeSingle();
+    if (current.data?.current_version_id) {
+      const version = await db
+        .from("course_submission_versions")
+        .select("object_path,file_name")
+        .eq("id", current.data.current_version_id)
+        .maybeSingle();
+      data = version.data;
+      error = version.error;
+    }
+  }
   if (error || !data) return fail(404);
   const signed = await db.storage
     .from("course-evidence")
     .createSignedUrl(data.object_path, 60, {
-      download: "course-submission.pdf",
+      download: data.file_name,
     });
   if (signed.error || !signed.data) return fail(404);
   const response = NextResponse.redirect(signed.data.signedUrl);

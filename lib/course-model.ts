@@ -26,6 +26,7 @@ export type CourseConfig = {
   }[];
 };
 export type CourseEnrollment = {
+  course_id: string;
   id: string;
   user_id: string;
   certificate_name: string | null;
@@ -33,6 +34,7 @@ export type CourseEnrollment = {
   status: string;
 };
 export type Evidence = {
+  current_version_id?: string;
   id: string;
   slot: string;
   status: string;

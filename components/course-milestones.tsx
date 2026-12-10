@@ -3,6 +3,7 @@ import { ArrowUpRight, CheckCircle2, Circle } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { EvidenceUpload } from "@/components/course-forms";
+import type { SubmissionVersion } from "@/lib/course-tasks";
 import {
   coursePortal,
   courseProgress,
@@ -16,10 +17,12 @@ export function CourseSubmission({
   evidence,
   slot,
   label,
+  versions = [],
 }: {
   evidence?: Evidence;
   slot: string;
   label: string;
+  versions?: SubmissionVersion[];
 }) {
   return (
     <div className="course-submission">
@@ -31,6 +34,18 @@ export function CourseSubmission({
           <strong>Staff feedback:</strong> {evidence.feedback}
         </p>
       )}
+      {evidence?.current_version_id &&
+        versions.find((v) => v.id === evidence.current_version_id) && (
+          <p className="course-version-label">
+            Version{" "}
+            {
+              versions.find((v) => v.id === evidence.current_version_id)
+                ?.version
+            }{" "}
+            · Submitted{" "}
+            {new Date(evidence.submitted_at).toLocaleDateString("en-IN")}
+          </p>
+        )}
       {evidence && (
         <Link
           className="course-file-link"
@@ -38,7 +53,7 @@ export function CourseSubmission({
           target="_blank"
           rel="noopener noreferrer"
         >
-          View submitted PDF <ArrowUpRight size={14} aria-hidden="true" />
+          View submitted file <ArrowUpRight size={14} aria-hidden="true" />
         </Link>
       )}
       {(!evidence || evidence.status === "changes_requested") && (
@@ -69,10 +84,12 @@ export function CourseMilestones({
   config,
   evidence,
   exam,
+  versions = [],
 }: {
   config: CourseConfig;
   evidence: Evidence[];
   exam: ExamRecord | null;
+  versions?: SubmissionVersion[];
 }) {
   const progress = courseProgress(evidence, exam);
   return (
@@ -106,6 +123,7 @@ export function CourseMilestones({
             evidence={evidence.find((e) => e.slot === item.slot)}
             slot={item.slot}
             label="Upload completion certificate"
+            versions={versions}
           />
         </Card>
       ))}

@@ -8,27 +8,43 @@ export function AdminShell({
   view,
   email,
   children,
+  courseOnly = false,
 }: {
   view: AdminView | "courses";
   email: string;
   children: React.ReactNode;
+  courseOnly?: boolean;
 }) {
-  const links = Object.entries(adminViews).map(([id, title]) => (
-    <Link
-      key={id}
-      href={"/admin?view=" + id}
-      aria-current={id === view ? "page" : undefined}
-    >
-      {title}
-    </Link>
-  ));
+  const links = courseOnly
+    ? [
+        <Link key="review" href="/staff/review">
+          Reviewer workspace
+        </Link>,
+      ]
+    : Object.entries(adminViews).map(([id, title]) => (
+        <Link
+          key={id}
+          href={"/admin?view=" + id}
+          aria-current={id === view ? "page" : undefined}
+        >
+          {title}
+        </Link>
+      ));
   return (
     <div className="academy-admin">
       <aside className="academy-admin-sidebar">
         <Link href="/" className="academy-admin-label">
           SKILL SET GO / STAFF
         </Link>
-        <nav aria-label="Admin sections">{links}<Link href="/admin/courses" aria-current={view === "courses" ? "page" : undefined}>Course management</Link></nav>
+        <nav aria-label="Admin sections">
+          {links}
+          <Link
+            href="/admin/courses"
+            aria-current={view === "courses" ? "page" : undefined}
+          >
+            Course management
+          </Link>
+        </nav>
       </aside>
       <div className="academy-admin-main">
         <header className="academy-admin-header">
@@ -46,7 +62,15 @@ export function AdminShell({
         </header>
         <details className="academy-admin-mobile">
           <summary>Administration sections</summary>
-          <nav aria-label="Mobile admin sections">{links}<Link href="/admin/courses" aria-current={view === "courses" ? "page" : undefined}>Course management</Link></nav>
+          <nav aria-label="Mobile admin sections">
+            {links}
+            <Link
+              href="/admin/courses"
+              aria-current={view === "courses" ? "page" : undefined}
+            >
+              Course management
+            </Link>
+          </nav>
         </details>
         <div className="academy-admin-content">{children}</div>
       </div>

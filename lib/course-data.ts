@@ -1,4 +1,5 @@
 import "server-only";
+import type { SubmissionVersion } from "@/lib/course-tasks";
 import { publicDb, sessionDb } from "@/lib/supabase/server";
 import {
   courseSlug,
@@ -42,10 +43,12 @@ export async function getCourseState() {
       message: enrolled.error?.message ?? "Course access is unavailable.",
     };
   const enrollment = enrolled.data as CourseEnrollment;
-  const [evidence, exam, certificate] = await Promise.all([
+  const [evidence, exam, certificate, versions, dataset] = await Promise.all([
     db
       .from("course_evidence")
-      .select("id,slot,status,feedback,object_path,submitted_at")
+      .select(
+        "id,slot,status,feedback,object_path,submitted_at,current_version_id",
+      )
       .eq("enrollment_id", enrollment.id),
     db
       .from("course_exam_results")
@@ -57,8 +60,24 @@ export async function getCourseState() {
       .select("issued_at,document_number")
       .eq("enrollment_id", enrollment.id)
       .maybeSingle(),
+    db
+      .from("course_submission_versions")
+      .select("*")
+      .eq("enrollment_id", enrollment.id)
+      .order("version", { ascending: false }),
+    db
+      .from("course_datasets")
+      .select("approved_at,description")
+      .eq("course_id", enrollment.course_id)
+      .maybeSingle(),
   ]);
-  if (evidence.error || exam.error || certificate.error)
+  if (
+    evidence.error ||
+    exam.error ||
+    certificate.error ||
+    versions.error ||
+    dataset.error
+  )
     return {
       kind: "unavailable" as const,
       message: "Your saved course status could not be loaded. Please retry.",
@@ -70,5 +89,7 @@ export async function getCourseState() {
     evidence: evidence.data as Evidence[],
     exam: exam.data as ExamRecord | null,
     certificate: certificate.data,
+    versions: versions.data as SubmissionVersion[],
+    dataset: dataset.data,
   };
 }

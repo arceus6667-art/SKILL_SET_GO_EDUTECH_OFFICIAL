@@ -1,3 +1,4 @@
+import { CourseAssignments } from "@/components/course-assignments";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -6,10 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { GoogleSignIn } from "@/components/auth/forms";
 import { CertificateNameForm } from "@/components/course-forms";
-import {
-  CourseMilestones,
-  CourseSubmission,
-} from "@/components/course-milestones";
+import { CourseMilestones } from "@/components/course-milestones";
 import { signOut } from "@/app/login/actions";
 import { getCourseState, getPowerBi } from "@/lib/course-data";
 import { coursePortal, courseProgress, reviewLabel } from "@/lib/course-model";
@@ -159,31 +157,15 @@ export default async function CoursePortalPage({
               config={course.config}
               evidence={evidence}
               exam={exam}
+              versions={state.versions}
             />
           )}
           {active === "Assignments" && (
-            <Card className="course-panel">
-              <h2>Power BI Practical</h2>
-              <p>
-                9 h 12 min · Three assignments count as one milestone.
-                Assignment briefs and assessment rules will be published in the
-                next course phase. Submissions remain saved independently.
-              </p>
-              {[1, 2, 3].map((n) => (
-                <div className="course-assignment" key={n}>
-                  <h3>Practical assignment {n}</h3>
-                  <p>
-                    Upload your assignment PDF when your staff-provided brief is
-                    ready.
-                  </p>
-                  <CourseSubmission
-                    slot={`practical_${n}`}
-                    evidence={evidence.find((e) => e.slot === `practical_${n}`)}
-                    label={`Assignment ${n} PDF`}
-                  />
-                </div>
-              ))}
-            </Card>
+            <CourseAssignments
+              evidence={evidence}
+              datasetReady={Boolean(state.dataset?.approved_at)}
+              versions={state.versions}
+            />
           )}
           {active === "Exam" && (
             <Card className="course-panel">

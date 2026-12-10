@@ -1,6 +1,5 @@
 "use server";
 
-import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { accountAccess } from "@/lib/auth";
 import { courseSession } from "@/lib/course-data";
@@ -40,62 +39,17 @@ export async function confirmCourseName(
   };
 }
 
-export async function uploadCourseEvidence(
-  slot: string,
-  _previous: CourseActionState,
-  form: FormData,
-): Promise<CourseActionState> {
-  if (!/^(external_[12]|practical_[123])$/.test(slot))
-    return { message: "Unknown submission." };
-  const file = form.get("file");
-  if (
-    !(file instanceof File) ||
-    file.type !== "application/pdf" ||
-    file.size < 5 ||
-    file.size > 3 * 1024 * 1024 ||
-    (await file.slice(0, 5).text()) !== "%PDF-"
-  )
-    return { message: "Choose a PDF document up to 3 MB." };
-  const { db, user } = await courseSession(true);
-  if (!db || !user?.email_confirmed_at)
-    return { message: "Sign in with Google again to upload." };
-  const enrolled = await db.rpc("ssg_course_action", {
-    p_action: "enroll",
-    p_data: {},
-  });
-  if (enrolled.error || !enrolled.data?.name_confirmed_at)
-    return { message: "Confirm your certificate name before uploading." };
-  const path = `${enrolled.data.id}/${randomUUID()}.pdf`;
-  const upload = await db.storage
-    .from("course-evidence")
-    .upload(path, file, { contentType: "application/pdf", upsert: false });
-  if (upload.error)
-    return { message: "Upload failed. Check your connection and try again." };
-  const submitted = await db.rpc("ssg_course_action", {
-    p_action: "submit",
-    p_data: { slot, object_path: path },
-  });
-  if (submitted.error) {
-    await db.storage.from("course-evidence").remove([path]);
-    return {
-      message:
-        "This submission could not be saved. Refresh to check whether it is already pending or approved.",
-    };
-  }
-  revalidatePath(coursePortal);
-  revalidatePath("/admin/courses");
-  return {
-    message: "PDF submitted for staff review. Progress updates after approval.",
-    ok: true,
-  };
-}
-
 export async function courseStaffAction(
-  mode: "configure" | "review",
+  mode: "configure" | "review" | "approve_dataset",
   _previous: CourseActionState,
   form: FormData,
 ): Promise<CourseActionState> {
-  if ((await accountAccess(true)).status !== "admin")
+  const access = (await accountAccess(true)).status;
+  if (
+    mode === "review"
+      ? !["admin", "reviewer"].includes(access)
+      : access !== "admin"
+  )
     return { message: "Verified administrator access is required." };
   const { db } = await courseSession(true);
   if (!db) return { message: "Database unavailable." };
@@ -112,9 +66,13 @@ export async function courseStaffAction(
         }
       : {
           id: form.get("id"),
-          object_path: form.get("object_path"),
+          submission_id: form.get("submission_id"),
+          admin_note: String(form.get("admin_note") ?? "").slice(0, 4001),
+          checklist: Object.fromEntries(
+            form.getAll("checklist").map((key) => [String(key), true]),
+          ),
           status: form.get("status"),
-          feedback: String(form.get("feedback") ?? "").slice(0, 2001),
+          feedback: String(form.get("feedback") ?? "").slice(0, 4001),
         };
   const { error } = await db.rpc("ssg_course_action", {
     p_action: mode,
