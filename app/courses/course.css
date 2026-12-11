@@ -545,3 +545,59 @@
 .registration-accept input {min-width:20px;min-height:20px;margin-top:.25rem;accent-color:var(--accent);}
 .registration-form > .button {justify-self:start;min-height:46px;white-space:normal;}
 @media(max-width:600px){.registration-fields{grid-template-columns:minmax(0,1fr);}.registration-card{padding:1.25rem;}.registration-form > .button{width:100%;}}
+
+/* Course workspace navigation is always within reach on a phone. */
+.course-tabs a { gap:.5rem; }
+.course-tabs a > svg { flex:none; }
+.course-tabs a > span { min-width:0; }
+.course-workspace :is(fieldset,form,.course-field,.course-assignment) { min-width:0; }
+.course-workspace :is(input,textarea,select) { max-width:100%; }
+.course-account summary { overflow-wrap:anywhere; }
+.course-upload input[type="file"] { width:100%; min-width:0; }
+.course-upload input[type="file"]::file-selector-button { min-height:40px; }
+.course-review-queue { min-width:0; }
+
+@media(max-width:760px) {
+  .course-workspace { padding-top:1.25rem; }
+  .course-workspace:has(.course-tabs) { padding-bottom:calc(7rem + env(safe-area-inset-bottom)); }
+  .course-workspace h1 { font-size:clamp(2rem,7.5vw,3rem); line-height:1.15; }
+  .course-workspace-top { flex-wrap:wrap; gap:.75rem; margin-bottom:1.5rem; }
+  .course-account { max-width:100%; padding:.65rem .85rem; }
+  .course-account summary { min-height:24px; }
+  .course-account > a { min-height:44px; }
+  .course-tabs {
+    position:fixed; inset:auto 0 0; z-index:30;
+    display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:.15rem; padding:.45rem max(.35rem,env(safe-area-inset-right)) calc(.45rem + env(safe-area-inset-bottom)) max(.35rem,env(safe-area-inset-left));
+    margin:0; border:0; border-top:1px solid var(--border);
+    background:var(--card); box-shadow:0 -4px 20px #14283f0a;
+  }
+  .course-tabs a {
+    flex-direction:column; gap:.25rem; min-height:58px; padding:.4rem .15rem;
+    font-size:.72rem; line-height:1.2; text-align:center; border-radius:.65rem;
+  }
+  .course-tabs a > span { max-width:100%; }
+  .course-tabs a[aria-current="page"] { color:var(--accent-foreground); }
+  .course-subtitle { font-size:.95rem; margin-bottom:1.5rem; overflow-wrap:anywhere; }
+  .course-milestone-grid, .store-grid { grid-template-columns:minmax(0,1fr); }
+  .course-progress-heading { flex-wrap:wrap; }
+  .course-panel,.course-progress-card,.course-milestone { padding:1.25rem; gap:1rem; }
+  .course-panel h2,.course-milestone h2 { font-size:1.6rem; }
+  .course-entry-card h2 { font-size:clamp(2rem,7vw,2.5rem); }
+  .course-panel .button,.course-milestone .button,.course-progress-card > .button { width:100%; min-height:48px; white-space:normal; }
+  .course-form,.course-store .course-form { max-width:100%; }
+  .course-workspace :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),textarea,select) { font-size:16px; min-height:46px; }
+  .course-workspace :is(input[type="checkbox"],input[type="radio"]) { width:20px; height:20px; flex:none; }
+  .course-staff-actions { flex-direction:column; align-items:stretch; }
+  .course-progress-card { margin-top:1.5rem; }
+  .exam-summary { position:sticky; top:.35rem; padding:1rem; scroll-margin-top:.5rem; }
+  .exam-summary-row { gap:.65rem; }
+  .exam-summary-row [role="timer"] { font-size:1.45rem; }
+  .exam-navigator { grid-template-columns:repeat(6,minmax(0,1fr)); gap:.4rem; }
+  .exam-navigator button { min-height:44px; padding:.4rem .15rem; }
+  .exam-choice { min-height:52px; padding:.85rem; gap:.7rem; }
+  .exam-choice input { margin-top:.2rem; }
+  .course-dataset,.course-history,.course-review-decision { padding:1rem; }
+  .course-code { font-size:.85rem; padding:.75rem; }
+  .store-price { font-size:1.8rem; }
+}

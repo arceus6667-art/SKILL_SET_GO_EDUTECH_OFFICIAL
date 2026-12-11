@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck, BookOpen, ClipboardList, FolderKanban, KeyRound, ShieldCheck, ScrollText, UsersRound, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, BookOpen, ClipboardList, Clock3, FolderKanban, KeyRound, ShieldCheck, ScrollText, UsersRound, type LucideIcon } from "lucide-react";
 import { BatchPanel, EnrollmentNotice } from "@/components/batch-views";
 import { SectionHeading } from "@/components/content-page";
 import { ProgrammeGrid } from "@/components/programmes";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { description, journey, name } from "@/lib/content";
+import { journey } from "@/lib/content";
+import { coursePortal } from "@/lib/course-model";
 import { getActiveBatch, getDomains } from "@/lib/public-data";
 import { publicConfig } from "@/lib/site-config";
 import { EnrollmentOffer } from "@/components/enrollment-offer";
@@ -23,20 +24,29 @@ export default async function Home() {
   const [programmes, active] = await Promise.all([getDomains(), getActiveBatch()]);
   const batch = active.batch.id ? active.batch : null;
   return <>
-    <section className="hero" aria-labelledby="hero-title">
+    <section className="hero featured-course-hero" aria-labelledby="hero-title">
       <div className="frame hero-inner">
         <div className="hero-copy">
-          <p className="hero-label"><span /> Internship management platform</p>
-          <h1 id="hero-title"><span>Learn.</span><em>Build.</em><span>Prove Your Potential.</span></h1>
-          <p className="hero-description">{description}</p>
+          <p className="hero-label"><span /> Featured course · Skill Set Go Edutech</p>
+          <h1 id="hero-title">Power BI<em>Applied Analytics.</em></h1>
+          <p className="hero-description">Turn data into decisions. Learn Power BI, build practical dashboards and demonstrate your skills through a guided assessment.</p>
+          <p className="featured-course-hours"><Clock3 size={18} aria-hidden="true" />28 estimated learning hours</p>
           <div className="hero-actions">
-            <Button asChild><Link href="/internships">Explore Internships <ArrowRight size={18} aria-hidden="true" /></Link></Button>
-            <Button asChild variant="outline"><Link href="#how-it-works">How It Works <ArrowDown size={17} aria-hidden="true" /></Link></Button>
+            <Button asChild variant="accent"><Link href={coursePortal}>Open course portal <ArrowRight size={18} aria-hidden="true" /></Link></Button>
+            <Button asChild variant="outline"><Link href="/internships">Explore internships <ArrowUpRight size={17} aria-hidden="true" /></Link></Button>
           </div>
+          <p className="featured-course-entry-note">Continue with Google. Your learning progress stays with your account.</p>
         </div>
-        <div className="hero-visual">
-          <div className="logo-mount"><Image src="/logo.webp" alt={name + " — Learn. Build. Prove."} width={722} height={720} sizes="(max-width: 650px) 70vw, (max-width: 900px) 365px, 430px" className="hero-logo" preload /></div>
-        </div>
+        <Card className="featured-course-card">
+          <div className="featured-course-card-top"><span className="featured-course-badge">Applied learning</span><Image src="/power-bi.svg" alt="Microsoft Power BI" width={54} height={72} unoptimized /></div>
+          <h2>Learn it.<br />Build it.<br /><em>Show what you can do.</em></h2>
+          <ol className="featured-course-path">
+            <li><BookOpen size={20} aria-hidden="true" /><span><strong>Guided learning</strong><small>Two external course milestones</small></span></li>
+            <li><FolderKanban size={20} aria-hidden="true" /><span><strong>Practical experience</strong><small>Three Power BI assignments</small></span></li>
+            <li><BadgeCheck size={20} aria-hidden="true" /><span><strong>Demonstrate your skills</strong><small>Final assessment and completion certificate</small></span></li>
+          </ol>
+          <Link className="featured-course-details" href="/courses">See course details <ArrowUpRight size={17} aria-hidden="true" /></Link>
+        </Card>
       </div>
     </section>
     <div className="frame batch-wrap"><BatchPanel batch={batch} /></div>

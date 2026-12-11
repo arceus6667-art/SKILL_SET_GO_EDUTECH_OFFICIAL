@@ -15,6 +15,7 @@ import "@fontsource-variable/fraunces/wght.css";
 import "@fontsource-variable/fraunces/wght-italic.css";
 import "./globals.css";
 import "./gateway.css";
+import "./mobile.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

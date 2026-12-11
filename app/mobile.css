@@ -1,0 +1,79 @@
+/* Shared responsive foundations; page content remains scrollable, never clipped. */
+main, section, article, fieldset, .card, .hero-copy, .header-inner > *,
+.gateway-form, .content-body, .admin-console { min-width: 0; }
+img { max-width: 100%; }
+fieldset { margin-inline: 0; }
+input, select, textarea { max-width: 100%; }
+textarea { resize: vertical; }
+.card, .content-body, .gateway-entry, .gateway-story { overflow-wrap: anywhere; }
+
+.featured-course-hero .hero-inner { padding-block: 3.5rem 5.5rem; }
+.featured-course-hero h1 { font-size: clamp(3rem, 5.2vw, 5.1rem); line-height: 1.05; }
+.featured-course-hero h1 em { margin-top: .15em; }
+.featured-course-hours { display:flex; align-items:center; gap:.6rem; margin-top:1.25rem; font-weight:600; }
+.featured-course-entry-note { color:var(--muted-foreground); font-size:.85rem; margin-top:.85rem; max-width:440px; }
+.featured-course-card { padding:clamp(1.5rem,3vw,2.5rem); position:relative; background:var(--card); }
+.featured-course-card-top { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.25rem; }
+.featured-course-badge { color:var(--eyebrow); background:var(--muted); border:1px solid var(--border); border-radius:2rem; padding:.4rem .85rem; font-size:.75rem; font-weight:750; letter-spacing:.04em; text-transform:uppercase; }
+.featured-course-card h2 { font-size:clamp(1.9rem,3vw,2.7rem); }
+.featured-course-card h2 em { color:var(--eyebrow); font-weight:500; }
+.featured-course-path { display:grid; gap:1.1rem; margin-block:1.75rem; }
+.featured-course-path li { display:flex; gap:.8rem; align-items:flex-start; }
+.featured-course-path svg { flex:none; margin-top:.2rem; color:var(--eyebrow); }
+.featured-course-path strong,.featured-course-path small { display:block; }
+.featured-course-path strong { font-size:.95rem; }
+.featured-course-path small { font-size:.85rem; color:var(--muted-foreground); }
+.featured-course-details { display:inline-flex; gap:.5rem; align-items:center; min-height:44px; font-weight:700; color:var(--eyebrow); text-decoration:underline; text-underline-offset:4px; }
+
+@media (max-width: 820px) {
+  .button-icon, .button-sm, .mobile-nav > a { min-height:44px; }
+  .button-icon { width:44px; }
+  .mobile-nav .button { width:100%; }
+  .programme-filter { flex-wrap:wrap; }
+  .programme-filter > * { max-width:100%; }
+}
+@media (max-width: 650px) {
+  .frame { width:calc(100% - 2rem); }
+  .featured-course-hero .hero-inner { padding-block:2rem 4.25rem; gap:2rem; }
+  .featured-course-hero h1 { font-size:clamp(2.6rem,10.5vw,3.75rem); margin-top:1rem; }
+  .featured-course-hero .hero-description { font-size:1rem; line-height:1.65; margin-top:1rem; }
+  .featured-course-hero .hero-actions { display:grid; grid-template-columns:1fr; }
+  .featured-course-hero .hero-actions .button { width:100%; min-height:50px; font-size:1rem; }
+  .featured-course-hours { font-size:.9rem; }
+  .hero-label { letter-spacing:.08em; line-height:1.7; }
+  .section { padding-block:2.5rem; }
+  .button { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+  .gateway-form :is(input,select,textarea), .selection-form select,
+  .programme-filter input, .admin-filters :is(input,select) { font-size:16px; }
+  input[type="file"] { min-width:0; width:100%; font-size:14px; }
+  input[type="file"]::file-selector-button { max-width:100%; white-space:normal; min-height:40px; }
+  .gateway-card { grid-template-columns:minmax(0,1fr); }
+  .gateway-entry, .gateway-story { padding:1.25rem; }
+  .gateway-entry { order:-1; }
+  .gateway-form .field-pair { grid-template-columns:minmax(0,1fr); }
+  .page-actions, .selection-form > div { align-items:stretch; }
+  .page-actions .button, .selection-form .button { width:100%; }
+  .footer-columns { gap:1.5rem; }
+  .footer-columns nav a { display:inline-flex; align-items:center; min-height:44px; }
+  .admin-filters { display:grid; grid-template-columns:minmax(0,1fr); }
+  .admin-filters label { min-width:0; }
+  .admin-table { max-width:100%; overscroll-behavior-inline:contain; }
+  .admin-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .admin-metrics > div { padding:1rem; }
+  .admin-pagination { flex-wrap:wrap; gap:1rem; }
+  .workspace-header-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .workspace-header-links a { overflow-wrap:anywhere; }
+  .enrollment-notice { position:relative; width:calc(100% - 2rem); inset:auto; margin:0 auto 1rem; }
+}
+@media (max-width: 360px) {
+  .header-inner { column-gap:.5rem; }
+  .header-actions { gap:.35rem; }
+  .brand { gap:.45rem; }
+  .brand-logo { width:38px; height:38px; }
+  .brand strong { font-size:1rem; }
+  .footer-columns { grid-template-columns:minmax(0,1fr); }
+  .footer-columns > div { grid-column:auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+}

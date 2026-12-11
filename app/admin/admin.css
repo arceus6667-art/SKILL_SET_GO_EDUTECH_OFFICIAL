@@ -11,6 +11,8 @@ body:has(.academy-admin) > .site-footer {
   color: var(--admin-ink);
   font-size: 14px;
 }
+
+
 .academy-admin-sidebar {
   width: 218px;
   position: fixed;
@@ -395,4 +397,19 @@ body:has(.academy-admin) > .site-footer {
     background: #25415f;
     color: #e9bf68;
   }
+}
+
+@media(max-width:600px) {
+  .academy-admin-header { flex-wrap:wrap; gap:1rem; padding:1rem; }
+  .academy-admin-brand { gap:.75rem; min-width:0; }
+  .academy-admin-account { flex-wrap:wrap; min-width:0; max-width:100%; gap:.5rem; }
+  .academy-admin-account > span { max-width:100%; overflow-wrap:anywhere; }
+  .academy-admin-content { padding:1.25rem 1rem 3rem; }
+  .academy-admin-title { flex-wrap:wrap; }
+  .academy-admin-panel,.academy-admin-filters { padding:1rem; min-width:0; }
+  .academy-admin-filters label { width:100%; min-width:0; flex-basis:100%; }
+  .academy-admin-filters :is(input,select) { font-size:16px; min-height:44px; }
+  .academy-admin-mobile summary,.academy-admin-mobile a { min-height:44px; }
+  .academy-admin-mobile nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .academy-admin-mobile a { display:flex; align-items:center; overflow-wrap:anywhere; }
 }
