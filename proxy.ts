@@ -8,13 +8,19 @@ export async function proxy(request: NextRequest) {
   if (!url || !key) return response;
 
   const supabase = createServerClient(url, key, {
-    cookieOptions: { secure: process.env.NODE_ENV === "production", httpOnly: true, sameSite: "lax" },
+    cookieOptions: {
+      secure: process.env.NODE_ENV === "production",
+      httpOnly: true,
+      sameSite: "lax",
+    },
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll(values) {
         values.forEach(({ name, value }) => request.cookies.set(name, value));
         response = NextResponse.next({ request });
-        values.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+        values.forEach(({ name, value, options }) =>
+          response.cookies.set(name, value, options),
+        );
       },
     },
   });
@@ -23,4 +29,10 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/courses/:path*", "/student/:path*", "/admin/:path*", "/staff/review/:path*", "/staff/mfa"] };
+// Refresh the same session before rendering public pages too. API handlers that
+// refresh auth own their response cookies; static assets need no session lookup.
+export const config = {
+  matcher: [
+    "/((?!api/|_next/static|_next/image|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|woff2?)$).*)",
+  ],
+};

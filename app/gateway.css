@@ -48,3 +48,4 @@ body:has(.auth-transit) :is(.site-header,.site-footer){display:none}
 .public-details a{text-decoration:underline}
 .policy-copy{white-space:pre-line}
 @media(max-width:690px){.gateway-card,.gateway-form .field-pair{grid-template-columns:1fr}}
+.google-signin-icon {display:inline-block;flex:none;width:24px;height:24px;padding:2px;object-fit:contain;border-radius:50%;background:#fff;}

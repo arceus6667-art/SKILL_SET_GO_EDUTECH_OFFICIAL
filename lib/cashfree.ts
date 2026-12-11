@@ -9,15 +9,17 @@ export function cashfreeConfig() {
   const env = process.env.CASHFREE_ENV?.trim().toLowerCase();
   const mode = env === "production" || env === "live" ? "production" : env === "sandbox" || env === "test" ? "sandbox" : null;
   if (!mode || !process.env.CASHFREE_APP_ID || !process.env.CASHFREE_SECRET_KEY) throw new Error("Payment setup is incomplete. Please contact support before paying.");
+  if (mode === "sandbox" && process.env.CASHFREE_SECRET_KEY.includes("_prod_")) throw new Error("Sandbox checkout requires Cashfree sandbox credentials.");
   return { mode, base: mode === "production" ? "https://api.cashfree.com/pg" : "https://sandbox.cashfree.com/pg" } as const;
 }
-async function provider(path: string, body?: object, idempotency?: string) {
+export async function cashfreeRequest(path: string, body?: object, idempotency?: string) {
   const config = cashfreeConfig();
   const response = await fetch(config.base + path, {method:body ? "POST":"GET",cache:"no-store",signal:AbortSignal.timeout(15000),headers:{"Content-Type":"application/json","x-api-version":"2025-01-01","x-client-id":process.env.CASHFREE_APP_ID!,"x-client-secret":process.env.CASHFREE_SECRET_KEY!,...(idempotency ? {"x-idempotency-key":idempotency}:{})},...(body ? {body:JSON.stringify(body)}:{})});
   if (!body && response.status===404) return null;
   if (!response.ok) { console.error("Cashfree request failed",{status:response.status}); throw new Error("Cashfree checkout is temporarily unavailable. Your application is saved; please retry or contact support."); }
   return response.json();
 }
+const provider = cashfreeRequest;
 export async function applicationReference() {
   const secret=process.env.SSG_GATEWAY_SECRET;
   return secret ? readApplication((await cookies()).get("ssg-application")?.value || "",secret) : null;
