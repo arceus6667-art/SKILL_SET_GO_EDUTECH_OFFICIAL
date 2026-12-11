@@ -13,6 +13,7 @@ import {
   type CourseReview,
 } from "@/lib/course-tasks";
 import { AdminShell } from "@/components/admin-shell";
+import { AdminCourseStudents } from "@/components/admin-course-students";
 import { CourseConfigForm } from "@/components/course-forms";
 import {
   EvidenceReview,
@@ -35,6 +36,9 @@ export default async function CourseManagement({
     task?: string;
     status?: string;
     page?: string;
+    student_q?: string;
+    student_status?: string;
+    students_page?: string;
   }>;
 }) {
   const access = (await accountAccess()).status;
@@ -124,12 +128,13 @@ export default async function CourseManagement({
       courseOnly={access === "reviewer"}
     >
       <p className="eyebrow">Course operations</p>
-      <h1>Power BI review queue</h1>
+      <h1>Power BI course management</h1>
       <p>
         Review the current version against the official learner name and task
         requirements. Decisions, reviewer identity and time are recorded.
         Administrative notes stay visible to staff only.
       </p>
+      {access === "admin" && <AdminCourseStudents query={query} />}
       {!course ||
       learners.error ||
       queue.error ||
@@ -181,6 +186,7 @@ export default async function CourseManagement({
               <p>Dataset has not been installed.</p>
             )}
           </Card>
+          <h2>Submission review queue</h2>
           <form className="admin-filters" method="get">
             <label>
               Learner name

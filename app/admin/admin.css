@@ -11,8 +11,6 @@ body:has(.academy-admin) > .site-footer {
   color: var(--admin-ink);
   font-size: 14px;
 }
-
-
 .academy-admin-sidebar {
   width: 218px;
   position: fixed;
@@ -413,3 +411,31 @@ body:has(.academy-admin) > .site-footer {
   .academy-admin-mobile nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .academy-admin-mobile a { display:flex; align-items:center; overflow-wrap:anywhere; }
 }
+
+.course-student-directory { margin-top:1.5rem; min-width:0; scroll-margin-top:1rem; }
+.course-student-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-block:1.25rem; }
+.course-student-metrics > a { display:grid; gap:.5rem; padding:1.25rem; border:1px solid var(--admin-line,var(--border)); border-radius:1rem; background:var(--card); overflow-wrap:anywhere; }
+.course-student-metrics span { font-size:.9rem; }
+.course-student-metrics strong { font-family:var(--font-display); font-size:2rem; line-height:1.1; }
+.course-student-metrics small { color:var(--muted-foreground); font-size:.8rem; }
+.course-student-table { max-width:100%; margin-top:1rem; }
+.course-student-table table { min-width:1600px; }
+.course-student-table caption { text-align:left; padding:1rem; font-weight:600; }
+.course-student-table :is(th,td):first-child { position:sticky; left:0; background:var(--card); min-width:180px; }
+.course-student-table a { text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:600px) {
+ .course-student-metrics { gap:.65rem; }
+ .course-student-metrics > a { padding:1rem; }
+ .course-student-table { border:0; background:transparent; }
+ .course-student-table table { min-width:0; display:block; }
+ .course-student-table caption { display:block; padding:.75rem 0; }
+ .course-student-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .course-student-table tbody { display:grid; gap:1rem; }
+ .course-student-table tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:1rem; border:1px solid var(--admin-line,var(--border)); border-radius:.75rem; background:var(--card); }
+ .academy-admin .course-student-table td { display:grid; min-width:0; max-width:none; padding:.6rem .3rem; border:0; gap:.3rem; }
+ .course-student-table td::before { content:attr(data-label); font-size:.75rem; color:var(--muted-foreground); font-weight:600; }
+ .course-student-table td:nth-child(-n+2) { grid-column:1/-1; }
+ .course-student-table td:first-child { position:static; min-width:0; }
+}
+
+

@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { AdminBatchForm } from "@/components/admin-batch-form";
 import { AdminShell } from "@/components/admin-shell";
+import { AdminCourseSummary } from "@/components/admin-course-students";
 import "./admin.css";
 export const dynamic = "force-dynamic";
 const label = (value: string) =>
@@ -77,6 +78,7 @@ export default async function Admin({
           Refresh
         </Link>
       </div>
+      {view === "overview" && <AdminCourseSummary />}
       {!available ? (
         <div role="alert" className="card admin-empty">
           <h2>Admin data could not be loaded</h2>
