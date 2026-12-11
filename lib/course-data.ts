@@ -43,8 +43,6 @@ export async function getCourseState() {
       message: enrolled.error?.message ?? "Course access is unavailable.",
     };
   const enrollment = enrolled.data as CourseEnrollment;
-  if (!enrollment.registration_completed_at)
-    return { kind: "registration" as const };
   const [evidence, exam, certificate, versions, dataset] = await Promise.all([
     db
       .from("course_evidence")

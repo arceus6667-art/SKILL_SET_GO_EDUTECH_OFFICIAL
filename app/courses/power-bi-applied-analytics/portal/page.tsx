@@ -1,11 +1,3 @@
-import { CourseTabs, courseTabs } from "@/components/course-tabs";
-import { courseRegistration } from "@/lib/course-registration";
-import { CourseStore } from "@/components/course-store";
-import { getStoreState } from "@/lib/store-server";
-import { cashfreeConfig } from "@/lib/cashfree";
-import { ThemeSwitch } from "@/components/site-nav";
-import { CourseExamSection } from "@/components/course-exam-section";
-import { CourseCertificate } from "@/components/course-certificate";
 import { CourseAssignments } from "@/components/course-assignments";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -18,7 +10,7 @@ import { CertificateNameForm } from "@/components/course-forms";
 import { CourseMilestones } from "@/components/course-milestones";
 import { signOut } from "@/app/login/actions";
 import { getCourseState, getPowerBi } from "@/lib/course-data";
-import { coursePortal, courseProgress } from "@/lib/course-model";
+import { coursePortal, courseProgress, reviewLabel } from "@/lib/course-model";
 import { hasGateway } from "@/lib/supabase/server";
 import "../../course.css";
 export const dynamic = "force-dynamic";
@@ -26,11 +18,12 @@ export const metadata: Metadata = {
   title: "My Power BI course",
   robots: { index: false, follow: false },
 };
+const tabs = ["Overview", "Assignments", "Exam", "Certificate", "Profile"];
 
 export default async function CoursePortalPage({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string; order_id?: string }>;
+  searchParams: Promise<{ tab?: string }>;
 }) {
   const [state, course, query] = await Promise.all([
     getCourseState(),
@@ -38,7 +31,6 @@ export default async function CoursePortalPage({
     searchParams,
   ]);
   if (state.kind === "signed-out") redirect("/courses");
-  if (state.kind === "registration") redirect(courseRegistration);
   if (state.kind !== "ready" || !course)
     return (
       <section className="frame section course-area">
@@ -53,30 +45,17 @@ export default async function CoursePortalPage({
       </section>
     );
   const { enrollment, evidence, exam, user, certificate } = state;
-  const aliases: Record<string, string> = {
-    overview: "progress",
-    assignments: "tasks",
-    exam: "tasks",
-    certificate: "home",
-    profile: "settings",
-  };
   const active =
-    courseTabs.find((tab) => tab.id === (aliases[query.tab ?? ""] ?? query.tab))
-      ?.id ?? "home";
-  const storeState = active === "stores" ? await getStoreState() : null;
-  let paymentMode: string | null = null;
-  try {
-    paymentMode = cashfreeConfig().mode;
-  } catch {}
+    tabs.find((tab) => tab.toLowerCase() === query.tab) ?? "Overview";
   const progress = courseProgress(evidence, exam);
   const confirmed = Boolean(enrollment.name_confirmed_at);
   const firstMissing = progress.milestones.findIndex((complete) => !complete);
   const nextHref =
     firstMissing < 0
-      ? `${coursePortal}?tab=home`
+      ? `${coursePortal}?tab=certificate`
       : firstMissing < 2
-        ? `${coursePortal}?tab=progress#external_${firstMissing + 1}`
-        : `${coursePortal}?tab=tasks${firstMissing === 2 ? "" : "#final-exam"}`;
+        ? `${coursePortal}#external_${firstMissing + 1}`
+        : `${coursePortal}?tab=${firstMissing === 2 ? "assignments" : "exam"}`;
   const nextLabel =
     firstMissing < 0
       ? "View certificate status"
@@ -94,7 +73,7 @@ export default async function CoursePortalPage({
         <Link href="/courses">← Courses</Link>
         <details className="course-account">
           <summary>{user.email}</summary>
-          <Link href={`${coursePortal}?tab=settings`}>My course profile</Link>
+          <Link href={`${coursePortal}?tab=profile`}>My course profile</Link>
           <form action={signOut}>
             <Button type="submit" variant="ghost">
               Sign out
@@ -114,7 +93,17 @@ export default async function CoursePortalPage({
         )}{" "}
         · 28 estimated learning hours
       </p>
-      {confirmed && <CourseTabs active={active} />}
+      <nav className="course-tabs" aria-label="Course navigation">
+        {tabs.map((tab) => (
+          <Link
+            key={tab}
+            href={`${coursePortal}?tab=${tab.toLowerCase()}`}
+            aria-current={active === tab ? "page" : undefined}
+          >
+            {tab}
+          </Link>
+        ))}
+      </nav>
       {!confirmed ? (
         <Card className="course-panel course-onboarding">
           <span className="course-symbol">
@@ -128,44 +117,42 @@ export default async function CoursePortalPage({
           </p>
           <CertificateNameForm email={user.email ?? ""} />
           <p>
-            You can correct your name in Settings before your certificate is
+            You can correct your name in Profile before your certificate is
             issued.
           </p>
         </Card>
       ) : (
         <>
-          {(active === "home" || active === "progress") && (
-            <Card className="course-progress-card">
-              <div className="course-progress-heading">
-                <div>
-                  <p className="eyebrow">Your learning journey</p>
-                  <h2>{progress.complete} of 4 milestones complete</h2>
-                </div>
-                <strong>{progress.percent}%</strong>
+          <Card className="course-progress-card">
+            <div className="course-progress-heading">
+              <div>
+                <p className="eyebrow">Your learning journey</p>
+                <h2>{progress.complete} of 4 milestones complete</h2>
               </div>
-              <div
-                className="course-progress-track"
-                role="progressbar"
-                aria-label="Power BI course completion"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={progress.percent}
-                aria-valuetext={`${progress.percent} percent; ${progress.complete} of 4 milestones complete`}
-              >
-                <span style={{ width: `${progress.percent}%` }} />
-              </div>
-              <p>
-                Each approved milestone contributes 25%. Uploading alone does
-                not mark a milestone complete.
-              </p>
-              <Button asChild variant="accent">
-                <Link href={nextHref}>
-                  {nextLabel} <ArrowUpRight size={16} aria-hidden="true" />
-                </Link>
-              </Button>
-            </Card>
-          )}
-          {active === "progress" && (
+              <strong>{progress.percent}%</strong>
+            </div>
+            <div
+              className="course-progress-track"
+              role="progressbar"
+              aria-label="Power BI course completion"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progress.percent}
+              aria-valuetext={`${progress.percent} percent; ${progress.complete} of 4 milestones complete`}
+            >
+              <span style={{ width: `${progress.percent}%` }} />
+            </div>
+            <p>
+              Each approved milestone contributes 25%. Uploading alone does not
+              mark a milestone complete.
+            </p>
+            <Button asChild variant="accent">
+              <Link href={nextHref}>
+                {nextLabel} <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            </Button>
+          </Card>
+          {active === "Overview" && (
             <CourseMilestones
               config={course.config}
               evidence={evidence}
@@ -173,48 +160,57 @@ export default async function CoursePortalPage({
               versions={state.versions}
             />
           )}
-          {active === "tasks" && (
+          {active === "Assignments" && (
             <CourseAssignments
               evidence={evidence}
               datasetReady={Boolean(state.dataset?.approved_at)}
               versions={state.versions}
             />
           )}
-          {active === "tasks" && (
-            <section id="final-exam">
-              <CourseExamSection approvals={evidence} />
-            </section>
-          )}
-          {active === "home" && <CourseCertificate />}
-          {active === "stores" &&
-            (storeState ? (
-              <CourseStore
-                state={storeState}
-                mode={paymentMode}
-                returnOrder={query.order_id}
-              />
-            ) : (
-              <Card className="course-panel">
-                <h2>Stores</h2>
-                <p>
-                  Stores could not be loaded. Please retry. Your course is still
-                  available.
-                </p>
-              </Card>
-            ))}
-          {active === "settings" && (
+          {active === "Exam" && (
             <Card className="course-panel">
-              <h2>Settings</h2>
+              <h2>Final Examination</h2>
+              <p>2 hours · 30 questions · One dashboard operation</p>
+              <span className="course-status">
+                {reviewLabel[exam?.status ?? "not_available"]}
+              </span>
               <p>
-                <bdi>{enrollment.certificate_name}</bdi> · {user.email}
+                The examination workspace and dashboard assessment will be
+                introduced in the assessment phase. Your saved exam result will
+                update this milestone after a verified pass.
               </p>
-              <div className="course-workspace-top">
-                <span>Theme preference</span>
-                <ThemeSwitch />
+            </Card>
+          )}
+          {active === "Certificate" && (
+            <Card className="course-panel">
+              <h2>Your course certificate</h2>
+              <p>Issued by {course.config.issuer}</p>
+              <div className="course-name-preview">
+                <span>Certificate name</span>
+                <strong>
+                  <bdi>{enrollment.certificate_name}</bdi>
+                </strong>
+                <small>Power BI Applied Analytics</small>
               </div>
-              <form action={signOut}>
-                <Button variant="outline">Sign out</Button>
-              </form>
+              {certificate ? (
+                <p>
+                  Issued{" "}
+                  {new Date(certificate.issued_at).toLocaleDateString("en-IN")}{" "}
+                  · {certificate.document_number}. Contact staff to obtain your
+                  document or request a correction.
+                </p>
+              ) : (
+                <p>
+                  {progress.complete === 4
+                    ? "All learning milestones are complete. Certificate issuance will be available in the credential phase."
+                    : "Complete all four milestones to meet the learning requirements. Certificate issuance will be available in the credential phase."}
+                </p>
+              )}
+            </Card>
+          )}
+          {active === "Profile" && (
+            <Card className="course-panel">
+              <h2>Course profile</h2>
               <p>
                 Your Google identity is verified. Changes here affect this
                 course’s certificate name only.

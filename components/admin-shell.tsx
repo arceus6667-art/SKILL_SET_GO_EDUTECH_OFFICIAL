@@ -44,8 +44,6 @@ export function AdminShell({
           >
             Course management
           </Link>
-          <Link href="/admin/courses/exam">Assessment operations</Link>
-          <Link href="/admin/courses/store">Store fulfillment</Link>
         </nav>
       </aside>
       <div className="academy-admin-main">
@@ -72,8 +70,6 @@ export function AdminShell({
             >
               Course management
             </Link>
-            <Link href="/admin/courses/exam">Assessment operations</Link>
-            <Link href="/admin/courses/store">Store fulfillment</Link>
           </nav>
         </details>
         <div className="academy-admin-content">{children}</div>

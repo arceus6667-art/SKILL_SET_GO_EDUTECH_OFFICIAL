@@ -1,7 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowUpRight,
-  BarChart3,
   Check,
   Clock3,
   GraduationCap,
@@ -21,7 +21,13 @@ export async function CourseEntry() {
       <div className="course-entry-grid">
         <div>
           <span className="course-symbol">
-            <BarChart3 size={32} aria-hidden="true" />
+            <Image
+              src="/power-bi.svg"
+              alt="Microsoft Power BI"
+              width={30}
+              height={40}
+              unoptimized
+            />
           </span>
           <h1>
             Power BI

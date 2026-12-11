@@ -32,7 +32,6 @@ export type CourseEnrollment = {
   certificate_name: string | null;
   name_confirmed_at: string | null;
   status: string;
-  registration_completed_at?: string | null;
 };
 export type Evidence = {
   current_version_id?: string;
@@ -66,7 +65,6 @@ export const reviewLabel: Record<string, string> = {
   not_started: "Not submitted",
   not_available: "Not yet available",
   in_progress: "In progress",
-  under_review: "Under review",
   passed: "Passed",
   failed: "Not passed",
 };
