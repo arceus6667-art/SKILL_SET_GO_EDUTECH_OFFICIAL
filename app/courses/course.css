@@ -550,6 +550,7 @@
 .course-tabs a { gap:.5rem; }
 .course-tabs a > svg { flex:none; }
 .course-tabs a > span { min-width:0; }
+.course-refresh-status { position:fixed; top:.75rem; right:.75rem; z-index:40; padding:.45rem .75rem; background:var(--card); border:1px solid var(--border); border-radius:.65rem; font-size:.8rem; }
 .course-workspace :is(fieldset,form,.course-field,.course-assignment) { min-width:0; }
 .course-workspace :is(input,textarea,select) { max-width:100%; }
 .course-account summary { overflow-wrap:anywhere; }

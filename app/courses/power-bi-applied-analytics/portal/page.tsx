@@ -1,4 +1,6 @@
-import { CourseTabs, courseTabs } from "@/components/course-tabs";
+import { CourseTabs } from "@/components/course-tabs";
+import { courseTab } from "@/lib/course-navigation";
+import { CourseWorkspace, CoursePanel, CourseProgressSummary } from "@/components/course-workspace";
 import { courseRegistration } from "@/lib/course-registration";
 import { CourseStore } from "@/components/course-store";
 import { getStoreState } from "@/lib/store-server";
@@ -53,17 +55,8 @@ export default async function CoursePortalPage({
       </section>
     );
   const { enrollment, evidence, exam, user, certificate } = state;
-  const aliases: Record<string, string> = {
-    overview: "progress",
-    assignments: "tasks",
-    exam: "tasks",
-    certificate: "home",
-    profile: "settings",
-  };
-  const active =
-    courseTabs.find((tab) => tab.id === (aliases[query.tab ?? ""] ?? query.tab))
-      ?.id ?? "home";
-  const storeState = active === "stores" ? await getStoreState() : null;
+  const active = courseTab(query.tab);
+  const storeState = await getStoreState();
   let paymentMode: string | null = null;
   try {
     paymentMode = cashfreeConfig().mode;
@@ -89,11 +82,11 @@ export default async function CoursePortalPage({
           ? "View practical assignments"
           : "View final assessment status";
   return (
-    <section className="frame course-area course-workspace">
+    <CourseWorkspace initialTab={active}><section className="frame course-area course-workspace">
       <div className="course-workspace-top">
         <details className="course-account">
           <summary>{user.email}</summary>
-          <Link href={`${coursePortal}?tab=settings`}>My course profile</Link>
+          <Link href={`${coursePortal}?tab=settings`} prefetch={false}>My course profile</Link>
           <form action={signOut}>
             <Button type="submit" variant="ghost">
               Sign out
@@ -133,7 +126,7 @@ export default async function CoursePortalPage({
         </Card>
       ) : (
         <>
-          {(active === "home" || active === "progress") && (
+          <CourseProgressSummary>
             <Card className="course-progress-card">
               <div className="course-progress-heading">
                 <div>
@@ -158,35 +151,33 @@ export default async function CoursePortalPage({
                 not mark a milestone complete.
               </p>
               <Button asChild variant="accent">
-                <Link href={nextHref}>
+                <Link href={nextHref} prefetch={false}>
                   {nextLabel} <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
               </Button>
             </Card>
-          )}
-          {active === "progress" && (
+          </CourseProgressSummary>
+          <CoursePanel id="progress">
             <CourseMilestones
               config={course.config}
               evidence={evidence}
               exam={exam}
               versions={state.versions}
             />
-          )}
-          {active === "tasks" && (
+          </CoursePanel>
+          <CoursePanel id="tasks">
             <CourseAssignments
               evidence={evidence}
               datasetReady={Boolean(state.dataset?.approved_at)}
               versions={state.versions}
             />
-          )}
-          {active === "tasks" && (
             <section id="final-exam">
               <CourseExamSection approvals={evidence} />
             </section>
-          )}
-          {active === "home" && <CourseCertificate />}
-          {active === "stores" &&
-            (storeState ? (
+          </CoursePanel>
+          <CoursePanel id="home"><CourseCertificate /></CoursePanel>
+          <CoursePanel id="stores">
+            {storeState ? (
               <CourseStore
                 state={storeState}
                 mode={paymentMode}
@@ -200,8 +191,9 @@ export default async function CoursePortalPage({
                   available.
                 </p>
               </Card>
-            ))}
-          {active === "settings" && (
+            )}
+          </CoursePanel>
+          <CoursePanel id="settings">
             <Card className="course-panel">
               <h2>Settings</h2>
               <p>
@@ -234,9 +226,9 @@ export default async function CoursePortalPage({
                 />
               )}
             </Card>
-          )}
+          </CoursePanel>
         </>
       )}
-    </section>
+    </section></CourseWorkspace>
   );
 }

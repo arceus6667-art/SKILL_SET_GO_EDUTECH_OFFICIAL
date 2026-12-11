@@ -1,15 +1,13 @@
+"use client";
 import Link from "next/link";
+import { courseTabs } from "@/lib/course-navigation";
+import { useCourseWorkspace } from "@/components/course-workspace";
+export { courseTabs } from "@/lib/course-navigation";
 import { House, ChartNoAxesCombined, ListChecks, ShoppingBag, Settings2 } from "lucide-react";
 import { coursePortal } from "@/lib/course-model";
-export const courseTabs = [
-  { label: "Home", id: "home" },
-  { label: "Your Progress", id: "progress" },
-  { label: "Tasks", id: "tasks" },
-  { label: "Stores", id: "stores" },
-  { label: "Settings", id: "settings" },
-] as const;
 const icons = { home: House, progress: ChartNoAxesCombined, tasks: ListChecks, stores: ShoppingBag, settings: Settings2 };
 export function CourseTabs({ active }: { active: string }) {
+  const workspace = useCourseWorkspace();
   return (
     <nav className="course-tabs" aria-label="Course navigation">
       {courseTabs.map((tab) => {
@@ -18,7 +16,8 @@ export function CourseTabs({ active }: { active: string }) {
         <Link
           key={tab.id}
           href={`${coursePortal}?tab=${tab.id}`}
-          aria-current={active === tab.id ? "page" : undefined}
+          prefetch={false}
+          aria-current={(workspace?.active ?? active) === tab.id ? "page" : undefined}
         >
           <Icon size={19} aria-hidden="true" />
           <span>{tab.label}</span>

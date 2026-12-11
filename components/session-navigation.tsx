@@ -35,7 +35,10 @@ export function SessionNavigationProvider({
   }, [state]);
   useEffect(() => {
     let alive = true;
+    let refreshing = false;
     const refresh = async () => {
+      if (refreshing) return;
+      refreshing = true;
       const request = ++sequence.current;
       document.documentElement.dataset.navigationPending = "true";
       try {
@@ -48,12 +51,15 @@ export function SessionNavigationProvider({
         const next = (await response.json()) as NavigationState;
         if (alive && request === sequence.current) {
           setState(next);
-          const destination = workspaceRedirect(next, path);
+          const destination = next.kind === "public" && courseWorkspacePath(path)
+            ? "/courses" : workspaceRedirect(next, path);
           if (destination) router.replace(destination);
         }
       } catch {
         if (alive && request === sequence.current)
           setState({ kind: "loading", key: "unavailable" });
+      } finally {
+        refreshing = false;
       }
     };
     const hide = () => {
@@ -79,7 +85,8 @@ export function SessionNavigationProvider({
       document.removeEventListener("visibilitychange", visible);
     };
   }, [path, router]);
-  const destination = workspaceRedirect(state, path);
+  const destination = state.kind === "public" && courseWorkspacePath(path)
+    ? "/courses" : workspaceRedirect(state, path);
   useEffect(() => {
     if (destination) router.replace(destination);
   }, [destination, router]);

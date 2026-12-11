@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import type { SubmissionVersion } from "@/lib/course-tasks";
 import { publicDb, sessionDb } from "@/lib/supabase/server";
 import {
@@ -9,7 +10,7 @@ import {
   type ExamRecord,
 } from "@/lib/course-model";
 
-export async function getPowerBi() {
+export const getPowerBi = cache(async function getPowerBi() {
   const db = publicDb();
   if (!db) return null;
   const { data: course } = await db
@@ -24,13 +25,13 @@ export async function getPowerBi() {
     .eq("course_id", course.id)
     .maybeSingle();
   return config ? { ...course, config: config as CourseConfig } : null;
-}
-export async function courseSession(mutable = false) {
+});
+export const courseSession = cache(async function courseSession(mutable = false) {
   const db = await sessionDb(mutable);
   const user = db ? (await db.auth.getUser()).data.user : null;
   return { db, user };
-}
-export async function getCourseState() {
+});
+export const getCourseState = cache(async function getCourseState() {
   const { db, user } = await courseSession();
   if (!db || !user?.email_confirmed_at) return { kind: "signed-out" as const };
   const enrolled = await db.rpc("ssg_course_action", {
@@ -94,4 +95,4 @@ export async function getCourseState() {
     versions: versions.data as SubmissionVersion[],
     dataset: dataset.data,
   };
-}
+});

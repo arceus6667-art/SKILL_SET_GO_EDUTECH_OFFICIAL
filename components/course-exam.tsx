@@ -77,6 +77,11 @@ export function CourseExam({
     setState(fresh);
     return fresh;
   }, []);
+  useEffect(() => {
+    // The Tasks panel may first open well after the portal was loaded.
+    // Reconcile the attempt and server clock immediately without blocking tabs.
+    void Promise.resolve().then(refresh).catch(() => setSaveState("Reconnecting to assessment…"));
+  }, [refresh]);
   const flush = useCallback(async () => {
     if (flushing.current) return flushing.current;
     flushing.current = (async () => {

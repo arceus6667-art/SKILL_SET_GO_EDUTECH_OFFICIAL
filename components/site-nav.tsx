@@ -7,7 +7,7 @@ import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { useNavigationSession } from "@/components/session-navigation";
 import { workspaceHome } from "@/lib/navigation-model";
-import { courseTabs } from "@/components/course-tabs";
+import { courseTabs } from "@/lib/course-navigation";
 import { coursePortal } from "@/lib/course-model";
 import { signOut } from "@/app/login/actions";
 import { navigation } from "@/lib/content";
