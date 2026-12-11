@@ -16,7 +16,7 @@ export function CourseRegistrationForm({
 }) {
   const [details, setDetails] = useState<RegistrationDetails>({
     name: initial.name ?? "",
-    phone: initial.profile.phone ?? "",
+    phone: initial.profile.phone?.replace(/^\+91(?=[0-9]{10}$)/, "") ?? "",
     country: initial.profile.country ?? "",
     institution: initial.profile.institution ?? "",
     degree: initial.profile.degree ?? "",
@@ -33,7 +33,7 @@ export function CourseRegistrationForm({
     Boolean(registrationDetails(details)) && accepted && policies.length === 3;
   const labels: [keyof RegistrationDetails, string, string, number][] = [
     ["name", "Official certificate name", "text", 160],
-    ["phone", "Phone number with country code", "tel", 22],
+    ["phone", "Phone number", "tel", 10],
     ["country", "Country", "text", 80],
     ["institution", "College or institution", "text", 180],
     ["degree", "Degree", "text", 120],
@@ -106,11 +106,14 @@ export function CourseRegistrationForm({
                 }
                 required={key !== "linkedin"}
                 maxLength={max}
+                minLength={key === "phone" ? 10 : undefined}
+                pattern={key === "phone" ? "[0-9]{10}" : undefined}
+                inputMode={key === "phone" ? "numeric" : undefined}
                 autoComplete={
                   key === "name"
                     ? "name"
                     : key === "phone"
-                      ? "tel"
+                      ? "tel-national"
                       : key === "country"
                         ? "country-name"
                         : key === "institution"
@@ -119,7 +122,7 @@ export function CourseRegistrationForm({
                 }
                 placeholder={
                   key === "phone"
-                    ? "+91 98765 43210"
+                    ? "9876543210"
                     : key === "linkedin"
                       ? "https://www.linkedin.com/in/your-name"
                       : undefined
@@ -127,7 +130,7 @@ export function CourseRegistrationForm({
                 dir={key === "name" ? "auto" : undefined}
               />
               {key === "phone" && (
-                <small>Include + and your country calling code.</small>
+                <small>Enter your 10-digit phone number. No country code needed.</small>
               )}
             </label>
           ))}

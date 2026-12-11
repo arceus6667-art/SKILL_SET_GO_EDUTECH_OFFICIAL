@@ -36,7 +36,7 @@ export function registrationDetails(
   value: Record<string, unknown>,
 ): RegistrationDetails | null {
   const name = certificateName(value.name),
-    phone = String(value.phone ?? "").replace(/[\s()-]/g, "");
+    phone = String(value.phone ?? "").trim();
   const fields = Object.fromEntries(
     [
       "country",
@@ -47,7 +47,7 @@ export function registrationDetails(
       "linkedin",
     ].map((k) => [k, String(value[k] ?? "").trim()]),
   );
-  if (!name || !/^\+[1-9]\d{7,14}$/.test(phone)) return null;
+  if (!name || !/^[0-9]{10}$/.test(phone)) return null;
   for (const [key, min, max] of [
     ["country", 2, 80],
     ["institution", 2, 180],

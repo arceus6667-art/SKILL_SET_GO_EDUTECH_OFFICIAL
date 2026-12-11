@@ -10,7 +10,7 @@ import {
 } from "../lib/navigation-model.ts";
 const details = {
   name: "पर्थ शुक्ला",
-  phone: "+91 98765 43210",
+  phone: "9876543210",
   country: "India",
   institution: "Test College",
   degree: "BSc",
@@ -36,11 +36,15 @@ test("Signed-in learners stay in their course workspace until sign-out", () => {
   assert.equal(workspaceRedirect({kind: "admin", key: "staff"}, "/admin/courses"), null);
   assert.equal(workspaceRedirect({kind: "reviewer", key: "staff"}, "/verify"), "/staff/review");
 });
-test("Registration accepts international phones and Unicode names without optional LinkedIn", () => {
-  assert.equal(registrationDetails(details).phone, "+919876543210");
+test("Registration accepts exactly ten phone digits and Unicode names without optional LinkedIn", () => {
+  assert.equal(registrationDetails(details).phone, "9876543210");
   assert.equal(registrationDetails(details).name, details.name);
   for (const invalid of [
-    { phone: "9876543210" },
+    { phone: "+919876543210" },
+    { phone: "919876543210" },
+    { phone: "987654321" },
+    { phone: "98765432100" },
+    { phone: "98765abc10" },
     { country: "" },
     { institution: "" },
     { degree: "" },
@@ -133,6 +137,8 @@ test("Registration is atomic, records exact policy versions once, and gates cour
       register("complete", { ...payload, phone: "123" }),
       /Check/,
     );
+    for (const phone of ["987654321", "98765432100", "+919876543210", "98765abc10"])
+      await assert.rejects(register("complete", { ...payload, phone }), /10-digit/);
     await assert.rejects(
       register("complete", {
         ...payload,
@@ -146,7 +152,7 @@ test("Registration is atomic, records exact policy versions once, and gates cour
     const saved = await register("state");
     assert.equal(saved.completed, true);
     assert.equal(saved.profile.linkedin, null);
-    assert.equal(saved.profile.phone, "+919876543210");
+    assert.equal(saved.profile.phone, "9876543210");
     assert.notEqual(saved.email, "client-forged@example.invalid");
     const records = await db.query(
       "select * from public.course_policy_acceptances where enrollment_id=$1",

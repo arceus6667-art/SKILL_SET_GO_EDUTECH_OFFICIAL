@@ -19,6 +19,7 @@ export async function courseTestDb({ legacyStore = false } = {}) {
     "20261210184907_power_bi_assessment_credentials.sql",
     "20261210193614_course_optional_store.sql",
     "20261210205652_course_registration_navigation.sql",
+    "20261211000100_course_ten_digit_phone.sql",
     "20261210214158_replace_first_power_bi_course.sql",
   ]) {
     if (legacyStore && file.endsWith("course_optional_store.sql"))
@@ -136,7 +137,7 @@ export async function courseTestDb({ legacyStore = false } = {}) {
         p_action: "complete",
         p_data: {
           name,
-          phone: "+919876543210",
+          phone: "9876543210",
           country: "India",
           institution: "Test College",
           degree: "BSc",
