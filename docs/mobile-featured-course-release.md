@@ -13,6 +13,8 @@ profile forms and examination controls use narrow layouts and larger controls.
 Shared public forms use 16px inputs; mobile sign-in shows the form before its
 introduction. Enrollment notices no longer cover phone content. Public menus,
 footer links and administration filters receive touch/width improvements.
+The internship domain selector uses a shrinkable grid and a stacked action on
+phones so long catalog options cannot expand the registration page.
 
 Validation: production build, TypeScript and lint passed. Browser layout previews
 checked 320px/390px phone widths, a 768px tablet and a 1440px desktop. Actual

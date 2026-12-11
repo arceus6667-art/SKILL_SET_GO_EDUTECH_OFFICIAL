@@ -3,6 +3,9 @@ main, section, article, fieldset, .card, .hero-copy, .header-inner > *,
 .gateway-form, .content-body, .admin-console { min-width: 0; }
 img { max-width: 100%; }
 fieldset { margin-inline: 0; }
+.content-body, .selection-form { grid-template-columns:minmax(0,1fr); }
+.selection-form, .selection-form > div { min-width:0; }
+.selection-form select { width:100%; min-width:0; min-height:48px; padding:.7rem; border:1px solid var(--border); border-radius:.65rem; background:var(--card); color:var(--foreground); font:inherit; }
 input, select, textarea { max-width: 100%; }
 textarea { resize: vertical; }
 .card, .content-body, .gateway-entry, .gateway-story { overflow-wrap: anywhere; }
@@ -52,6 +55,7 @@ textarea { resize: vertical; }
   .gateway-entry { order:-1; }
   .gateway-form .field-pair { grid-template-columns:minmax(0,1fr); }
   .page-actions, .selection-form > div { align-items:stretch; }
+  .selection-form > div { display:grid; grid-template-columns:minmax(0,1fr); }
   .page-actions .button, .selection-form .button { width:100%; }
   .footer-columns { gap:1.5rem; }
   .footer-columns nav a { display:inline-flex; align-items:center; min-height:44px; }
