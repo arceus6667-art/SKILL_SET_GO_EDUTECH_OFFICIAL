@@ -7,9 +7,11 @@ import {
   useRef,
   useState,
 } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   authTransitionPath,
+  courseWorkspacePath,
+  workspaceRedirect,
   type NavigationState,
 } from "@/lib/navigation-model";
 const Context = createContext<NavigationState>({
@@ -25,6 +27,7 @@ export function SessionNavigationProvider({
   children: React.ReactNode;
 }) {
   const path = usePathname(),
+    router = useRouter(),
     [state, setState] = useState(initial),
     sequence = useRef(0);
   useLayoutEffect(() => {
@@ -43,7 +46,11 @@ export function SessionNavigationProvider({
         });
         if (!response.ok) throw Error("Session unavailable");
         const next = (await response.json()) as NavigationState;
-        if (alive && request === sequence.current) setState(next);
+        if (alive && request === sequence.current) {
+          setState(next);
+          const destination = workspaceRedirect(next, path);
+          if (destination) router.replace(destination);
+        }
       } catch {
         if (alive && request === sequence.current)
           setState({ kind: "loading", key: "unavailable" });
@@ -71,16 +78,34 @@ export function SessionNavigationProvider({
       window.removeEventListener("focus", show);
       document.removeEventListener("visibilitychange", visible);
     };
-  }, [path]);
+  }, [path, router]);
+  const destination = workspaceRedirect(state, path);
+  useEffect(() => {
+    if (destination) router.replace(destination);
+  }, [destination, router]);
   return (
     <Context.Provider
       value={
         authTransitionPath(path) ? { kind: "loading", key: "callback" } : state
       }
     >
-      {children}
+      {destination ? <p role="status">Opening your workspace…</p> : children}
     </Context.Provider>
   );
+}
+
+export function SessionHeader({ children }: { children: React.ReactNode }) {
+  const session = useNavigationSession();
+  const path = usePathname();
+  if (session.kind === "loading" || session.kind === "course" ||
+      session.kind === "registration" || courseWorkspacePath(path)) return null;
+  return children;
+}
+
+export function SessionPageContent({ children }: { children: React.ReactNode }) {
+  return useNavigationSession().kind === "public"
+    ? <div className="public-content-panel">{children}</div>
+    : children;
 }
 export function PublicNavigationOnly({
   children,

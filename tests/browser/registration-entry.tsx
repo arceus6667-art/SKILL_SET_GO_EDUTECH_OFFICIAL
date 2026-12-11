@@ -5,6 +5,7 @@ import { ThemeProvider } from "next-themes";
 import {
   SessionNavigationProvider,
   PublicNavigationOnly,
+  SessionHeader,
 } from "../../components/session-navigation";
 import { SiteNav } from "../../components/site-nav";
 import { CourseRegistrationForm } from "../../components/course-registration";
@@ -25,7 +26,7 @@ const data = window.REGISTRATION_FIXTURE;
 createRoot(document.getElementById("root")!).render(
   <ThemeProvider attribute="class">
     <SessionNavigationProvider initial={data.nav}>
-      <header className="site-header">
+      <SessionHeader><header className="site-header">
         <div className="frame header-inner">
           <Link className="brand" href="/">
             <img src="/logo.webp" width="46" height="46" alt="Skill Set Go" />
@@ -36,7 +37,7 @@ createRoot(document.getElementById("root")!).render(
           </Link>
           <SiteNav />
         </div>
-      </header>
+      </header></SessionHeader>
       <main id="main" className="frame course-area course-workspace">
         <p className="eyebrow">
           LOCAL QA · FIXTURE AUTH · NOT GOOGLE OR LIVE STAFF LOGIN
@@ -54,6 +55,7 @@ createRoot(document.getElementById("root")!).render(
             <h1>Welcome, {data.registration?.name}</h1>
             <CourseTabs active="home" />
             <p>Your Power BI course Home. Registration is saved.</p>
+            <form action="/fixture/logout" method="post"><button>Sign out of portal</button></form>
           </>
         ) : (
           <>

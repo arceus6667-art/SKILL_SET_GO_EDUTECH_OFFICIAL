@@ -1,5 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { resolveNavigation } from "@/lib/navigation-server";
+import { workspaceRedirect } from "@/lib/navigation-model";
 
 export async function proxy(request: NextRequest) {
   const url = process.env.SUPABASE_URL;
@@ -24,7 +26,15 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  await supabase.auth.getUser();
+  const navigation = await resolveNavigation(supabase);
+  const destination = workspaceRedirect(navigation, request.nextUrl.pathname);
+  if (destination) {
+    const target = new URL(destination, request.url);
+    const redirect = NextResponse.redirect(target);
+    response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
+    redirect.headers.set("Cache-Control", "private, no-store");
+    return redirect;
+  }
   response.headers.set("Cache-Control", "private, no-store");
   return response;
 }

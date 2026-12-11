@@ -91,7 +91,6 @@ export default async function CoursePortalPage({
   return (
     <section className="frame course-area course-workspace">
       <div className="course-workspace-top">
-        <Link href="/courses">← Courses</Link>
         <details className="course-account">
           <summary>{user.email}</summary>
           <Link href={`${coursePortal}?tab=settings`}>My course profile</Link>

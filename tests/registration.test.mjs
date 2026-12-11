@@ -6,6 +6,7 @@ import {
   workspaceNavigation,
   workspaceHome,
   authTransitionPath,
+  workspaceRedirect,
 } from "../lib/navigation-model.ts";
 const details = {
   name: "पर्थ शुक्ला",
@@ -17,6 +18,24 @@ const details = {
   academic_year: "2026–27",
   linkedin: "",
 };
+test("Signed-in learners stay in their course workspace until sign-out", () => {
+  const course = {kind: "course", key: "learner"};
+  const home = "/courses/power-bi-applied-analytics/portal";
+  const registration = {kind: "registration", key: "learner"};
+  for (const path of ["/", "/courses", "/internships", "/internships/data", "/verify", "/verify/id", "/login", "/register", "/admin", "/student", "/contact", "/privacy-policy"])
+    assert.equal(workspaceRedirect(course, path), home, path);
+  assert.equal(workspaceRedirect(course, home), null);
+  assert.equal(workspaceRedirect(registration, home), home.replace("/portal", "/registration"));
+  assert.equal(workspaceRedirect(registration, "/privacy-policy"), null);
+  for (const path of ["/courses/dataset", "/courses/evidence/123", "/courses/exam-file/123", "/courses/store-letter/123", home.replace("/portal", "/certificate"), "/auth/callback", "/auth/recovery", "/auth/session"])
+    assert.equal(workspaceRedirect(course, path), null, path);
+  assert.equal(workspaceRedirect(course, home + "-forged"), home);
+  for (const kind of ["public", "loading"])
+    assert.equal(workspaceRedirect({kind, key: kind}, "/courses"), null);
+  assert.equal(workspaceRedirect({kind: "admin", key: "staff"}, "/courses"), "/admin");
+  assert.equal(workspaceRedirect({kind: "admin", key: "staff"}, "/admin/courses"), null);
+  assert.equal(workspaceRedirect({kind: "reviewer", key: "staff"}, "/verify"), "/staff/review");
+});
 test("Registration accepts international phones and Unicode names without optional LinkedIn", () => {
   assert.equal(registrationDetails(details).phone, "+919876543210");
   assert.equal(registrationDetails(details).name, details.name);

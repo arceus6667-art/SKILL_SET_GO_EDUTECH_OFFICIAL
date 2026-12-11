@@ -67,3 +67,28 @@ export function workspaceHome(state: NavigationState) {
 export function authTransitionPath(path: string) {
   return path === "/auth/callback" || path === "/auth/recovery";
 }
+
+export function courseWorkspacePath(path: string) {
+  return path === coursePortal || path === courseRegistration;
+}
+
+// Navigation only: each workspace/resource still enforces its own authorization.
+export function workspaceRedirect(state: NavigationState, path: string) {
+  if (state.kind === "public" || state.kind === "loading" || authTransitionPath(path) || path === "/auth/session")
+    return null;
+  const policy = ["/privacy-policy", "/refund-policy", "/terms-and-conditions"].includes(path);
+  if (state.kind === "course" || state.kind === "registration") {
+    const resource = path === "/courses/dataset" || path.startsWith("/courses/evidence/") ||
+      path.startsWith("/courses/exam-file/") ||
+      path.startsWith("/courses/store-letter/") ||
+      path === coursePortal.replace("/portal", "/certificate");
+    if (resource) return null;
+    if (state.kind === "registration" && policy) return null;
+    return path === workspaceHome(state) ? null : workspaceHome(state);
+  }
+  const publicPage = path === "/" || path === "/courses" ||
+    path === "/login" || path === "/staff/login" || path === "/register" ||
+    path === "/internships" || path.startsWith("/internships/") ||
+    path === "/verify" || path.startsWith("/verify/");
+  return publicPage ? workspaceHome(state) : null;
+}

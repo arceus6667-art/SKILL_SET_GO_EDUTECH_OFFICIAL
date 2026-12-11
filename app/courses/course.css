@@ -74,7 +74,7 @@
 }
 .course-workspace-top {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: start;
   gap: 1rem;
   margin-bottom: 2.5rem;

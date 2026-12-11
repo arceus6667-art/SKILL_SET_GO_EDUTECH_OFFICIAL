@@ -7,6 +7,7 @@ import { courseTestDb } from "../support/course-db.mjs";
 import {
   workspaceNavigation,
   workspaceHome,
+  workspaceRedirect,
 } from "../../lib/navigation-model.ts";
 import { courseRegistration } from "../../lib/course-registration.ts";
 import { coursePortal } from "../../lib/course-model.ts";
@@ -90,7 +91,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === "POST" && url.pathname === "/fixture/logout") {
       res.setHeader("Set-Cookie", "qa-account=; Max-Age=0; HttpOnly; Path=/");
-      return send(200, "application/json", "{}");
+      return redirect("/courses");
     }
     if (req.method === "POST" && url.pathname === "/fixture/fail-once") {
       failNext = true;
@@ -170,6 +171,8 @@ const server = http.createServer(async (req, res) => {
       return redirect(account ? courseRegistration : "/courses");
     if (view === "registration" && state.registration?.completed)
       return redirect(coursePortal + "?tab=home");
+    const workspace = workspaceRedirect(state.nav, url.pathname);
+    if (workspace) return redirect(workspace);
     return send(
       200,
       "text/html",
@@ -179,7 +182,7 @@ const server = http.createServer(async (req, res) => {
     send(400, "application/json", JSON.stringify({ error: e.message }));
   }
 });
-server.listen(5319, "127.0.0.1", () =>
+server.listen(Number(process.env.QA_PORT || 5319), "127.0.0.1", () =>
   console.log(
     "Local registration/navigation QA at http://127.0.0.1:5319 — test accounts, no hosted Google login.",
   ),

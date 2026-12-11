@@ -1,6 +1,8 @@
 import {
   SessionNavigationProvider,
   PublicNavigationOnly,
+  SessionHeader,
+  SessionPageContent,
 } from "@/components/session-navigation";
 import { navigationSession } from "@/lib/navigation-server";
 import type { Metadata } from "next";
@@ -59,9 +61,9 @@ export default async function RootLayout({
             initial={navigation}
             key={navigation.key + navigation.kind}
           >
-            <SiteHeader />
+            <SessionHeader><SiteHeader /></SessionHeader>
             <main id="main" tabIndex={-1}>
-              {children}
+              <SessionPageContent>{children}</SessionPageContent>
             </main>
             <PublicNavigationOnly>
               <SiteFooter />

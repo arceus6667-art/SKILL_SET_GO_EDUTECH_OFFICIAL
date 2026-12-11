@@ -9,6 +9,13 @@ export const navigationSession = cache(
   async (mutable = false): Promise<NavigationState> => {
     const db = await sessionDb(mutable);
     if (!db) return { kind: "loading", key: "unavailable" };
+    return resolveNavigation(db);
+  },
+);
+
+export async function resolveNavigation(
+  db: NonNullable<Awaited<ReturnType<typeof sessionDb>>>,
+): Promise<NavigationState> {
     try {
       const result = await db.auth.getUser();
       const user = result.data.user;
@@ -48,5 +55,4 @@ export const navigationSession = cache(
     } catch {
       return { kind: "loading", key: "unavailable" };
     }
-  },
-);
+}

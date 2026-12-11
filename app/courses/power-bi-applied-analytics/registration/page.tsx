@@ -6,6 +6,9 @@ import { navigationSession } from "@/lib/navigation-server";
 import { workspaceHome } from "@/lib/navigation-model";
 import type { RegistrationState } from "@/lib/course-registration";
 import "../../course.css";
+import { signOut } from "@/app/login/actions";
+import { Button } from "@/components/ui/button";
+import { ThemeSwitch } from "@/components/site-nav";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Complete your course registration",
@@ -29,6 +32,10 @@ export default async function Registration() {
   if (result.data?.completed) redirect(coursePortal + "?tab=home");
   return (
     <section className="frame course-area course-workspace">
+      <div className="course-workspace-top">
+        <ThemeSwitch />
+        <form action={signOut}><Button variant="outline">Sign out</Button></form>
+      </div>
       <p className="eyebrow">
         Skill Set Go Edutech / Power BI Applied Analytics
       </p>

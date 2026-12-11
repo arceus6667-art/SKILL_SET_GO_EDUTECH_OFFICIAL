@@ -273,7 +273,10 @@ select { border: 1px solid var(--border); border-radius: .6rem; background: var(
 }
 .mobile-nav[hidden] { display:none; }
 [data-navigation-pending="true"] .session-navigation,
+[data-navigation-pending="true"] .site-header,
+[data-navigation-pending="true"] .public-content-panel,
 [data-navigation-pending="true"] .public-footer-panel { visibility:hidden; }
+.public-content-panel {display:contents;}
 .session-navigation.public-header-panel,.workspace-header-panel {display:contents;}
 .header-inner:has(.workspace-header-panel) {grid-template-columns:minmax(0,1fr) auto;}
 .workspace-header-links {grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:.4rem;padding:.75rem 0;border-top:1px solid var(--border);}
