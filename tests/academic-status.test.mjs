@@ -3,6 +3,38 @@ import assert from "node:assert/strict";
 import { courseTestDb } from "./support/course-db.mjs";
 import { academicRevision } from "../lib/course-academic.ts";
 
+test("Incomplete never overwrites entered marks; finalized zero-grade correction is atomic and preserves the exam", async () => {
+  const t=await courseTestDb();
+  try {
+    const l=await t.learner("Correction Test Learner"); await t.approveAll(l);
+    await t.identity(t.staff,"aal2");
+    await t.staffAction("schedule",{title:"Correction test",opens_at:new Date(Date.now()-60000).toISOString(),last_start_at:"infinity",published:true});
+    await t.identity(l.id); const started=await t.exam("start"), id=started.attempt.id;
+    await t.db.exec("reset role");
+    const keys=(await t.db.query("select position,correct_answer from ssg_private.exam_attempt_questions where attempt_id=$1 order by position",[id])).rows;
+    await t.identity(l.id);
+    for(let i=0;i<keys.length;i++)await t.exam("answer",{attempt_id:id,position:keys[i].position,answer:i<27?keys[i].correct_answer:(keys[i].correct_answer+1)%4,revision:0});
+    await t.exam("submit",{attempt_id:id});await t.identity(t.staff,"aal2");
+    const rubric={attempt_id:id,model:10,metric:10,visuals:15,interpretation:5,finalize_incomplete:true,feedback:"Explicit incomplete assessment for regression testing."};
+    await assert.rejects(t.staffAction("grade",rubric),/Marks were not published/);
+    assert.equal((await t.staffAction("read")).attempts[0].status,"under_review");
+    await t.staffAction("grade",{...rubric,model:0,metric:0,visuals:0,interpretation:0});
+    const before=(await t.staffAction("read")).attempts[0];assert.equal(before.total_marks,54);
+    const correction={attempt_id:id,expected_graded_at:before.graded_at,reason:"Correct the mistakenly selected incomplete assessment mode.",external_review_confirmed:true,
+      model:10,metric:10,visuals:15,interpretation_marks:5,review_notes:"Staff reviewed the dashboard outside the portal, checking relationships, metric and visuals.",interpretation:"The learner explained the attendance trend and department differences.",feedback:"Actual assessed practical rubric published after correcting the mode."};
+    await assert.rejects(t.staffAction("correct_grade_external",{...correction,review_notes:""}),/Record/);
+    assert.equal((await t.staffAction("read")).attempts[0].status,"finalized","A failed correction must roll back reopening");
+    assert.equal((await t.staffAction("read")).attempts[0].total_marks,54);
+    await t.identity(l.id);await assert.rejects(t.staffAction("correct_grade_external",correction),/staff/);
+    await t.identity(t.staff,"aal2");
+    const saved=await t.staffAction("correct_grade_external",correction);
+    assert.equal(saved.total,94);assert.equal(saved.mcq_marks,54);assert.equal(saved.operation_marks,40);assert.equal(saved.credential_status,"valid");
+    await assert.rejects(t.staffAction("correct_grade_external",correction),/result changed/);
+    await t.identity(l.id);const state=await t.exam("state");assert.equal(state.attempt.id,id);assert.equal(state.attempt.deadline,started.attempt.deadline);
+    const academic=await t.rpc("ssg_course_academic_status",{});assert.equal(academic.credential.status,"valid");assert.equal(academic.leaderboard[0].marks,94);
+  } finally {await t.db.close();}
+});
+
 test("Published external review preserves 54/60, issues a certificate and shares only final name/marks", async () => {
   const t = await courseTestDb();
   try {

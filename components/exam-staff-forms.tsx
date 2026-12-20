@@ -77,18 +77,35 @@ export function ScheduleForm({ schedule }: { schedule?: ExamSchedule }) {
 export function ExamGradeForm({
   id,
   incomplete,
+  mcqMarks = 0,
+  correction = false,
+  gradedAt,
 }: {
   id: string;
   incomplete: boolean;
+  mcqMarks?: number;
+  correction?: boolean;
+  gradedAt?: string;
 }) {
   const [external, setExternal] = useState(false), [zeroIncomplete, setZeroIncomplete] = useState(false);
+  const [marks, setMarks] = useState<Record<string,string>>({model:"",metric:"",visuals:"",interpretation:""});
+  const [notes, setNotes] = useState(""), [interpretation, setInterpretation] = useState(""), [feedback, setFeedback] = useState(""), [reason, setReason] = useState("");
+  const nonzero = Object.values(marks).some(value => Number(value) !== 0);
+  const allMarks = Object.values(marks).every(value => value !== "");
+  const practical = zeroIncomplete ? 0 : Object.values(marks).reduce((sum,value) => sum+Number(value),0);
   const [state, action, pending] = useActionState(
     examStaffAction.bind(null, "grade"),
     initial,
   );
   return (
-    <form action={action} className="gateway-form course-form">
+    <form action={action} onReset={event => event.preventDefault()} className="gateway-form course-form">
       <input type="hidden" name="attempt_id" value={id} />
+      {correction && <><input type="hidden" name="correction" value="on" />
+        <input type="hidden" name="expected_graded_at" value={gradedAt ?? ""} />
+        <h3>Correct and republish this result</h3>
+        <p>This keeps the saved MCQ score and original exam attempt. Enter the actual assessed practical marks; publishing replaces the previous result with an audit record.</p>
+        <label>Reason for correcting the published result<textarea name="correction_reason" required minLength={10} maxLength={2000} value={reason} onChange={e=>setReason(e.target.value)} /></label>
+      </>}
       <p>
         Open the .pbix and assess: Employees/Departments/Attendance model;
         weighted SUM(DaysPresent)/SUM(WorkingDays); month trend, department
@@ -102,11 +119,11 @@ export function ExamGradeForm({
       </label>
       {external && <>
         <label>Review source and dashboard checks
-          <textarea name="external_review_notes" required minLength={20} maxLength={4000}
+          <textarea name="external_review_notes" required minLength={20} maxLength={4000} value={notes} onChange={e=>setNotes(e.target.value)}
             placeholder="Where you received the dashboard and how you checked the model, metric, visuals and slicer." />
         </label>
         <label>Learner’s interpretation reviewed by staff
-          <textarea name="external_interpretation" required minLength={10} maxLength={4000}
+          <textarea name="external_interpretation" required minLength={10} maxLength={4000} value={interpretation} onChange={e=>setInterpretation(e.target.value)}
             placeholder="Record the learner’s observation or interpretation you assessed." />
         </label>
         <p>This records a staff review, not an in-exam upload. The saved MCQ answers, score and deadline stay unchanged.</p>
@@ -125,32 +142,37 @@ export function ExamGradeForm({
             min={0}
             max={item.max}
             step={1}
-            defaultValue={0}
+            value={zeroIncomplete ? "0" : marks[item.key]}
+            readOnly={zeroIncomplete}
+            onChange={e => setMarks(old=>({...old,[item.key]:e.target.value}))}
             required
           />
         </label>
       ))}
       <label>
         Student feedback
-        <textarea name="feedback" maxLength={4000} required={zeroIncomplete} minLength={zeroIncomplete ? 10 : undefined} />
+        <textarea name="feedback" maxLength={4000} required={zeroIncomplete} minLength={zeroIncomplete ? 10 : undefined} value={feedback} onChange={e=>setFeedback(e.target.value)} />
       </label>
       <label className="course-check">
         <input
           type="checkbox"
           name="finalize_incomplete"
           checked={zeroIncomplete}
+          disabled={nonzero}
           onChange={(e) => { setZeroIncomplete(e.target.checked); if (e.target.checked) setExternal(false); }}
         />
         Finalize missing/invalid dashboard or observation as incomplete (0/40;
         written feedback required)
       </label>
+      {nonzero && <p>Practical marks are entered. The 0/40 incomplete option is disabled so these marks cannot be overwritten.</p>}
+      <p role="status">{allMarks || zeroIncomplete ? `Publication preview: ${mcqMarks}/60 + ${practical}/40 = ${mcqMarks+practical}/100. ${zeroIncomplete ? "Incomplete work: certificate will not be issued." : mcqMarks+practical>=70 ? "Passing total; all academic requirements must remain approved for a certificate." : "Below the 70/100 passing score."}` : "Enter all four practical rubric marks to preview the final result."}</p>
       <p>
         Publish records the total and outcome on the server. A complete, passing
         assessment automatically issues the course credential when all
         requirements remain approved.
       </p>
-      <Button type="submit" disabled={pending || (incomplete && !external && !zeroIncomplete)}>
-        {pending ? "Publishing…" : "Grade and publish result"}
+      <Button type="submit" disabled={pending || (!allMarks && !zeroIncomplete) || (incomplete && !external && !zeroIncomplete)}>
+        {pending ? "Publishing…" : correction ? "Correct and republish result" : "Grade and publish result"}
       </Button>
       <Feedback state={state} />
     </form>

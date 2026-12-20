@@ -67,6 +67,8 @@ export async function examStaffAction(
     }
   }
   if (mode === "grade") {
+    if (form.get("finalize_incomplete") === "on" && ["model", "metric", "visuals", "interpretation"].some(key => Number(form.get(key)) !== 0))
+      return { message: "Marks were not published. Incomplete work gives 0/40; choose reviewed work to publish your entered marks." };
     const attemptId = String(form.get("attempt_id") ?? "");
     if (form.get("finalize_incomplete") !== "on" && form.get("external_review") !== "on") {
       const file = await db.rpc("ssg_exam_file", { p_attempt: attemptId });
@@ -94,6 +96,8 @@ export async function examStaffAction(
       interpretation: Number(form.get("interpretation")),
       feedback: String(form.get("feedback") ?? ""),
       finalize_incomplete: form.get("finalize_incomplete") === "on",
+      expected_graded_at: form.get("expected_graded_at"),
+      reason: form.get("correction_reason"),
     };
   }
   if (["retake", "reopen_result", "restore_credential"].includes(mode))
@@ -107,7 +111,9 @@ export async function examStaffAction(
     review_notes: form.get("external_review_notes"), interpretation: form.get("external_interpretation"),
     interpretation_marks: Number(form.get("interpretation")) };
   const { data: saved, error } = await db.rpc("ssg_exam_staff", {
-    p_action: external ? "grade_external" : mode,
+    p_action: mode === "grade" && form.get("correction") === "on"
+      ? external ? "correct_grade_external" : "correct_grade"
+      : external ? "grade_external" : mode,
     p_data: data,
   });
   if (error)
@@ -120,6 +126,6 @@ export async function examStaffAction(
   revalidatePath("/admin/courses/exam");
   revalidatePath(coursePortal);
   return { message: mode === "grade"
-    ? `Published ${saved?.total}/100. ${saved?.passed ? "Passing result saved; the certificate is issued automatically when all coursework requirements remain approved." : "Result does not meet the passing requirements."}`
+    ? `Published: MCQs ${saved?.mcq_marks}/60 + Practical ${saved?.operation_marks}/40 = ${saved?.total}/100. ${saved?.credential_status === "valid" ? "Certificate is ready and leaderboard is updated." : saved?.passed ? "Passing marks saved. Remaining coursework approvals or credential restoration still require staff review." : "Not passed; no completion certificate is issued."} The student portal refreshes within 20 seconds while open, or immediately on its next focus.`
     : "Saved and recorded in the course audit log.", ok: true };
 }

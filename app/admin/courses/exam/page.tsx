@@ -32,6 +32,8 @@ type StaffAttempt = {
   operation_incomplete: boolean;
   observation: string;
   total_marks: number | null;
+  operation_marks: number | null;
+  graded_at: string | null;
   feedback: string | null;
 };
 export default async function AssessmentAdmin() {
@@ -126,7 +128,7 @@ export default async function AssessmentAdmin() {
                 <p>
                   Questions: {attempt.mcq_marks ?? "Awaiting submission"}/60
                   {attempt.total_marks !== null
-                    ? ` · Published total ${attempt.total_marks}/100`
+                    ? ` · Practical ${attempt.operation_marks}/40 · Published total ${attempt.total_marks}/100${attempt.operation_incomplete ? " — incomplete practical, certificate unavailable" : ""}`
                     : ""}
                 </p>
                 <p>
@@ -153,9 +155,13 @@ export default async function AssessmentAdmin() {
                   <p className="course-preserve">Learner interpretation: {attempt.external_review.interpretation}</p>
                   <p>{indiaTime(attempt.external_review.reviewed_at)}</p>
                 </details>}
-                {attempt.status === "under_review" && (
+                {['under_review','finalized'].includes(attempt.status) && (
                   <ExamGradeForm
                     id={attempt.id}
+                    key={`${attempt.id}:${attempt.graded_at ?? 'pending'}`}
+                    mcqMarks={attempt.mcq_marks ?? 0}
+                    correction={attempt.status === "finalized"}
+                    gradedAt={attempt.graded_at ?? undefined}
                     incomplete={
                       !attempt.operation_path ||
                       attempt.observation.trim().length < 10

@@ -10,6 +10,7 @@ export const useCourseAcademic = () => useContext(Context);
 
 export function CourseAcademicProvider({ initial, children }: { initial: AcademicStatus | null; children: React.ReactNode }) {
   const [status, setStatus] = useState(initial), [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const revision = useRef(academicRevision(initial)), running = useRef<Promise<void> | null>(null);
   const router = useRouter();
   const [, startTransition] = useTransition();
@@ -24,6 +25,7 @@ export function CourseAcademicProvider({ initial, children }: { initial: Academi
         setStatus(fresh); setError("");
         if (next !== revision.current) {
           revision.current = next;
+          if (fresh.exam?.status === "finalized") setNotice(`Your final assessment result was updated: ${fresh.exam.total_marks}/100. ${fresh.credential?.status === 'valid' ? 'Your certificate is ready to download from Home.' : 'Open Home to review the outcome and certificate requirements.'}`);
           startTransition(() => router.refresh());
         }
       } catch (e) { setError(e instanceof Error ? e.message : "Please retry loading your results."); }
@@ -38,7 +40,9 @@ export function CourseAcademicProvider({ initial, children }: { initial: Academi
     document.addEventListener("visibilitychange", update);
     return () => { clearInterval(timer); window.removeEventListener("focus", update); document.removeEventListener("visibilitychange", update); };
   }, [refresh]);
-  return <Context.Provider value={{ status, refresh, error }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ status, refresh, error }}>
+    {notice && <div className="course-result-notice" role="status"><p>{notice}</p><Button variant="ghost" size="sm" onClick={()=>setNotice("")}>Dismiss</Button></div>}
+    {children}</Context.Provider>;
 }
 
 export function CourseResultSummary({ pendingOnly = false }: { pendingOnly?: boolean }) {
@@ -49,6 +53,7 @@ export function CourseResultSummary({ pendingOnly = false }: { pendingOnly?: boo
     <p>Questions: <strong>{exam.mcq_marks ?? "Pending"}/60</strong></p>
     {exam.status === "finalized" ? <>
       <p>Dashboard: {exam.operation_marks}/40 · Final total: <strong>{exam.total_marks}/100</strong></p>
+      <p><strong>{(exam.total_marks ?? 0)>=70 && !exam.dashboard_missing ? 'Passed' : 'Not passed'}</strong>{exam.dashboard_missing ? ' — practical review was recorded as incomplete. Staff must correct and republish the assessed marks before a certificate can be issued.' : ''}</p>
       <p>{exam.feedback}</p>
     </> : <p>Your MCQ marks are saved. {exam.dashboard_missing
       ? "No dashboard is recorded in the portal. If staff reviewed it outside the portal, they must record that review and publish the practical grade."
