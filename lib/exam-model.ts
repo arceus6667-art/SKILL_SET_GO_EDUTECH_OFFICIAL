@@ -37,6 +37,12 @@ export type ExamSchedule = {
 export type ExamState = {
   server_now: string;
   ready: boolean;
+  readiness?: {
+    approved_slots: string[];
+    name_confirmed: boolean;
+    dataset_available: boolean;
+    question_bank_ready: boolean;
+  };
   enrollment_id: string;
   retake_authorized: boolean;
   schedules: ExamSchedule[];
@@ -52,12 +58,19 @@ export type ExamState = {
   };
 };
 export function indiaTime(value: string) {
+  if (value === "infinity") return "No closing date";
   return (
     new Intl.DateTimeFormat("en-IN", {
       dateStyle: "medium",
       timeStyle: "short",
       timeZone: "Asia/Kolkata",
     }).format(new Date(value)) + " IST"
+  );
+}
+export function examWindowOpen(schedules: ExamSchedule[], now: number) {
+  return schedules.some((s) =>
+    Date.parse(s.opens_at) <= now &&
+    (s.last_start_at === "infinity" || Date.parse(s.last_start_at) >= now),
   );
 }
 export function indiaInput(value: string) {

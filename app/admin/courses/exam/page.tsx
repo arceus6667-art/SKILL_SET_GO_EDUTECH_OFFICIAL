@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { accountAccess } from "@/lib/auth";
 import { sessionDb } from "@/lib/supabase/server";
-import { indiaTime, type ExamSchedule } from "@/lib/exam-model";
+import { indiaTime, examWindowOpen, type ExamSchedule } from "@/lib/exam-model";
 import { AdminShell } from "@/components/admin-shell";
 import { Card } from "@/components/ui/card";
 import {
@@ -39,11 +39,14 @@ export default async function AssessmentAdmin() {
   if (!["admin", "reviewer"].includes(access)) redirect("/staff/login");
   const db = await sessionDb();
   if (!db) redirect("/staff/login");
-  const [user, result] = await Promise.all([
+  const [user, result, dataset] = await Promise.all([
     db.auth.getUser(),
     db.rpc("ssg_exam_staff", { p_action: "read", p_data: {} }),
+    db.from("course_datasets").select("approved_at,courses!inner(slug)")
+      .eq("courses.slug", "power-bi-applied-analytics").maybeSingle(),
   ]);
   const data = result.data as {
+    server_now: string;
     schedules: ExamSchedule[];
     attempts: StaffAttempt[];
     bank: BankQuestion[];
@@ -69,6 +72,18 @@ export default async function AssessmentAdmin() {
         </Card>
       ) : (
         <>
+          <Card className="course-panel">
+            <h2>Exam release checklist</h2>
+            <ul className="course-brief-list">
+              <li>{dataset.data?.approved_at ? "✓ Classroom workbook published" : "○ Classroom workbook needs administrator approval"}</li>
+              <li>{data.bank.filter((q) => q.active).length} active questions · Required topic split: 6 Power Query, 6 modeling, 8 DAX, 6 visual design, 4 interpretation</li>
+              <li>{examWindowOpen(data.schedules.filter((s) => s.published), Date.parse(data.server_now))
+                ? "✓ Published window is open for approved learners"
+                : "○ Publish an open assessment window before learners can start"}</li>
+            </ul>
+            <Link className="course-file-link" href="/admin/courses">Manage classroom workbook and coursework approvals</Link>
+            <p>Each learner still needs both external certificates and all three assignments approved. Passing results automatically issue one certificate with a unique ID and public verification; no store purchase is required.</p>
+          </Card>
           <Card className="course-panel">
             <h2>Schedule a window</h2>
             <ScheduleForm />

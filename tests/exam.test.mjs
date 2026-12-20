@@ -5,9 +5,17 @@ import {
   indiaSchedule,
   indiaTime,
   remainingSeconds,
+  examWindowOpen,
 } from "../lib/exam-model.ts";
 import { courseProgress } from "../lib/course-model.ts";
 test("India scheduling and countdown keep server deadlines fixed", () => {
+  assert.equal(indiaTime("infinity"), "No closing date");
+  const now = Date.parse("2026-12-21T04:30:00Z");
+  const openEnded = [{ opens_at: "2026-12-20T00:00:00Z", last_start_at: "infinity" }];
+  assert.equal(examWindowOpen(openEnded, now), true);
+  assert.equal(examWindowOpen(openEnded, Date.parse("2026-12-19T00:00:00Z")), false);
+  assert.equal(examWindowOpen([{ opens_at: "2026-12-21T04:30:01Z", last_start_at: "2026-12-21T04:31:00Z" }], now), false);
+  assert.equal(examWindowOpen([{ opens_at: "2026-12-21T04:30:01Z", last_start_at: "2026-12-21T04:31:00Z" }], now + 1000), true);
   assert.equal(indiaSchedule("2026-12-15T10:00"), "2026-12-15T04:30:00.000Z");
   assert.equal(indiaSchedule("2026-02-30T10:00"), null);
   assert.match(indiaTime("2026-12-15T04:30:00Z"), /10:00/);
@@ -19,6 +27,42 @@ test("India scheduling and countdown keep server deadlines fixed", () => {
     ),
     7140,
   );
+});
+
+test("Live readiness refresh and an open-ended release unlock only five-approved learners", async () => {
+  const t = await courseTestDb();
+  try {
+    const l = await t.learner();
+    const before = await t.exam("state");
+    assert.equal(before.ready, false);
+    assert.deepEqual(before.readiness.approved_slots, []);
+    assert.equal(before.readiness.dataset_available, false);
+    assert.equal(before.readiness.question_bank_ready, true);
+    await t.approveAll(l);
+    await t.identity(t.staff, "aal2");
+    const schedule = await t.staffAction("schedule", {
+      title: "Available after coursework approval",
+      opens_at: new Date(Date.now() - 60000).toISOString(),
+      last_start_at: "infinity", published: true,
+    });
+    await t.identity(l.id);
+    const fresh = await t.exam("state");
+    assert.equal(fresh.ready, true);
+    assert.equal(fresh.readiness.approved_slots.length, 5);
+    assert.equal(fresh.readiness.dataset_available, true);
+    assert.equal(examWindowOpen(fresh.schedules, Date.parse(fresh.server_now)), true);
+    const started = await t.exam("start");
+    assert.equal(started.attempt.questions.length, 30);
+    await t.identity(t.staff, "aal2");
+    await t.staffAction("schedule", { ...schedule, published: false });
+    await t.identity(l.id);
+    assert.equal((await t.exam("start")).attempt.id, started.attempt.id, "Unpublishing must not reset a running attempt");
+    const other = await t.learner("Unapproved Learner");
+    assert.notEqual(other.id, l.id);
+    await assert.rejects(t.exam("start"), /approved/);
+    await t.db.exec("reset role; set role anon");
+    await assert.rejects(t.rpc("ssg_exam", { p_action: "state", p_data: {} }), /permission/);
+  } finally { await t.db.close(); }
 });
 test("Assessment migration, prerequisites, resume, answer secrecy and question snapshots", async () => {
   const t = await courseTestDb();
@@ -267,9 +311,13 @@ test("69 fails, 70 passes, authorized retakes, private grades and one retry-safe
       0,
       "Academic completion and certificate eligibility need no purchase",
     );
+    const automatic = await t.rpc("ssg_course_credential", { p_issue: false });
+    assert.equal(automatic.status, "valid", "Staff grading issues the certificate without a learner request");
+    assert.match(automatic.document_number, /^SSG-PBI-[A-F0-9]{20}$/);
     const credential = await t.rpc("ssg_course_credential", { p_issue: true }),
       again = await t.rpc("ssg_course_credential", { p_issue: true });
     assert.equal(credential.document_number, again.document_number);
+    assert.equal(credential.document_number, automatic.document_number);
     assert.equal(credential.issued_at, again.issued_at);
     assert.equal(credential.certificate_name, "पर्थ शुक्ला");
     assert.equal(
@@ -289,6 +337,12 @@ test("69 fails, 70 passes, authorized retakes, private grades and one retry-safe
     });
     assert.equal(verified.status, "valid");
     assert.equal(verified.estimated_hours, 28);
+    const byId = await t.rpc("ssg_verify_course_credential", {
+      p_secret: "test-server-secret", p_bucket: "b".repeat(64),
+      p_value: credential.document_number,
+    });
+    assert.equal(byId.status, "valid");
+    assert.equal(byId.document_number, credential.document_number);
     for (const key of [
       "email",
       "score",

@@ -11,9 +11,9 @@ const t = await courseTestDb(),
 await t.approveAll(learner);
 await t.identity(t.staff, "aal2");
 await t.staffAction("schedule", {
-  title: "Local QA assessment window",
+  title: "Local QA — available after coursework approval",
   opens_at: new Date(Date.now() - 60000).toISOString(),
-  last_start_at: new Date(Date.now() + 7200000).toISOString(),
+  last_start_at: "infinity",
   published: true,
 });
 const script = await build({

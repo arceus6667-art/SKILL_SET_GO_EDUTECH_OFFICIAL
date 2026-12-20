@@ -31,8 +31,9 @@ export async function examStaffAction(
   let data: Record<string, unknown> = {};
   if (mode === "schedule") {
     const opens = indiaSchedule(form.get("opens_at")),
-      last = indiaSchedule(form.get("last_start_at"));
-    if (!opens || !last || Date.parse(last) < Date.parse(opens))
+      last = form.get("no_closing_date") === "on"
+        ? "infinity" : indiaSchedule(form.get("last_start_at"));
+    if (!opens || !last || (last !== "infinity" && Date.parse(last) < Date.parse(opens)))
       return {
         message:
           "Use a valid opening time and last allowed start in Asia/Kolkata.",

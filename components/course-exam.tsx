@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
   examBrief,
+  examWindowOpen,
   indiaTime,
   remainingSeconds,
   type ExamState,
@@ -273,11 +274,9 @@ export function CourseExam({
   );
   for (const draft of Object.values(drafts))
     if (draft.action === "answer") answerMap[draft.position] = draft.answer;
-  const open = state.schedules.some(
-    (s) =>
-      Date.parse(s.opens_at) <= Date.parse(state.server_now) &&
-      Date.parse(s.last_start_at) >= Date.parse(state.server_now),
-  );
+  const open = examWindowOpen(state.schedules,
+    clock.server + Math.max(0, tick - clock.received));
+  const bankReady = state.readiness?.question_bank_ready ?? true;
   if (!attempt || attempt.status !== "in_progress")
     return (
       <Card className="course-panel">
@@ -322,6 +321,11 @@ export function CourseExam({
             </p>
             <p>{state.result.feedback}</p>
             <p>Published {indiaTime(state.result.graded_at)}</p>
+            {state.result.passed && state.ready && (
+              <Link className="course-file-link" href="/courses/power-bi-applied-analytics/certificate">
+                Download your Certificate of Completion
+              </Link>
+            )}
           </>
         )}
         <h3>Readiness checklist</h3>
@@ -334,17 +338,19 @@ export function CourseExam({
             "practical_3",
           ].map((slot) => (
             <li key={slot}>
-              {approvals.some((e) => e.slot === slot && e.status === "approved")
+              {(state.readiness ? state.readiness.approved_slots.includes(slot)
+                : approvals.some((e) => e.slot === slot && e.status === "approved"))
                 ? "✓ Approved"
                 : "○ Approval required"}
               : {slot.replaceAll("_", " ")}
             </li>
           ))}
           <li>
-            {state.ready
+            {(state.readiness?.dataset_available ?? state.ready)
               ? "✓ Approved classroom dataset available"
-              : "○ Coursework, confirmed name and approved dataset required"}
+              : "○ Staff must publish the classroom workbook before the exam can start"}
           </li>
+          {!bankReady && <li>○ Staff must publish all 30 assessment questions</li>}
         </ul>
         <h3>Assessment schedule (Asia/Kolkata)</h3>
         {state.schedules.length ? (
@@ -352,8 +358,9 @@ export function CourseExam({
             <div key={s.id}>
               <strong>{s.title}</strong>
               <p>
-                Opens {indiaTime(s.opens_at)}. Last allowed start{" "}
-                {indiaTime(s.last_start_at)}.
+                {s.last_start_at === "infinity"
+                  ? `Available from ${indiaTime(s.opens_at)}. Start when your five coursework approvals are complete; you receive 120 minutes.`
+                  : `Opens ${indiaTime(s.opens_at)}. Last allowed start ${indiaTime(s.last_start_at)}.`}
               </p>
             </div>
           ))
@@ -366,7 +373,7 @@ export function CourseExam({
         {(!attempt || state.retake_authorized) && (
           <Button
             onClick={start}
-            disabled={busy || !state.ready || !open}
+            disabled={busy || !state.ready || !open || !bankReady}
             variant="accent"
           >
             {busy
@@ -376,6 +383,9 @@ export function CourseExam({
                 : "Start Exam"}
           </Button>
         )}
+        <Button variant="outline" disabled={busy} onClick={() => {
+          void refresh().then(() => setNotice("Exam availability updated.")).catch(() => setNotice("Could not refresh. Please try again."));
+        }}>Refresh exam availability</Button>
         {attempt && !state.retake_authorized && (
           <p>
             Reopening for grading or a new attempt requires a recorded staff

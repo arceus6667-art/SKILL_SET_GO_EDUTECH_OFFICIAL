@@ -1,5 +1,5 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import {
   examStaffAction,
   type ExamActionState,
@@ -11,6 +11,7 @@ function Feedback({ state }: { state: ExamActionState }) {
   return <p role={state.ok ? "status" : "alert"}>{state.message}</p>;
 }
 export function ScheduleForm({ schedule }: { schedule?: ExamSchedule }) {
+  const [noClosingDate, setNoClosingDate] = useState(schedule?.last_start_at === "infinity");
   const [state, action, pending] = useActionState(
     examStaffAction.bind(null, "schedule"),
     initial,
@@ -37,15 +38,21 @@ export function ScheduleForm({ schedule }: { schedule?: ExamSchedule }) {
           required
         />
       </label>
+      <label className="course-check">
+        <input type="checkbox" name="no_closing_date" checked={noClosingDate}
+          onChange={(e) => setNoClosingDate(e.target.checked)} />
+        Keep open for approved learners until staff unpublish this window
+      </label>
       <label>
         Last allowed start (Asia/Kolkata)
         <input
           name="last_start_at"
           type="datetime-local"
           defaultValue={
-            schedule ? indiaInput(schedule.last_start_at) : undefined
+            schedule && schedule.last_start_at !== "infinity" ? indiaInput(schedule.last_start_at) : undefined
           }
-          required
+          required={!noClosingDate}
+          disabled={noClosingDate}
         />
       </label>
       <label className="course-check">
