@@ -68,7 +68,7 @@ export async function examStaffAction(
   }
   if (mode === "grade") {
     const attemptId = String(form.get("attempt_id") ?? "");
-    if (form.get("finalize_incomplete") !== "on") {
+    if (form.get("finalize_incomplete") !== "on" && form.get("external_review") !== "on") {
       const file = await db.rpc("ssg_exam_file", { p_attempt: attemptId });
       if (file.error || !file.data)
         return {
@@ -102,8 +102,12 @@ export async function examStaffAction(
       enrollment_id: form.get("enrollment_id"),
       reason: form.get("reason"),
     };
-  const { error } = await db.rpc("ssg_exam_staff", {
-    p_action: mode,
+  const external = mode === "grade" && form.get("external_review") === "on";
+  if (external) data = { ...data, external_review_confirmed: true,
+    review_notes: form.get("external_review_notes"), interpretation: form.get("external_interpretation"),
+    interpretation_marks: Number(form.get("interpretation")) };
+  const { data: saved, error } = await db.rpc("ssg_exam_staff", {
+    p_action: external ? "grade_external" : mode,
     p_data: data,
   });
   if (error)
@@ -115,5 +119,7 @@ export async function examStaffAction(
     };
   revalidatePath("/admin/courses/exam");
   revalidatePath(coursePortal);
-  return { message: "Saved and recorded in the course audit log.", ok: true };
+  return { message: mode === "grade"
+    ? `Published ${saved?.total}/100. ${saved?.passed ? "Passing result saved; the certificate is issued automatically when all coursework requirements remain approved." : "Result does not meet the passing requirements."}`
+    : "Saved and recorded in the course audit log.", ok: true };
 }

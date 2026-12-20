@@ -17,6 +17,7 @@ import "../../admin.css";
 import "../../../courses/course.css";
 export const dynamic = "force-dynamic";
 type StaffAttempt = {
+  external_review?: { review_notes: string; interpretation: string; reviewed_at: string } | null;
   id: string;
   enrollment_id: string;
   certificate_name: string;
@@ -131,7 +132,7 @@ export default async function AssessmentAdmin() {
                 <p>
                   {attempt.operation_path
                     ? `Dashboard ${attempt.operation_verified ? "verified" : "awaiting server verification"}`
-                    : "Missing dashboard"}
+                    : attempt.external_review ? "Dashboard reviewed outside portal (recorded staff review)" : "Missing dashboard"}
                   {attempt.timed_out ? " · Timed out" : ""}
                 </p>
                 {attempt.operation_path && (
@@ -147,6 +148,11 @@ export default async function AssessmentAdmin() {
                 <p className="course-preserve">
                   Observation: {attempt.observation || "Missing"}
                 </p>
+                {attempt.external_review && <details><summary>Recorded external review</summary>
+                  <p className="course-preserve">{attempt.external_review.review_notes}</p>
+                  <p className="course-preserve">Learner interpretation: {attempt.external_review.interpretation}</p>
+                  <p>{indiaTime(attempt.external_review.reviewed_at)}</p>
+                </details>}
                 {attempt.status === "under_review" && (
                   <ExamGradeForm
                     id={attempt.id}

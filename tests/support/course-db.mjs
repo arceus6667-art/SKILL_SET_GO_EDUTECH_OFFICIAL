@@ -23,6 +23,7 @@ export async function courseTestDb({ legacyStore = false } = {}) {
     "20261210214158_replace_first_power_bi_course.sql",
     "20261211000200_admin_course_student_directory.sql",
     "20261221000100_exam_release_readiness.sql",
+    "20261221000200_published_results_leaderboard.sql",
   ]) {
     if (legacyStore && file.endsWith("course_optional_store.sql"))
       await db.exec(

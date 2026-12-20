@@ -1,13 +1,13 @@
+"use client";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { courseSession } from "@/lib/course-data";
+import { useCourseAcademic } from "@/components/course-academic-status";
 import { indiaTime } from "@/lib/exam-model";
 import { CredentialIssueButton } from "@/components/credential-issue-button";
-export async function CourseCertificate() {
-  const { db } = await courseSession();
-  const result = await db?.rpc("ssg_course_credential", { p_issue: false }),
-    record = result?.data;
+export function CourseCertificate() {
+  const academic = useCourseAcademic();
+  const record = academic?.status?.credential;
   return (
     <Card className="course-panel">
       <h2>Certificate of Completion</h2>

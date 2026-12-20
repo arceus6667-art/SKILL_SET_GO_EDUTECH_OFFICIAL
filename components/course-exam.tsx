@@ -300,7 +300,7 @@ export function CourseExam({
               : "Submitted work is locked"}
             {attempt.operation_incomplete
               ? " · Dashboard operation incomplete or awaiting verification"
-              : " · Dashboard upload recorded"}
+              : attempt.operation_uploaded ? " · Dashboard upload recorded" : " · Dashboard reviewed outside portal"}
           </p>
         )}
         {state.result && (

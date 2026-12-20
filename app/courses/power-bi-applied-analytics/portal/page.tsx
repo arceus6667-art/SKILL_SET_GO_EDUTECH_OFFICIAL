@@ -1,4 +1,6 @@
 import { CourseTabs } from "@/components/course-tabs";
+import { CourseAcademicProvider, CourseLeaderboard, CourseResultSummary } from "@/components/course-academic-status";
+import type { AcademicStatus } from "@/lib/course-academic";
 import { courseTab } from "@/lib/course-navigation";
 import { CourseWorkspace, CoursePanel, CourseProgressSummary } from "@/components/course-workspace";
 import { courseRegistration } from "@/lib/course-registration";
@@ -21,7 +23,7 @@ import { CourseMilestones } from "@/components/course-milestones";
 import { signOut } from "@/app/login/actions";
 import { getCourseState, getPowerBi } from "@/lib/course-data";
 import { coursePortal, courseProgress } from "@/lib/course-model";
-import { hasGateway } from "@/lib/supabase/server";
+import { hasGateway, sessionDb } from "@/lib/supabase/server";
 import "../../course.css";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -56,7 +58,10 @@ export default async function CoursePortalPage({
     );
   const { enrollment, evidence, exam, user, certificate } = state;
   const active = courseTab(query.tab);
-  const storeState = await getStoreState();
+  const [storeState, academic] = await Promise.all([
+    getStoreState(),
+    sessionDb().then(db => db?.rpc("ssg_course_academic_status")).then(result => result?.data as AcademicStatus | null ?? null),
+  ]);
   let paymentMode: string | null = null;
   try {
     paymentMode = cashfreeConfig().mode;
@@ -82,7 +87,7 @@ export default async function CoursePortalPage({
           ? "View practical assignments"
           : "View final assessment status";
   return (
-    <CourseWorkspace initialTab={active}><section className="frame course-area course-workspace">
+    <CourseAcademicProvider initial={academic}><CourseWorkspace initialTab={active}><section className="frame course-area course-workspace">
       <div className="course-workspace-top">
         <details className="course-account">
           <summary>{user.email}</summary>
@@ -166,6 +171,7 @@ export default async function CoursePortalPage({
             />
           </CoursePanel>
           <CoursePanel id="tasks">
+            <CourseResultSummary pendingOnly />
             <CourseAssignments
               evidence={evidence}
               datasetReady={Boolean(state.dataset?.approved_at)}
@@ -175,7 +181,7 @@ export default async function CoursePortalPage({
               <CourseExamSection approvals={evidence} />
             </section>
           </CoursePanel>
-          <CoursePanel id="home"><CourseCertificate /></CoursePanel>
+          <CoursePanel id="home"><CourseResultSummary /><CourseCertificate /><CourseLeaderboard /></CoursePanel>
           <CoursePanel id="stores">
             {storeState ? (
               <CourseStore
@@ -229,6 +235,6 @@ export default async function CoursePortalPage({
           </CoursePanel>
         </>
       )}
-    </section></CourseWorkspace>
+    </section></CourseWorkspace></CourseAcademicProvider>
   );
 }

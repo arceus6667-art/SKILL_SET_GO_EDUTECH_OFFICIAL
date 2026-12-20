@@ -81,6 +81,7 @@ export function ExamGradeForm({
   id: string;
   incomplete: boolean;
 }) {
+  const [external, setExternal] = useState(false), [zeroIncomplete, setZeroIncomplete] = useState(false);
   const [state, action, pending] = useActionState(
     examStaffAction.bind(null, "grade"),
     initial,
@@ -93,6 +94,23 @@ export function ExamGradeForm({
         weighted SUM(DaysPresent)/SUM(WorkingDays); month trend, department
         comparison and slicer; written observation.
       </p>
+      {incomplete && <p role="note">The portal dashboard or written observation is missing. Record an external review if you assessed the work elsewhere, or explicitly publish incomplete work at 0/40. Entering marks alone does not publish a result.</p>}
+      <label className="course-check">
+        <input type="checkbox" name="external_review" checked={external}
+          onChange={(e) => { setExternal(e.target.checked); if (e.target.checked) setZeroIncomplete(false); }} />
+        I reviewed this learner’s dashboard outside the portal
+      </label>
+      {external && <>
+        <label>Review source and dashboard checks
+          <textarea name="external_review_notes" required minLength={20} maxLength={4000}
+            placeholder="Where you received the dashboard and how you checked the model, metric, visuals and slicer." />
+        </label>
+        <label>Learner’s interpretation reviewed by staff
+          <textarea name="external_interpretation" required minLength={10} maxLength={4000}
+            placeholder="Record the learner’s observation or interpretation you assessed." />
+        </label>
+        <p>This records a staff review, not an in-exam upload. The saved MCQ answers, score and deadline stay unchanged.</p>
+      </>}
       {[
         { key: "model", label: "Model and relationships", max: 10 },
         { key: "metric", label: "Weighted attendance metric", max: 10 },
@@ -114,13 +132,14 @@ export function ExamGradeForm({
       ))}
       <label>
         Student feedback
-        <textarea name="feedback" maxLength={4000} />
+        <textarea name="feedback" maxLength={4000} required={zeroIncomplete} minLength={zeroIncomplete ? 10 : undefined} />
       </label>
       <label className="course-check">
         <input
           type="checkbox"
           name="finalize_incomplete"
-          defaultChecked={incomplete}
+          checked={zeroIncomplete}
+          onChange={(e) => { setZeroIncomplete(e.target.checked); if (e.target.checked) setExternal(false); }}
         />
         Finalize missing/invalid dashboard or observation as incomplete (0/40;
         written feedback required)
@@ -130,7 +149,7 @@ export function ExamGradeForm({
         assessment automatically issues the course credential when all
         requirements remain approved.
       </p>
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" disabled={pending || (incomplete && !external && !zeroIncomplete)}>
         {pending ? "Publishing…" : "Grade and publish result"}
       </Button>
       <Feedback state={state} />

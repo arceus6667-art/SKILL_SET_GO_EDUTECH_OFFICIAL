@@ -1,0 +1,75 @@
+"use client";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { academicRevision, type AcademicStatus } from "@/lib/course-academic";
+
+const Context = createContext<{ status: AcademicStatus | null; refresh: () => Promise<void>; error: string } | null>(null);
+export const useCourseAcademic = () => useContext(Context);
+
+export function CourseAcademicProvider({ initial, children }: { initial: AcademicStatus | null; children: React.ReactNode }) {
+  const [status, setStatus] = useState(initial), [error, setError] = useState("");
+  const revision = useRef(academicRevision(initial)), running = useRef<Promise<void> | null>(null);
+  const router = useRouter();
+  const [, startTransition] = useTransition();
+  const refresh = useCallback(() => {
+    if (running.current) return running.current;
+    running.current = (async () => {
+      try {
+        const response = await fetch("/api/courses/status", { cache: "no-store" });
+        if (!response.ok) throw Error("Your saved results could not be refreshed. Please retry.");
+        const fresh = await response.json() as AcademicStatus;
+        const next = academicRevision(fresh);
+        setStatus(fresh); setError("");
+        if (next !== revision.current) {
+          revision.current = next;
+          startTransition(() => router.refresh());
+        }
+      } catch (e) { setError(e instanceof Error ? e.message : "Please retry loading your results."); }
+    })().finally(() => { running.current = null; });
+    return running.current;
+  }, [router]);
+  useEffect(() => {
+    const update = () => { if (document.visibilityState === "visible") void refresh(); };
+    update();
+    const timer = setInterval(update, 20000);
+    window.addEventListener("focus", update);
+    document.addEventListener("visibilitychange", update);
+    return () => { clearInterval(timer); window.removeEventListener("focus", update); document.removeEventListener("visibilitychange", update); };
+  }, [refresh]);
+  return <Context.Provider value={{ status, refresh, error }}>{children}</Context.Provider>;
+}
+
+export function CourseResultSummary({ pendingOnly = false }: { pendingOnly?: boolean }) {
+  const context = useCourseAcademic(), exam = context?.status?.exam;
+  if (!exam || exam.status === "in_progress" || (pendingOnly && exam.status !== "under_review")) return null;
+  return <Card className="course-panel">
+    <h2>{exam.status === "finalized" ? "Your published result" : "Assessment under review"}</h2>
+    <p>Questions: <strong>{exam.mcq_marks ?? "Pending"}/60</strong></p>
+    {exam.status === "finalized" ? <>
+      <p>Dashboard: {exam.operation_marks}/40 · Final total: <strong>{exam.total_marks}/100</strong></p>
+      <p>{exam.feedback}</p>
+    </> : <p>Your MCQ marks are saved. {exam.dashboard_missing
+      ? "No dashboard is recorded in the portal. If staff reviewed it outside the portal, they must record that review and publish the practical grade."
+      : "Staff must finish the dashboard review and publish the final grade."} Certificate eligibility follows the final total, not the MCQ score alone.</p>}
+  </Card>;
+}
+
+export function CourseLeaderboard() {
+  const context = useCourseAcademic();
+  return <Card className="course-panel">
+    <h2>Course leaderboard</h2>
+    <p>Final marks out of 100, shown only after verification and an active completion certificate has been issued.</p>
+    {context?.status ? context.status.leaderboard.length ?
+      <div className="course-leaderboard"><table aria-label="Power BI course leaderboard">
+        <thead><tr><th scope="col">Student name</th><th scope="col">Marks</th></tr></thead>
+        <tbody>{context.status.leaderboard.map((entry, index) => <tr key={`${entry.name}:${index}`}>
+          <td><bdi>{entry.name}</bdi></td><td>{entry.marks}/100</td>
+        </tr>)}</tbody>
+      </table></div> : <p>No verified completion certificates have been issued yet.</p>
+      : <p>Leaderboard is currently unavailable. Please retry.</p>}
+    <Button variant="outline" onClick={() => { void context?.refresh(); }}>Refresh results</Button>
+    {context?.error && <p role="status">{context.error}</p>}
+  </Card>;
+}
