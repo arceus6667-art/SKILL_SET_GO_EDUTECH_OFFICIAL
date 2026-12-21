@@ -12,7 +12,7 @@ import { CourseRegistrationForm } from "../../components/course-registration";
 import { CourseTabs } from "../../components/course-tabs";
 import { AuthTransit } from "../../components/auth/transit";
 import type { NavigationState } from "../../lib/navigation-model";
-import type { RegistrationState } from "../../lib/course-registration";
+import { courseRegistration, type RegistrationState } from "../../lib/course-registration";
 declare global {
   interface Window {
     REGISTRATION_FIXTURE: {
@@ -55,6 +55,7 @@ createRoot(document.getElementById("root")!).render(
             <h1>Welcome, {data.registration?.name}</h1>
             <CourseTabs active="home" />
             <p>Your Power BI course Home. Registration is saved.</p>
+            <Link href={`${courseRegistration}?edit=1`}>Edit registration details</Link>
             <form action="/fixture/logout" method="post"><button>Sign out of portal</button></form>
           </>
         ) : (

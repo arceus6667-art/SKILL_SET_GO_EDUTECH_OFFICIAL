@@ -169,7 +169,7 @@ const server = http.createServer(async (req, res) => {
               : "public";
     if (view === "portal" && !state.registration?.completed)
       return redirect(account ? courseRegistration : "/courses");
-    if (view === "registration" && state.registration?.completed)
+    if (view === "registration" && state.registration?.completed && url.searchParams.get("edit") !== "1")
       return redirect(coursePortal + "?tab=home");
     const workspace = workspaceRedirect(state.nav, url.pathname);
     if (workspace) return redirect(workspace);
