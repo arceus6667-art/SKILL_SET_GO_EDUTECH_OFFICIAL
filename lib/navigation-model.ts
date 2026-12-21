@@ -82,7 +82,7 @@ export function workspaceRedirect(state: NavigationState, path: string) {
       path.startsWith("/courses/exam-file/") ||
       path.startsWith("/courses/store-letter/") ||
       path === coursePortal.replace("/portal", "/certificate");
-    if (resource) return null;
+    if (resource || path === courseRegistration) return null;
     if (state.kind === "registration" && policy) return null;
     return path === workspaceHome(state) ? null : workspaceHome(state);
   }

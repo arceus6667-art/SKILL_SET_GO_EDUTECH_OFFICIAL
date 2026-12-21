@@ -20,6 +20,8 @@ export type RegistrationDetails = {
   linkedin: string;
 };
 export type RegistrationState = {
+  enrollment_status?: "approved";
+  issued_name_locked?: boolean;
   enrollment_id: string;
   completed: boolean;
   name: string | null;
@@ -27,6 +29,21 @@ export type RegistrationState = {
   profile: Omit<RegistrationDetails, "name">;
   policies: CoursePolicy[];
 };
+export function registrationErrors(value: Record<string, unknown>) {
+  const errors: Partial<Record<keyof RegistrationDetails, string>> = {};
+  if (!certificateName(value.name)) errors.name = "Enter your official certificate name (2–160 characters).";
+  if (!/^[0-9]{10}$/.test(String(value.phone ?? "").trim())) errors.phone = "Enter exactly 10 phone digits, without a country code.";
+  for (const [key,label,min,max] of [
+    ["country","Country",2,80],["institution","College or institution",2,180],
+    ["degree","Degree",2,120],["specialization","Specialization",2,120],["academic_year","Academic year",1,40],
+  ] as const) {
+    const text=String(value[key]??"").trim();
+    if(text.length<min || text.length>max || /\p{Cc}/u.test(text)) errors[key]=`Enter a valid ${label.toLowerCase()} (${min}–${max} characters).`;
+  }
+  const linkedin=String(value.linkedin??"").trim();
+  if(linkedin && (linkedin.length>1000 || !/^https:\/\/(www\.)?linkedin\.com\/in\/[A-Za-z0-9_%.-]+\/?$/.test(linkedin))) errors.linkedin="Use a public LinkedIn profile URL, or leave this optional field blank.";
+  return errors;
+}
 export const policyLinks = {
   privacy: { label: "Privacy Policy", href: "/privacy-policy" },
   refund: { label: "Refund Policy", href: "/refund-policy" },

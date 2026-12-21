@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { courseSession } from "@/lib/course-data";
-import { registrationDetails } from "@/lib/course-registration";
+import { registrationDetails, registrationErrors } from "@/lib/course-registration";
 import { siteUrl } from "@/lib/site-config";
 export async function POST(request: NextRequest) {
   const reply = (body: object, status = 200) =>
@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
     return reply(
       {
         error:
-          "Complete the required fields and accept the listed policy versions.",
+          !details ? Object.values(registrationErrors(input ?? {})).join(" ") || "Complete the required registration details." : "Accept the listed policy versions before continuing.",
       },
       400,
     );

@@ -18,7 +18,7 @@ export async function AdminCourseStudents({query}: {query:{student_q?:string;stu
       <CourseStudentMetrics metrics={data.metrics}/>
       <form className="academy-admin-filters" action="/admin/courses#course-students">
         <label>Search students<input name="student_q" defaultValue={q} maxLength={120} placeholder="Name, email, country, institution…"/></label>
-        <label>Course status<select name="student_status" defaultValue={status}><option value="all">All students</option><option value="registration_pending">Registration pending</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select></label>
+        <label>Course status<select name="student_status" defaultValue={status}><option value="all">All students</option><option value="registration_pending">Needs registration details</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select></label>
         <Button variant="outline">Find students</Button><Link className="academy-clear" href="/admin/courses#course-students">Reset</Link>
       </form>
       <p>{data.total} matching students · Page {page} · 25 per page. Counts above cover the entire course, independently of these filters.</p>

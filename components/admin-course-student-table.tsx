@@ -14,7 +14,8 @@ const columns = [
 ] as const;
 function value(row:CourseStudent,key:(typeof columns)[number][0]) {
   if (key === "progress") return row.completed ? "Completed · 100%" : `${row.progress}%`;
-  if (key === "registration_completed_at") return row.registration_completed_at ? "Complete" : "Details pending";
+  if (key === "registration_completed_at") return row.registration_completed_at ? "Complete" : "Student must complete details";
+  if (key === "enrollment_status") return row.enrollment_status === "active" ? "Approved" : row.enrollment_status;
   if (key === "created_at") return new Intl.DateTimeFormat("en-IN",{dateStyle:"medium",timeZone:"Asia/Kolkata"}).format(new Date(row.created_at));
   if (key === "linkedin" && row.linkedin && /^https:\/\/(www\.)?linkedin\.com\/in\//.test(row.linkedin)) return <a href={row.linkedin} target="_blank" rel="noopener noreferrer">{row.linkedin}</a>;
   return row[key] || "—";

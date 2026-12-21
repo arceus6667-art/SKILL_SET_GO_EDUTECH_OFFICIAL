@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { courseTestDb } from "./support/course-db.mjs";
-import { registrationDetails } from "../lib/course-registration.ts";
+import { registrationDetails, registrationErrors } from "../lib/course-registration.ts";
 import {
   workspaceNavigation,
   workspaceHome,
@@ -25,6 +25,7 @@ test("Signed-in learners stay in their course workspace until sign-out", () => {
   for (const path of ["/", "/courses", "/internships", "/internships/data", "/verify", "/verify/id", "/login", "/register", "/admin", "/student", "/contact", "/privacy-policy"])
     assert.equal(workspaceRedirect(course, path), home, path);
   assert.equal(workspaceRedirect(course, home), null);
+  assert.equal(workspaceRedirect(course, home.replace('/portal','/registration')),null);
   assert.equal(workspaceRedirect(registration, home), home.replace("/portal", "/registration"));
   assert.equal(workspaceRedirect(registration, "/privacy-policy"), null);
   for (const path of ["/courses/dataset", "/courses/evidence/123", "/courses/exam-file/123", "/courses/store-letter/123", home.replace("/portal", "/certificate"), "/auth/callback", "/auth/recovery", "/auth/session"])
@@ -37,6 +38,9 @@ test("Signed-in learners stay in their course workspace until sign-out", () => {
   assert.equal(workspaceRedirect({kind: "reviewer", key: "staff"}, "/verify"), "/staff/review");
 });
 test("Registration accepts exactly ten phone digits and Unicode names without optional LinkedIn", () => {
+  assert.match(registrationErrors({...details,name:''}).name,/official certificate name/);
+  assert.match(registrationErrors({...details,phone:'123'}).phone,/10 phone digits/);
+  assert.deepEqual(registrationErrors(details),{});
   assert.equal(registrationDetails(details).phone, "9876543210");
   assert.equal(registrationDetails(details).name, details.name);
   for (const invalid of [
@@ -53,6 +57,34 @@ test("Registration accepts exactly ten phone digits and Unicode names without op
     { linkedin: "https://evil.invalid/profile" },
   ])
     assert.equal(registrationDetails({ ...details, ...invalid }), null);
+});
+
+test("Course registration approves the account, permits corrections and never grants internship or staff roles",async()=>{
+  const t=await courseTestDb();
+  try {
+    const l=await t.learner('Registration Correction',false);
+    const reg=(action,data={})=>t.rpc('ssg_course_registration',{p_action:action,p_data:data});
+    const state=await reg('state');assert.equal(state.enrollment_status,'approved');
+    const payload={...details,accepted:true,policy_ids:state.policies.map(p=>p.id)};
+    await assert.rejects(reg('complete',{...payload,name:'   '}),/official name/);
+    await reg('complete',payload);
+    const first=await reg('state');assert.equal(first.completed,true);
+    const profile=()=>t.db.query('select status from public.profiles where id=$1',[l.id]);
+    assert.equal((await profile()).rows[0].status,'active');
+    await reg('complete',{...payload,country:'Canada',institution:'Corrected College',phone:'9123456780'});
+    const corrected=await reg('state');assert.equal(corrected.profile.country,'Canada');assert.equal(corrected.profile.phone,'9123456780');
+    assert.equal(corrected.profile.institution,'Corrected College');assert.equal(corrected.email,first.email);
+    assert.equal((await t.db.query('select count(*)::int n from public.course_policy_acceptances where enrollment_id=$1',[l.enrollment.id])).rows[0].n,3);
+    await t.db.exec('reset role');
+    assert.equal((await t.db.query('select count(*)::int n from public.user_roles where user_id=$1',[l.id])).rows[0].n,0);
+    assert.equal((await t.db.query('select count(*)::int n from public.enrollments where user_id=$1',[l.id])).rows[0].n,0);
+    await t.db.query("insert into public.course_credentials(enrollment_id,certificate_name,document_number) values($1,$2,'SSG-PBI-LOCKED-TEST')",[l.enrollment.id,details.name]);
+    await t.identity(l.id);assert.equal((await reg('state')).issued_name_locked,true);
+    await assert.rejects(reg('complete',{...payload,name:'Changed issued name'}),/issued certificate name/);
+    await reg('complete',{...payload,country:'India'});
+    await t.db.exec('reset role');await t.db.query("update public.profiles set status='suspended' where id=$1",[l.id]);
+    await t.identity(l.id);await assert.rejects(reg('complete',payload),/Google/);
+  }finally{await t.db.close();}
 });
 test("Workspace navigation prioritizes staff, never selects public for a signed-in identity, and suppresses callbacks", () => {
   const base = {

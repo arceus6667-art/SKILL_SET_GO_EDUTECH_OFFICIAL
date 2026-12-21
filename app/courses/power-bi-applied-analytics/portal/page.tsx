@@ -202,6 +202,7 @@ export default async function CoursePortalPage({
           <CoursePanel id="settings">
             <Card className="course-panel">
               <h2>Settings</h2>
+              <Link className="course-file-link" href={`${courseRegistration}?edit=1`}>Edit registration details</Link>
               <p>
                 <bdi>{enrollment.certificate_name}</bdi> · {user.email}
               </p>

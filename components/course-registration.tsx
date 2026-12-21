@@ -6,6 +6,7 @@ import { coursePortal } from "@/lib/course-model";
 import {
   policyLinks,
   registrationDetails,
+  registrationErrors,
   type RegistrationState,
   type RegistrationDetails,
 } from "@/lib/course-registration";
@@ -29,6 +30,8 @@ export function CourseRegistrationForm({
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState("");
   const lock = useRef(false);
+  const [touched,setTouched]=useState<Record<string,boolean>>({});
+  const errors=registrationErrors(details);
   const valid =
     Boolean(registrationDetails(details)) && accepted && policies.length === 3;
   const labels: [keyof RegistrationDetails, string, string, number][] = [
@@ -80,6 +83,12 @@ export function CourseRegistrationForm({
   }
   return (
     <Card className="course-panel registration-card">
+      <p className="eyebrow">Enrollment approved</p>
+      <p>Your course place is active. Complete or correct the required details below to open your portal.</p>
+      {Object.keys(errors).length>0 && <div className="registration-issues" role="status">
+        <strong>Details to complete or correct</strong>
+        <ul>{Object.entries(errors).map(([key,error])=><li key={key}><a href={`#registration-${key}`}>{error}</a></li>)}</ul>
+      </div>}
       <form onSubmit={submit} className="registration-form">
         <div className="registration-fields">
           <label>
@@ -98,6 +107,7 @@ export function CourseRegistrationForm({
             <label key={key}>
               {label}
               <input
+                id={`registration-${key}`}
                 name={key}
                 type={type}
                 value={details[key]}
@@ -105,8 +115,12 @@ export function CourseRegistrationForm({
                   setDetails((d) => ({ ...d, [key]: e.target.value }))
                 }
                 required={key !== "linkedin"}
+                readOnly={key === "name" && initial.issued_name_locked}
+                onBlur={()=>setTouched(old=>({...old,[key]:true}))}
+                aria-invalid={touched[key] && Boolean(errors[key])}
+                aria-describedby={touched[key] && errors[key] ? `registration-error-${key}` : undefined}
                 maxLength={max}
-                minLength={key === "phone" ? 10 : undefined}
+                minLength={key === "phone" ? 10 : key === "academic_year" ? 1 : key === "linkedin" ? undefined : 2}
                 pattern={key === "phone" ? "[0-9]{10}" : undefined}
                 inputMode={key === "phone" ? "numeric" : undefined}
                 autoComplete={
@@ -129,6 +143,8 @@ export function CourseRegistrationForm({
                 }
                 dir={key === "name" ? "auto" : undefined}
               />
+              {touched[key] && errors[key] && <small id={`registration-error-${key}`} role="alert">{errors[key]}</small>}
+              {key === "name" && initial.issued_name_locked && <small>Your issued certificate name is locked. Contact staff for a name correction.</small>}
               {key === "phone" && (
                 <small>Enter your 10-digit phone number. No country code needed.</small>
               )}
@@ -188,7 +204,7 @@ export function CourseRegistrationForm({
               : "Continue to Portal"}
         </Button>
         <p role={message ? "alert" : "status"}>
-          {message || "Your course opens after your registration is saved."}
+          {message || (!accepted ? "Review the listed policies and tick the acceptance checkbox to continue." : Object.keys(errors).length ? "Correct the details listed above to continue." : "Your course opens after your registration is saved.")}
         </p>
       </form>
     </Card>
