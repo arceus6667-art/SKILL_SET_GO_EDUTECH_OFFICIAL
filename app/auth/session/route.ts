@@ -13,6 +13,7 @@ import { courseRegistration } from "@/lib/course-registration";
 
 const destinations = {
   student: "/student",
+  password: "/auth/password",
   admin: "/admin",
   reviewer: "/staff/review",
   mfa: "/staff/mfa",
@@ -114,6 +115,8 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  if ((await accountAccess(true)).status === "password")
+    return reply({ destination: "/auth/password" });
   const returnTo = courseReturn(jar.get(courseReturnCookie)?.value);
   if (returnTo && jar.get(flowCookie)?.value !== "staff") {
     const access = await accountAccess(true);

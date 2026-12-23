@@ -1,4 +1,6 @@
 import http from "node:http";
+import { createHash } from "node:crypto";
+import { createInternshipPdf } from "../../lib/internship-pdf.ts";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { build } from "esbuild";
@@ -20,6 +22,15 @@ for (const source of catalog.filter((r) => r.domain))
 await db.exec(
   await fs.readFile(
     "supabase/migrations/20261223204312_internship_execution.sql",
+    "utf8",
+  ),
+);
+await db.exec(
+  "reset role;create role service_role;grant usage on schema auth,ssg_private to service_role;alter table auth.users add column raw_app_meta_data jsonb default '{}',add column encrypted_password text;",
+);
+await db.exec(
+  await fs.readFile(
+    "supabase/migrations/20261223214950_january_release_accounts.sql",
     "utf8",
   ),
 );
@@ -51,6 +62,51 @@ const eid = (
 ).rows[0].id;
 const call = (a, d = {}) => t.rpc("ssg_internship", { p_action: a, p_data: d });
 await identity(staff, "aal2");
+// Isolated clock only. Production time and real student records are never changed.
+await db.exec(
+  "reset role;create table ssg_private.fixture_clock(value timestamptz);insert into ssg_private.fixture_clock values(now());create or replace function ssg_private.internship_clock() returns timestamptz language sql stable set search_path='' as 'select value from ssg_private.fixture_clock';",
+);
+const evidenceBytes = await fs.readFile(
+  "C:/Users/Parth/Downloads/Skill_Set_Go_Guidance_for_Step_by_Step_Completion_of_Internship.pdf",
+);
+const evidenceFiles = new Map(),
+  documentFiles = new Map();
+await identity(student);
+const initialState = await call("state", { enrollment: eid });
+for (const option of initialState.options.slice(0, 3)) {
+  const ticket = await call("reserve_file", {
+    enrollment: eid,
+    name: "TEST-ONLY-evidence.pdf",
+    mime: "application/pdf",
+    size: evidenceBytes.length,
+  });
+  evidenceFiles.set(ticket.id, evidenceBytes);
+  await db.exec("reset role");
+  await db.query(
+    "insert into storage.objects(bucket_id,name,metadata) values('internship-evidence',$1,$2)",
+    [
+      ticket.path,
+      JSON.stringify({
+        size: evidenceBytes.length,
+        mimetype: "application/pdf",
+      }),
+    ],
+  );
+  await identity(student);
+  await call("finish_file", {
+    id: ticket.id,
+    server_secret: "test-server-secret",
+  });
+  await call("credential", {
+    enrollment: eid,
+    id: option.id,
+    file_id: ticket.id,
+    learner_name: "QA Internship Learner",
+    completed_on: "2026-01-01",
+    notes:
+      "Synthetic test record only; uploaded PDF is a fixture, not an actual issuer credential.",
+  });
+}
 const bundle = await build({
   entryPoints: ["tests/browser/internship-entry.tsx"],
   bundle: true,
@@ -109,7 +165,7 @@ const server = http.createServer(
               )
             ).join("\n"),
           );
-        if (url.pathname.startsWith("/fixture/")) {
+        if (["/fixture/admin", "/fixture/student"].includes(url.pathname)) {
           res.writeHead(303, {
             "Set-Cookie":
               "qa-intern=" +
@@ -120,6 +176,103 @@ const server = http.createServer(
           return res.end();
         }
         await identity(admin ? staff : student, admin ? "aal2" : "aal1");
+        if (
+          url.pathname === "/fixture/clock-complete" &&
+          req.method === "POST"
+        ) {
+          if (!admin)
+            return send(
+              403,
+              "application/json",
+              JSON.stringify({ error: "Admin fixture only" }),
+            );
+          await db.exec(
+            "reset role;update ssg_private.fixture_clock set value='2027-02-13T10:00:00+05:30';",
+          );
+          return send(200, "application/json", JSON.stringify({ ok: true }));
+        }
+        if (
+          url.pathname === "/api/internship/completion" &&
+          req.method === "POST"
+        ) {
+          const application = await call("complete", { enrollment: eid });
+          if (application.status !== "ok")
+            return send(
+              409,
+              "application/json",
+              JSON.stringify({
+                error: application.reasons?.join(". ") ?? "Requirements remain",
+              }),
+            );
+          const records = await call("completion_files", { enrollment: eid });
+          for (const record of records.documents) {
+            if (record.status === "valid") continue;
+            const bytes = await createInternshipPdf(
+              record,
+              "http://127.0.0.1:5325",
+              { start: "15/01/2027", end: "12/02/2027" },
+            );
+            documentFiles.set(record.id, bytes);
+            await db.exec("reset role");
+            await db.query(
+              "insert into storage.objects(bucket_id,name,metadata) values('internship-documents',$1,$2)",
+              [
+                eid + "/" + record.id + ".pdf",
+                JSON.stringify({
+                  size: bytes.length,
+                  mimetype: "application/pdf",
+                }),
+              ],
+            );
+            await identity(student);
+            const published = await call("publish_document", {
+              enrollment: eid,
+              id: record.id,
+              sha256: createHash("sha256").update(bytes).digest("hex"),
+              server_secret: "test-server-secret",
+            });
+            if (published.status !== "ok")
+              throw Error("Fixture document publication failed");
+          }
+          return send(200, "application/json", JSON.stringify({ ok: true }));
+        }
+        const docMatch = url.pathname.match(
+          /^\/student\/document\/([a-f0-9-]+)$/,
+        );
+        if (docMatch) {
+          const result = await call("document", {
+            enrollment: eid,
+            id: docMatch[1],
+          });
+          const bytes = documentFiles.get(docMatch[1]);
+          if (
+            result.status !== "ok" ||
+            result.document.status !== "valid" ||
+            !bytes
+          )
+            return send(403, "text/plain", "Document unavailable");
+          res.writeHead(200, {
+            "Content-Type": "application/pdf",
+            "Content-Disposition":
+              'attachment; filename="' +
+              result.document.document_number +
+              '.pdf"',
+            "Cache-Control": "private,no-store",
+          });
+          return res.end(bytes);
+        }
+        const evidenceMatch = url.pathname.match(
+          /^\/student\/file\/([a-f0-9-]+)$/,
+        );
+        if (evidenceMatch) {
+          const result = await call("file", { id: evidenceMatch[1] });
+          if (result.status !== "ok") return send(403, "text/plain", "Denied");
+          return send(
+            200,
+            "application/pdf",
+            evidenceFiles.get(evidenceMatch[1]),
+          );
+        }
         const resourceMatch = url.pathname.match(
           /^\/student\/resource\/([a-f0-9-]+)(\/read)?$/,
         );

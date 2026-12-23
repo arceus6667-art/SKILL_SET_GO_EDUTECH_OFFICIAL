@@ -72,15 +72,28 @@ export function InternshipForm({
         .forEach((c) => {
           fields[c.name] = c.checked;
         });
+      if (
+        action === "create_student_account" &&
+        fields.password !== fields.confirm
+      )
+        throw Error("Enter the same temporary password twice.");
       const result = await internshipPost(action, fields);
+      if (action === "create_student_account")
+        form
+          .querySelectorAll<HTMLInputElement>('input[type="password"]')
+          .forEach((input) => {
+            input.value = "";
+          });
       setMessage(
         result.student_id
           ? "Allotted User ID: " +
               result.student_id +
               ". " +
-              (result.activation === "invitation_requested"
-                ? "Activation email requested; delivery is not yet confirmed."
-                : "The learner can use their existing account password or request recovery.")
+              (result.activation === "temporary_password"
+                ? "Student must choose and confirm a new password at first sign-in."
+                : result.activation === "invitation_requested"
+                  ? "Activation email requested; delivery is not yet confirmed."
+                  : "The learner can use their existing account password or request recovery.")
           : "Saved successfully.",
       );
       onSaved?.();
@@ -1257,7 +1270,15 @@ export function InternshipPortal({ initial }: { initial: InternshipState }) {
                 Contact staff for name corrections after final document
                 issuance.
               </p>
-              <ThemeSwitch />
+              <div className="internship-actions">
+                <Button
+                  variant="outline"
+                  onClick={() => router.push("/auth/password")}
+                >
+                  Change password
+                </Button>
+                <ThemeSwitch />
+              </div>
             </section>
           )}
           <section hidden={tab !== "Help & Support"}>

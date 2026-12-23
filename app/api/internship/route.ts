@@ -52,7 +52,47 @@ export async function POST(request: NextRequest) {
         { status: 400 },
       );
     let result;
-    if (action === "provision_account") {
+    if (action === "create_student_account") {
+      if ((await accountAccess(true)).status !== "admin")
+        throw Error("Administrator verification required");
+      if (
+        typeof data.password !== "string" ||
+        data.password.length < 12 ||
+        data.password.length > 128 ||
+        data.password !== data.confirm ||
+        data.authorize !== true
+      )
+        return NextResponse.json(
+          {
+            error:
+              "Confirm a 12–128 character temporary password and authorize this enrollment.",
+          },
+          { status: 400 },
+        );
+      const db = await sessionDb(true);
+      const response = await db!.functions.invoke("internship-account-create", {
+        body: {
+          name: data.name,
+          email: data.email,
+          student_id: data.student_id,
+          batch: data.batch,
+          domain: data.domain,
+          reason: data.reason,
+          authorize: true,
+          password: data.password,
+        },
+      });
+      if (response.error || response.data?.status !== "ok")
+        return NextResponse.json(
+          {
+            error:
+              response.data?.error ??
+              "Account could not be created. Check for an existing account or User ID, or a closed cohort, and retry.",
+          },
+          { status: 409 },
+        );
+      result = response.data;
+    } else if (action === "provision_account") {
       if ((await accountAccess(true)).status !== "admin")
         throw Error("Administrator verification required");
       const db = await sessionDb(true);

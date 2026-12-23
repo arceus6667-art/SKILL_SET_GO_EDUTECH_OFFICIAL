@@ -158,3 +158,48 @@ export async function signOut() {
   revalidatePath("/", "layout");
   redirect("/login");
 }
+
+export async function setStudentPassword(
+  _previous: AuthState,
+  form: FormData,
+): Promise<AuthState> {
+  const password = String(form.get("password") ?? "");
+  if (
+    password.length < 12 ||
+    password.length > 128 ||
+    password !== form.get("confirm")
+  )
+    return {
+      message: "Use 12–128 characters and enter the same password twice.",
+    };
+  const db = await sessionDb(true);
+  const user = await db?.auth.getUser();
+  if (!db || !user?.data.user?.email_confirmed_at)
+    return { message: "Sign in again to change your password." };
+  const profile = await db
+    .from("profiles")
+    .select("must_change_password")
+    .eq("id", user.data.user.id)
+    .maybeSingle();
+  if (profile.data?.must_change_password) {
+    const resumed = await db.rpc("ssg_password_change_complete");
+    if (!resumed.error && resumed.data?.status === "ok") {
+      revalidatePath("/", "layout");
+      redirect("/auth/callback");
+    }
+  }
+  const changed = await db.auth.updateUser({ password });
+  if (changed.error)
+    return {
+      message:
+        "The password could not be saved. Choose a different password and retry.",
+    };
+  const completed = await db.rpc("ssg_password_change_complete");
+  if (completed.error || completed.data?.status !== "ok")
+    return {
+      message:
+        "Your password was updated, but account setup could not finish. Retry saving to continue.",
+    };
+  revalidatePath("/", "layout");
+  redirect("/auth/callback");
+}

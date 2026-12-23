@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useActionState, useState } from "react";
 import {
   changePassword,
+  setStudentPassword,
   signIn,
   staffMfa,
   type AuthState,
@@ -170,9 +171,19 @@ export function GoogleSignIn({
   );
 }
 
-export function RecoveryForm({ reset }: { reset: boolean }) {
+export function RecoveryForm({
+  reset,
+  signedIn = false,
+}: {
+  reset: boolean;
+  signedIn?: boolean;
+}) {
   const [state, action, pending] = useActionState(
-    reset ? changePassword : signIn.bind(null, "recovery", false),
+    signedIn
+      ? setStudentPassword
+      : reset
+        ? changePassword
+        : signIn.bind(null, "recovery", false),
     initial,
   );
   return (

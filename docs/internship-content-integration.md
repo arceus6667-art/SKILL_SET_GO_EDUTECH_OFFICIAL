@@ -52,7 +52,7 @@ Browser checks used fictional local identities with the actual UI and SQL: mobil
 
 Production data checks preserve 73 Power BI enrollments, 3 course credentials and historical payment amounts. The 13 official storage objects match resource metadata and are private. New internship checkout remains 100000 paise (INR 1,000) for all domains; unrelated product prices and historical transactions are unchanged. No real payment was executed for testing.
 
-The January cohort registration remains a draft; publishing academic content does not silently open intake. The older December cohort still needs its real completion date. No approved official internship document templates are configured in production, so genuine final issuance remains correctly blocked until staff configures them. Real invitation-email delivery and Cashfree payment tests require their corresponding live/test configuration; production keys must never be relabeled as test keys.
+January 2027 intake is now explicitly published by the owner, with registration closing at 14 January 2027, 23:59 IST. The older December cohort still needs its real completion date. Three institutional document templates are configured. Actual issuance still requires verified academic completion, full duration and the cohort completion date. Real invitation-email delivery and Cashfree payment tests require their corresponding live/test configuration; production keys must never be relabeled as test keys.
 
 ## Source maintenance
 

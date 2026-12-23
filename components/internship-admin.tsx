@@ -520,9 +520,9 @@ export function InternshipAdmin({
             </p>
 
             <p>
-              The January 2027 roadmap is a draft. Verify registration dates,
-              publish all four weeks per domain and add approved external
-              credential options before opening it. The December cohort has no
+              January 2027 registration deadline: 14 January, 11:59 pm IST. All
+              four weekly groups per domain and official credential
+              recommendations are published. The December cohort has no
               confirmed completion date and remains unchanged.
             </p>
 
@@ -619,6 +619,69 @@ export function InternshipAdmin({
       )}
       {tab === "Students" && (
         <>
+          <details className="card">
+            <summary>Create a student account</summary>
+            <p>
+              Assign a new student a User ID and temporary password. They must
+              choose and confirm their own password on first login. Existing
+              accounts keep their passwords.
+            </p>
+            <InternshipForm
+              action="create_student_account"
+              label="Create student account"
+              onSaved={saved}
+            >
+              <InternshipField
+                name="name"
+                label="Official student name"
+                required
+              />
+              <InternshipField
+                name="email"
+                label="Student email"
+                type="email"
+                required
+              />
+              <InternshipField
+                name="student_id"
+                label="User ID (4–32 letters, digits or hyphens)"
+                required
+              />
+              <label>
+                Temporary password
+                <input
+                  name="password"
+                  type="password"
+                  autoComplete="new-password"
+                  minLength={12}
+                  maxLength={128}
+                  required
+                />
+              </label>
+              <label>
+                Confirm temporary password
+                <input
+                  name="confirm"
+                  type="password"
+                  autoComplete="new-password"
+                  minLength={12}
+                  maxLength={128}
+                  required
+                />
+              </label>
+              {domainSelect}
+              {batchSelect}
+              <InternshipField
+                name="reason"
+                label="Reason for administrator-authorized access"
+                required
+              />
+              <label className="internship-checkbox">
+                <input name="authorize" type="checkbox" required />I authorize
+                this enrollment. This records access, not a verified payment.
+              </label>
+            </InternshipForm>
+          </details>
           {state.students.length ? (
             state.students.map((s) => (
               <article className="card" key={s.id}>
