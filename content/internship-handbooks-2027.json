@@ -1,0 +1,4187 @@
+[
+  {
+    "filename": "Skill_Set_Go_AI_ML_Guidance_External_Certifications_Jan_2027_Final.pdf",
+    "domain": "ai-machine-learning",
+    "sha256": "f51e536b76469dc701f630e56f83a7477d1a5f926615e808a4a38e32d93188be",
+    "byte_size": 271126,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Week 1 — Foundations",
+        "core_work": "Python fundamentals; Data Cleaning & EDA; Math for ML; two Scikit-learn models",
+        "evidence": "GitHub exercises; notebook + visualizations; worked solutions; model evaluation report",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-1-task-1",
+            "title": "Python fundamentals",
+            "instructions": "Python fundamentals\nExpected evidence: GitHub exercises",
+            "expected_evidence": "GitHub exercises",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ai-machine-learning",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-2",
+            "title": "Data Cleaning & EDA",
+            "instructions": "Data Cleaning & EDA\nExpected evidence: notebook + visualizations",
+            "expected_evidence": "notebook + visualizations",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ai-machine-learning",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-3",
+            "title": "Math for ML",
+            "instructions": "Math for ML\nExpected evidence: worked solutions",
+            "expected_evidence": "worked solutions",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ai-machine-learning",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-4",
+            "title": "two Scikit-learn models",
+            "instructions": "two Scikit-learn models\nExpected evidence: model evaluation report",
+            "expected_evidence": "model evaluation report",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ai-machine-learning",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Week 2 — PyTorch",
+        "core_work": "Feed-forward neural network; CNN image classifier; hyperparameter experimentation; technical report",
+        "evidence": "Training notebook; trained CNN + accuracy report; experiment log; 1–2 page report",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-2-task-1",
+            "title": "Feed-forward neural network",
+            "instructions": "Feed-forward neural network\nExpected evidence: Training notebook",
+            "expected_evidence": "Training notebook",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ai-machine-learning",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-2",
+            "title": "CNN image classifier",
+            "instructions": "CNN image classifier\nExpected evidence: trained CNN + accuracy report",
+            "expected_evidence": "trained CNN + accuracy report",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ai-machine-learning",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-3",
+            "title": "hyperparameter experimentation",
+            "instructions": "hyperparameter experimentation\nExpected evidence: experiment log",
+            "expected_evidence": "experiment log",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ai-machine-learning",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-4",
+            "title": "technical report",
+            "instructions": "technical report\nExpected evidence: 1–2 page report",
+            "expected_evidence": "1–2 page report",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ai-machine-learning",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Week 3 — Applied AI",
+        "core_work": "TensorFlow/Keras model; CV/Text classification project; prompt engineering portfolio; AI-assisted coding task",
+        "evidence": "TF notebook + comparison; working model; prompt evaluation sheet; small app + audit notes",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-3-task-1",
+            "title": "TensorFlow/Keras model",
+            "instructions": "TensorFlow/Keras model\nExpected evidence: TF notebook + comparison",
+            "expected_evidence": "TF notebook + comparison",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ai-machine-learning",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-2",
+            "title": "CV/Text classification project",
+            "instructions": "CV/Text classification project\nExpected evidence: working model",
+            "expected_evidence": "working model",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ai-machine-learning",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-3",
+            "title": "prompt engineering portfolio",
+            "instructions": "prompt engineering portfolio\nExpected evidence: prompt evaluation sheet",
+            "expected_evidence": "prompt evaluation sheet",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ai-machine-learning",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-4",
+            "title": "AI-assisted coding task",
+            "instructions": "AI-assisted coding task\nExpected evidence: small app + audit notes",
+            "expected_evidence": "small app + audit notes",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ai-machine-learning",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Week 4 — Agent Systems Important​",
+        "core_work": "RAG with LangChain; LangGraph workflow; LangSmith evaluation; AI Agent capstone",
+        "evidence": "RAG prototype; workflow diagram + code; trace/evaluation report; GitHub repo + live demo + report + slides",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-4-task-1",
+            "title": "RAG with LangChain",
+            "instructions": "RAG with LangChain\nExpected evidence: RAG prototype",
+            "expected_evidence": "RAG prototype",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ai-machine-learning",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-2",
+            "title": "LangGraph workflow",
+            "instructions": "LangGraph workflow\nExpected evidence: workflow diagram + code",
+            "expected_evidence": "workflow diagram + code",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ai-machine-learning",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-3",
+            "title": "LangSmith evaluation",
+            "instructions": "LangSmith evaluation\nExpected evidence: trace/evaluation report",
+            "expected_evidence": "trace/evaluation report",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ai-machine-learning",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-4",
+            "title": "AI Agent capstone",
+            "instructions": "AI Agent capstone\nExpected evidence: GitHub repo + live demo + report + slides",
+            "expected_evidence": "GitHub repo + live demo + report + slides",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ai-machine-learning",
+            "source_page": 3
+          }
+        ]
+      }
+    ],
+    "key": "handbook:ai-machine-learning",
+    "version": "2027.01.f51e536b",
+    "options": [
+      {
+        "issuer": "Forage",
+        "url": "https://www.theforage.com/simulations/tata/data-analytics-t3zr",
+        "source_page": 4,
+        "title": "Forage — ai machine learning credential option",
+        "description": "Forage FREE • CERTIFICATE Complete a relevant AI/Data/Technology virtual job simulation. A strong AI/ML option is Tata — GenAI Powered Data Analytics. Forage simulations are free and issue a completion certificate. Official link: Tata GenAI Powered Data Analytics Submit evidence: Certificate PDF or completion certificate screenshot + your Forage profile/completion page link."
+      },
+      {
+        "issuer": "IBM SkillsBuild",
+        "url": "https://www.skillsbuild.org/",
+        "source_page": 4,
+        "title": "IBM SkillsBuild — ai machine learning credential option",
+        "description": "IBM SkillsBuild FREE • DIGITAL CREDENTIALS IBM SkillsBuild provides free learning in AI, generative AI, data and technology, with digital credentials available for eligible learning paths. Official link: IBM SkillsBuild Submit evidence: Platform-issued digital credential/certificate screenshot or PDF showing your name and credential title."
+      },
+      {
+        "issuer": "Infosys Springboard",
+        "url": "https://infyspringboard.onwingspan.com/",
+        "source_page": 4,
+        "title": "Infosys Springboard — ai machine learning credential option",
+        "description": "Infosys Springboard FREE • CERTIFICATION Infosys Springboard offers free digital learning in emerging technologies. Its AI/Generative AI learning includes certification opportunities through assessments. Official link: Infosys Springboard (India) Submit evidence: Course completion certificate PDF/screenshot, preferably an AI/ML or Generative AI credential."
+      },
+      {
+        "issuer": "AWS Educate",
+        "url": "https://aws.amazon.com/education/awseducate/",
+        "source_page": 4,
+        "title": "AWS Educate — ai machine learning credential option",
+        "description": "AWS Educate FREE • DIGITAL BADGES Use AWS Educate for free, self-paced cloud and AI/ML learning. Eligible courses/labs can award shareable digital badges. Official link: AWS Educate Submit evidence: AWS Educate digital badge or completion evidence from an AI/ML/cloud learning path. Note: The free badge/learning credential is not the same as an AWS Certification exam; official AWS Certification exams are separate unless a voucher is provided."
+      },
+      {
+        "issuer": "Cisco",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/learn-ai.html",
+        "source_page": 4,
+        "title": "Cisco — ai machine learning credential option",
+        "description": "Cisco Networking Academy / Skills for All FREE LEARNING • BADGES / COURSE CREDENTIALS Cisco offers free practical technology learning, including AI learning resources. Select an AI/Data/Python-relevant course that clearly provides a completion badge or credential. Official link: Cisco AI Learning Submit evidence: Badge/course-completion credential screenshot or PDF showing learner name and completion. Note: Credential availability varies by course. Confirm that your chosen course issues a badge/certificate before investing time."
+      }
+    ]
+  },
+  {
+    "filename": "Skill_Set_Go_App_Development_Handbook_Jan_2027_Final.pdf",
+    "domain": "mobile-app-development",
+    "sha256": "13f715c020482bf96e05cb0ae35ce7fbd5cf369ca7e8e7541533d5c97ccee40e",
+    "byte_size": 850047,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Week 1 — Android Foundations",
+        "core_work": "Android Studio setup & first app; Java/Kotlin programming exercises; multi-screen navigation; basic utility application",
+        "evidence": "GitHub project; programming solutions repo; APK/demo video + repo; utility-app APK + GitHub repo",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-1-task-1",
+            "title": "Android Studio setup & first app",
+            "instructions": "Android Studio setup & first app\nExpected evidence: GitHub project",
+            "expected_evidence": "GitHub project",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mobile-app-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-2",
+            "title": "Java/Kotlin programming exercises",
+            "instructions": "Java/Kotlin programming exercises\nExpected evidence: programming solutions repo",
+            "expected_evidence": "programming solutions repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mobile-app-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-3",
+            "title": "multi-screen navigation",
+            "instructions": "multi-screen navigation\nExpected evidence: APK/demo video + repo",
+            "expected_evidence": "APK/demo video + repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mobile-app-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-4",
+            "title": "basic utility application",
+            "instructions": "basic utility application\nExpected evidence: utility-app APK + GitHub repo",
+            "expected_evidence": "utility-app APK + GitHub repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mobile-app-development",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Week 2 — Android Application Development",
+        "core_work": "API-connected Android app; Firebase integration; local storage with SQLite/Room; Android mini project",
+        "evidence": "GitHub repo + demo; Firebase screenshots; working local-storage feature; APK + GitHub repo + demo video",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-2-task-1",
+            "title": "API-connected Android app",
+            "instructions": "API-connected Android app\nExpected evidence: GitHub repo + demo",
+            "expected_evidence": "GitHub repo + demo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mobile-app-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-2",
+            "title": "Firebase integration",
+            "instructions": "Firebase integration\nExpected evidence: Firebase screenshots",
+            "expected_evidence": "Firebase screenshots",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mobile-app-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-3",
+            "title": "local storage with SQLite/Room",
+            "instructions": "local storage with SQLite/Room\nExpected evidence: working local-storage feature",
+            "expected_evidence": "working local-storage feature",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mobile-app-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-4",
+            "title": "Android mini project",
+            "instructions": "Android mini project\nExpected evidence: APK + GitHub repo + demo video",
+            "expected_evidence": "APK + GitHub repo + demo video",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mobile-app-development",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Week 3 — Advanced Mobile Development",
+        "core_work": "MVVM architecture; notifications & error handling; responsive UI across screen sizes; feature-rich Android application",
+        "evidence": "Repo showing architecture layers; demo video; multi-device screenshots + repo; polished APK + GitHub repo",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-3-task-1",
+            "title": "MVVM architecture",
+            "instructions": "MVVM architecture\nExpected evidence: Repo showing architecture layers",
+            "expected_evidence": "Repo showing architecture layers",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mobile-app-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-2",
+            "title": "notifications & error handling",
+            "instructions": "notifications & error handling\nExpected evidence: demo video",
+            "expected_evidence": "demo video",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mobile-app-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-3",
+            "title": "responsive UI across screen sizes",
+            "instructions": "responsive UI across screen sizes\nExpected evidence: multi-device screenshots + repo",
+            "expected_evidence": "multi-device screenshots + repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mobile-app-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-4",
+            "title": "feature-rich Android application",
+            "instructions": "feature-rich Android application\nExpected evidence: polished APK + GitHub repo",
+            "expected_evidence": "polished APK + GitHub repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mobile-app-development",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Week 4 — Cross-Platform / iOS Exposure",
+        "core_work": "Flutter fundamentals; cross-platform Flutter application; Swift/Xcode fundamentals; complete mobile application capstone",
+        "evidence": "Flutter GitHub repo; APK + repo; notes + basic Xcode project; capstone APK + GitHub repo + demo video + report",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-4-task-1",
+            "title": "Flutter fundamentals",
+            "instructions": "Flutter fundamentals\nExpected evidence: Flutter GitHub repo",
+            "expected_evidence": "Flutter GitHub repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mobile-app-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-2",
+            "title": "cross-platform Flutter application",
+            "instructions": "cross-platform Flutter application\nExpected evidence: APK + repo",
+            "expected_evidence": "APK + repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mobile-app-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-3",
+            "title": "Swift/Xcode fundamentals",
+            "instructions": "Swift/Xcode fundamentals\nExpected evidence: notes + basic Xcode project",
+            "expected_evidence": "notes + basic Xcode project",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mobile-app-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-4",
+            "title": "complete mobile application capstone",
+            "instructions": "complete mobile application capstone\nExpected evidence: capstone APK + GitHub repo + demo video + report",
+            "expected_evidence": "capstone APK + GitHub repo + demo video + report",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mobile-app-development",
+            "source_page": 3
+          }
+        ]
+      }
+    ],
+    "key": "handbook:mobile-app-development",
+    "version": "2027.01.13f715c0",
+    "options": [
+      {
+        "issuer": "Forage",
+        "url": "https://www.theforage.com/simulations/walmart/software-engineering-fceb",
+        "source_page": 4,
+        "title": "Forage — mobile app development credential option",
+        "description": "Forage FREE • CERTIFICATE Complete a free Software Engineering job simulation as an additional industry-style credential relevant to practical app/software engineering. Official link: Walmart Advanced Software Engineering Submit evidence: Certificate PDF or completion certificate screenshot + your Forage profile/completion page link."
+      },
+      {
+        "issuer": "IBM SkillsBuild",
+        "url": "https://www.skillsbuild.org/",
+        "source_page": 4,
+        "title": "IBM SkillsBuild — mobile app development credential option",
+        "description": "IBM SkillsBuild FREE • DIGITAL CREDENTIALS Choose a free software, programming or app- development learning path that clearly awards an IBM digital credential. Official link: IBM SkillsBuild Submit evidence: Platform-issued digital credential/certificate screenshot or PDF showing your name and credential title."
+      },
+      {
+        "issuer": "Infosys Springboard",
+        "url": "https://infyspringboard.onwingspan.com/",
+        "source_page": 4,
+        "title": "Infosys Springboard — mobile app development credential option",
+        "description": "Infosys Springboard FREE • CERTIFICATION Choose a free Android, Kotlin/Java, Flutter or mobile- development course that clearly provides a completion certificate. Official link: Infosys Springboard (India) Submit evidence: Certificate PDF/screenshot for Android, Kotlin/Java, Flutter, mobile development or a closely related software topic."
+      },
+      {
+        "issuer": "AWS Educate",
+        "url": "https://aws.amazon.com/education/awseducate/",
+        "source_page": 4,
+        "title": "AWS Educate — mobile app development credential option",
+        "description": "AWS Educate FREE • DIGITAL BADGES Choose a free AWS Educate cloud/developer path relevant to app backends, APIs or deployment; eligible activities can award shareable digital badges. Official link: AWS Educate Submit evidence: AWS Educate badge/completion evidence from a cloud/developer path relevant to mobile applications. Note: The free badge/learning credential is not the same as an AWS Certification exam; official AWS Certification exams are separate unless a voucher is provided."
+      },
+      {
+        "issuer": "Cisco",
+        "url": "https://skillsforall.com/",
+        "source_page": 4,
+        "title": "Cisco — mobile app development credential option",
+        "description": "Cisco Networking Academy / Skills for All FREE LEARNING • BADGES / COURSE CREDENTIALS Choose a free programming/developer course that supports app development and clearly awards a badge or course credential. Official link: Cisco Skills for All Submit evidence: Badge/course-completion credential screenshot or PDF showing learner name and completion. Note: Credential availability varies by course. Confirm that your chosen course issues a badge/certificate before investing time. https://skillsetgoedu.in/   SKILL SET GO EDUTECH • Learn. Build. Prove. Page 5"
+      }
+    ]
+  },
+  {
+    "filename": "Skill_Set_Go_Blockchain_Web3_Handbook_Jan_2027_Final.pdf",
+    "domain": "blockchain-web3",
+    "sha256": "4e40f6f21c2ae0e4a3ada56ffe787a44ff14a844f47a92409403f04c8412dabc",
+    "byte_size": 869945,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Week 1 — Blockchain Foundations",
+        "core_work": "Blockchain architecture; wallets & transactions; blockchain development environment; basic smart contract",
+        "evidence": "Architecture notes/diagrams; wallet setup evidence; environment screenshot + repo; smart-contract code + test output",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-1-task-1",
+            "title": "Blockchain architecture",
+            "instructions": "Blockchain architecture\nExpected evidence: Architecture notes/diagrams",
+            "expected_evidence": "Architecture notes/diagrams",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:blockchain-web3",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-2",
+            "title": "wallets & transactions",
+            "instructions": "wallets & transactions\nExpected evidence: wallet setup evidence",
+            "expected_evidence": "wallet setup evidence",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:blockchain-web3",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-3",
+            "title": "blockchain development environment",
+            "instructions": "blockchain development environment\nExpected evidence: environment screenshot + repo",
+            "expected_evidence": "environment screenshot + repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:blockchain-web3",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-4",
+            "title": "basic smart contract",
+            "instructions": "basic smart contract\nExpected evidence: smart-contract code + test output",
+            "expected_evidence": "smart-contract code + test output",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:blockchain-web3",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Week 2 — Solidity & Smart Contracts",
+        "core_work": "Solidity fundamentals; ERC-20 token contract; functions/events/access control; testnet deployment & testing",
+        "evidence": "GitHub solutions repo; token contract; updated contract code; deployment transaction hash + test report",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-2-task-1",
+            "title": "Solidity fundamentals",
+            "instructions": "Solidity fundamentals\nExpected evidence: GitHub solutions repo",
+            "expected_evidence": "GitHub solutions repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:blockchain-web3",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-2",
+            "title": "ERC-20 token contract",
+            "instructions": "ERC-20 token contract\nExpected evidence: token contract",
+            "expected_evidence": "token contract",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:blockchain-web3",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-3",
+            "title": "functions/events/access control",
+            "instructions": "functions/events/access control\nExpected evidence: updated contract code",
+            "expected_evidence": "updated contract code",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:blockchain-web3",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-4",
+            "title": "testnet deployment & testing",
+            "instructions": "testnet deployment & testing\nExpected evidence: deployment transaction hash + test report",
+            "expected_evidence": "deployment transaction hash + test report",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:blockchain-web3",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Week 3 — DApps, NFTs & Web3",
+        "core_work": "Frontend-wallet connection; simple decentralized application; NFT contract & interaction; blockchain-based data verification",
+        "evidence": "GitHub repo + demo; working dApp + repo; NFT contract + minted test example; verification demo + contract code",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-3-task-1",
+            "title": "Frontend-wallet connection",
+            "instructions": "Frontend-wallet connection\nExpected evidence: GitHub repo + demo",
+            "expected_evidence": "GitHub repo + demo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:blockchain-web3",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-2",
+            "title": "simple decentralized application",
+            "instructions": "simple decentralized application\nExpected evidence: working dApp + repo",
+            "expected_evidence": "working dApp + repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:blockchain-web3",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-3",
+            "title": "NFT contract & interaction",
+            "instructions": "NFT contract & interaction\nExpected evidence: NFT contract + minted test example",
+            "expected_evidence": "NFT contract + minted test example",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:blockchain-web3",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-4",
+            "title": "blockchain-based data verification",
+            "instructions": "blockchain-based data verification\nExpected evidence: verification demo + contract code",
+            "expected_evidence": "verification demo + contract code",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:blockchain-web3",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Week 4 — Web3 Project",
+        "core_work": "Decentralized application design; smart contracts & frontend implementation; security & transaction-flow testing; complete Web3 capstone",
+        "evidence": "Architecture document; GitHub repo; test/security report; GitHub repo + working demo + documentation",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-4-task-1",
+            "title": "Decentralized application design",
+            "instructions": "Decentralized application design\nExpected evidence: Architecture document",
+            "expected_evidence": "Architecture document",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:blockchain-web3",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-2",
+            "title": "smart contracts & frontend implementation",
+            "instructions": "smart contracts & frontend implementation\nExpected evidence: GitHub repo",
+            "expected_evidence": "GitHub repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:blockchain-web3",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-3",
+            "title": "security & transaction-flow testing",
+            "instructions": "security & transaction-flow testing\nExpected evidence: test/security report",
+            "expected_evidence": "test/security report",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:blockchain-web3",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-4",
+            "title": "complete Web3 capstone",
+            "instructions": "complete Web3 capstone\nExpected evidence: GitHub repo + working demo + documentation",
+            "expected_evidence": "GitHub repo + working demo + documentation",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:blockchain-web3",
+            "source_page": 3
+          }
+        ]
+      }
+    ],
+    "key": "handbook:blockchain-web3",
+    "version": "2027.01.4e40f6f2",
+    "options": [
+      {
+        "issuer": "Forage",
+        "url": "https://www.theforage.com/simulations?careers=software-engineering",
+        "source_page": 4,
+        "title": "Forage — blockchain web3 credential option",
+        "description": "Forage FREE • CERTIFICATE Complete a free Software Engineering job simulation to strengthen practical software-development, testing and documentation skills that transfer well to Web3 projects. Official link: Forage Software Engineering Simulations Submit evidence: Forage completion certificate PDF/screenshot + your completion page/profile link. Note: Forage may not always offer a blockchain- specific simulation; choose a software-engineering simulation and treat it as supporting development evidence, not a blockchain certification."
+      },
+      {
+        "issuer": "IBM SkillsBuild",
+        "url": "https://skillsbuild.org/",
+        "source_page": 4,
+        "title": "IBM SkillsBuild — blockchain web3 credential option",
+        "description": "IBM SkillsBuild FREE • DIGITAL CREDENTIALS Choose an IBM SkillsBuild learning path relevant to blockchain, cloud, cybersecurity or software development that clearly awards an IBM digital credential. Official link: IBM SkillsBuild Submit evidence: IBM-issued digital credential/certificate screenshot or PDF showing your name and credential title. Note: Course and credential availability can change; confirm the credential requirement on the course page before starting."
+      },
+      {
+        "issuer": "Infosys Springboard",
+        "url": "https://infyspringboard.onwingspan.com/",
+        "source_page": 4,
+        "title": "Infosys Springboard — blockchain web3 credential option",
+        "description": "Infosys Springboard FREE • CERTIFICATION Choose a blockchain, Web3, Solidity, cryptography, smart-contract or related software-development course that clearly provides a completion certificate. Official link: Infosys Springboard (India) Submit evidence: Certificate PDF/screenshot showing your name, course title and completion status. Note: Course availability can change. Confirm that your selected course issues a certificate before starting."
+      },
+      {
+        "issuer": "Simplilearn",
+        "url": "https://www.simplilearn.com/skillup-free-online-courses",
+        "source_page": 4,
+        "title": "Simplilearn — blockchain web3 credential option",
+        "description": "Simplilearn SkillUp FREE • COMPLETION CERTIFICATE Choose a free blockchain/Web3 fundamentals course on SkillUp and complete the listed requirements for its completion certificate. Official link: Simplilearn SkillUp — Free Courses Submit evidence: SkillUp completion certificate PDF/screenshot showing your name and completed blockchain/Web3-related course. Note: Use the platform search/filter to find a currently available blockchain/Web3 course and verify that it includes a free completion certificate. https://skillsetgoedu.in/   SKILL SET GO EDUTECH • Learn. Build. Prove. Page 5"
+      },
+      {
+        "issuer": "AWS Educate",
+        "url": "https://aws.amazon.com/education/awseducate/",
+        "source_page": 5,
+        "title": "AWS Educate — blockchain web3 credential option",
+        "description": "AWS Educate FREE • DIGITAL BADGES Complete an AWS Educate cloud-learning course with a hands-on lab to build deployment and infrastructure skills useful for hosting Web3 frontends/backends and earn a shareable digital badge where offered. Official link: AWS Educate Submit evidence: AWS Educate digital badge screenshot/share link showing your name/account and completed course or badge. Note: AWS Educate badges are cloud-learning credentials, not professional AWS Certification exams and not blockchain-specific certifications."
+      }
+    ]
+  },
+  {
+    "filename": "Skill_Set_Go_Cloud_DevOps_Handbook_Jan_2027_Final.pdf",
+    "domain": "cloud-devops",
+    "sha256": "791ebeb21e40b67653f0b646ad5904256911c520be1ed350acb7414cba240b19",
+    "byte_size": 860738,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Week 1 — Cloud & Linux Foundations",
+        "core_work": "Linux administration exercises; cloud & AWS/Azure fundamentals; basic cloud deployment; architecture documentation",
+        "evidence": "Terminal logs/notes; cloud fundamentals notes; live deployment URL + deployment notes; architecture document (PDF)",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-1-task-1",
+            "title": "Linux administration exercises",
+            "instructions": "Linux administration exercises\nExpected evidence: Terminal logs/notes",
+            "expected_evidence": "Terminal logs/notes",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cloud-devops",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-2",
+            "title": "cloud & AWS/Azure fundamentals",
+            "instructions": "cloud & AWS/Azure fundamentals\nExpected evidence: cloud fundamentals notes",
+            "expected_evidence": "cloud fundamentals notes",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cloud-devops",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-3",
+            "title": "basic cloud deployment",
+            "instructions": "basic cloud deployment\nExpected evidence: live deployment URL + deployment notes",
+            "expected_evidence": "live deployment URL + deployment notes",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cloud-devops",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-4",
+            "title": "architecture documentation",
+            "instructions": "architecture documentation\nExpected evidence: architecture document (PDF)",
+            "expected_evidence": "architecture document (PDF)",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cloud-devops",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Week 2 — Docker & Containers",
+        "core_work": "Dockerfile creation; containerize backend/frontend app; Docker Compose multi-service app; publish & document container",
+        "evidence": "GitHub repo with Dockerfile; working Docker image + repo; docker-compose.yml + repo; Docker Hub/container registry link + README",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-2-task-1",
+            "title": "Dockerfile creation",
+            "instructions": "Dockerfile creation\nExpected evidence: GitHub repo with Dockerfile",
+            "expected_evidence": "GitHub repo with Dockerfile",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cloud-devops",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-2",
+            "title": "containerize backend/frontend app",
+            "instructions": "containerize backend/frontend app\nExpected evidence: working Docker image + repo",
+            "expected_evidence": "working Docker image + repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cloud-devops",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-3",
+            "title": "Docker Compose multi-service app",
+            "instructions": "Docker Compose multi-service app\nExpected evidence: docker-compose.yml + repo",
+            "expected_evidence": "docker-compose.yml + repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cloud-devops",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-4",
+            "title": "publish & document container",
+            "instructions": "publish & document container\nExpected evidence: Docker Hub/container registry link + README",
+            "expected_evidence": "Docker Hub/container registry link + README",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cloud-devops",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Week 3 — CI/CD & Infrastructure",
+        "core_work": "CI/CD pipeline with GitHub Actions; automated testing & deployment; Kubernetes basics; infrastructure as code with Terraform",
+        "evidence": "Repo with .github/workflows; passing pipeline/deployment screenshot; Kubernetes deployment YAML + screenshots; Terraform scripts + repo",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-3-task-1",
+            "title": "CI/CD pipeline with GitHub Actions",
+            "instructions": "CI/CD pipeline with GitHub Actions\nExpected evidence: Repo with .github/workflows",
+            "expected_evidence": "Repo with .github/workflows",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cloud-devops",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-2",
+            "title": "automated testing & deployment",
+            "instructions": "automated testing & deployment\nExpected evidence: passing pipeline/deployment screenshot",
+            "expected_evidence": "passing pipeline/deployment screenshot",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cloud-devops",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-3",
+            "title": "Kubernetes basics",
+            "instructions": "Kubernetes basics\nExpected evidence: Kubernetes deployment YAML + screenshots",
+            "expected_evidence": "Kubernetes deployment YAML + screenshots",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cloud-devops",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-4",
+            "title": "infrastructure as code with Terraform",
+            "instructions": "infrastructure as code with Terraform\nExpected evidence: Terraform scripts + repo",
+            "expected_evidence": "Terraform scripts + repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cloud-devops",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Week 4 — DevOps Project",
+        "core_work": "Production-style deployment architecture; monitoring/logging & environment management; automated deployment pipeline; complete Cloud/DevOps capstone",
+        "evidence": "Architecture diagram + notes; config/monitoring evidence + notes; working build-test-deploy pipeline + demo; GitHub repo + architecture doc + demo",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-4-task-1",
+            "title": "Production-style deployment architecture",
+            "instructions": "Production-style deployment architecture\nExpected evidence: Architecture diagram + notes",
+            "expected_evidence": "Architecture diagram + notes",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cloud-devops",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-2",
+            "title": "monitoring/logging & environment management",
+            "instructions": "monitoring/logging & environment management\nExpected evidence: config/monitoring evidence + notes",
+            "expected_evidence": "config/monitoring evidence + notes",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cloud-devops",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-3",
+            "title": "automated deployment pipeline",
+            "instructions": "automated deployment pipeline\nExpected evidence: working build-test-deploy pipeline + demo",
+            "expected_evidence": "working build-test-deploy pipeline + demo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cloud-devops",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-4",
+            "title": "complete Cloud/DevOps capstone",
+            "instructions": "complete Cloud/DevOps capstone\nExpected evidence: GitHub repo + architecture doc + demo",
+            "expected_evidence": "GitHub repo + architecture doc + demo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cloud-devops",
+            "source_page": 3
+          }
+        ]
+      }
+    ],
+    "key": "handbook:cloud-devops",
+    "version": "2027.01.791ebeb2",
+    "options": [
+      {
+        "issuer": "Forage",
+        "url": "https://www.theforage.com/simulations/walmart/software-engineering-fceb",
+        "source_page": 4,
+        "title": "Forage — cloud devops credential option",
+        "description": "Forage FREE • CERTIFICATE Complete a free technology/software engineering job simulation as an additional industry-style credential that supports DevOps problem-solving, documentation and engineering workflows. Official link: Walmart Advanced Software Engineering Submit evidence: Certificate PDF or completion certificate screenshot + your Forage profile/completion page link."
+      },
+      {
+        "issuer": "IBM SkillsBuild",
+        "url": "https://www.skillsbuild.org/",
+        "source_page": 4,
+        "title": "IBM SkillsBuild — cloud devops credential option",
+        "description": "IBM SkillsBuild FREE • DIGITAL CREDENTIALS Choose a free cloud computing, DevOps, Linux, containerization or related infrastructure learning path that clearly awards an IBM digital credential. Official link: IBM SkillsBuild Submit evidence: Platform-issued digital credential/certificate screenshot or PDF showing your name and credential title."
+      },
+      {
+        "issuer": "Infosys Springboard",
+        "url": "https://infyspringboard.onwingspan.com/",
+        "source_page": 4,
+        "title": "Infosys Springboard — cloud devops credential option",
+        "description": "Infosys Springboard FREE • CERTIFICATION Choose a free cloud, Linux, Docker, DevOps or related infrastructure course that clearly provides a completion certificate. Official link: Infosys Springboard (India) Submit evidence: Certificate PDF/screenshot for cloud computing, Linux, Docker, DevOps or a closely related infrastructure topic."
+      },
+      {
+        "issuer": "AWS Educate",
+        "url": "https://aws.amazon.com/education/awseducate/",
+        "source_page": 4,
+        "title": "AWS Educate — cloud devops credential option",
+        "description": "AWS Educate FREE • DIGITAL BADGES Choose a free AWS Educate cloud path relevant to compute, storage, networking, cloud operations or deployment; eligible activities can award shareable digital badges. Official link: AWS Educate Submit evidence: AWS Educate badge/completion evidence from a cloud or operations path relevant to Cloud & DevOps. Note: The free badge/learning credential is not the same as an AWS Certification exam; official AWS Certification exams are separate unless a voucher is provided."
+      },
+      {
+        "issuer": "Cisco",
+        "url": "https://skillsforall.com/",
+        "source_page": 4,
+        "title": "Cisco — cloud devops credential option",
+        "description": "Cisco Networking Academy / Skills for All FREE LEARNING • BADGES / COURSE CREDENTIALS Choose a free networking, Linux, cloud, automation or developer course that supports Cloud & DevOps and clearly awards a badge or course credential. Official link: Cisco Skills for All Submit evidence: Badge/course-completion credential screenshot or PDF showing learner name and completion. Note: Credential availability varies by course. Confirm that your chosen course issues a badge/certificate before investing time. https://skillsetgoedu.in/   SKILL SET GO EDUTECH • Learn. Build. Prove. Page 5"
+      }
+    ]
+  },
+  {
+    "filename": "Skill_Set_Go_Cybersecurity_Handbook_Jan_2027_Final.pdf",
+    "domain": "cybersecurity",
+    "sha256": "8147e2ad3d7c66501e27a9a612fe6d88cce4c2be3a989ea5be51d127c506cd00",
+    "byte_size": 861538,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Week 1 — Security Foundations",
+        "core_work": "Networking fundamentals; Linux & system-security exercises; threat & vulnerability identification; basic security assessment in a controlled/lab environment",
+        "evidence": "Notes + diagram; terminal logs/screenshots + notes; reference document; assessment notes + screenshots",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-1-task-1",
+            "title": "Networking fundamentals",
+            "instructions": "Networking fundamentals\nExpected evidence: Notes + diagram",
+            "expected_evidence": "Notes + diagram",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cybersecurity",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-2",
+            "title": "Linux & system-security exercises",
+            "instructions": "Linux & system-security exercises\nExpected evidence: terminal logs/screenshots + notes",
+            "expected_evidence": "terminal logs/screenshots + notes",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cybersecurity",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-3",
+            "title": "threat & vulnerability identification",
+            "instructions": "threat & vulnerability identification\nExpected evidence: reference document",
+            "expected_evidence": "reference document",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cybersecurity",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-4",
+            "title": "basic security assessment in a controlled/lab environment",
+            "instructions": "basic security assessment in a controlled/lab environment\nExpected evidence: assessment notes + screenshots",
+            "expected_evidence": "assessment notes + screenshots",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cybersecurity",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Week 2 — Ethical Hacking & Web Security",
+        "core_work": "OWASP Top 10 study; vulnerability identification in a legal practice environment; authentication/session weakness analysis; penetration-testing style report",
+        "evidence": "Summary document; findings log + screenshots; analysis notes; structured PDF report",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-2-task-1",
+            "title": "OWASP Top 10 study",
+            "instructions": "OWASP Top 10 study\nExpected evidence: Summary document",
+            "expected_evidence": "Summary document",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cybersecurity",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-2",
+            "title": "vulnerability identification in a legal practice environment",
+            "instructions": "vulnerability identification in a legal practice environment\nExpected evidence: findings log + screenshots",
+            "expected_evidence": "findings log + screenshots",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cybersecurity",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-3",
+            "title": "authentication/session weakness analysis",
+            "instructions": "authentication/session weakness analysis\nExpected evidence: analysis notes",
+            "expected_evidence": "analysis notes",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cybersecurity",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-4",
+            "title": "penetration-testing style report",
+            "instructions": "penetration-testing style report\nExpected evidence: structured PDF report",
+            "expected_evidence": "structured PDF report",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cybersecurity",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Week 3 — SOC & Threat Detection",
+        "core_work": "Security-log study; log-monitoring workflow; simulated suspicious-activity analysis; security monitoring dashboard",
+        "evidence": "Notes; workflow document + sample outputs; analysis write-up; dashboard file/screenshots",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-3-task-1",
+            "title": "Security-log study",
+            "instructions": "Security-log study\nExpected evidence: Notes",
+            "expected_evidence": "Notes",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cybersecurity",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-2",
+            "title": "log-monitoring workflow",
+            "instructions": "log-monitoring workflow\nExpected evidence: workflow document + sample outputs",
+            "expected_evidence": "workflow document + sample outputs",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cybersecurity",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-3",
+            "title": "simulated suspicious-activity analysis",
+            "instructions": "simulated suspicious-activity analysis\nExpected evidence: analysis write-up",
+            "expected_evidence": "analysis write-up",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cybersecurity",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-4",
+            "title": "security monitoring dashboard",
+            "instructions": "security monitoring dashboard\nExpected evidence: dashboard file/screenshots",
+            "expected_evidence": "dashboard file/screenshots",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cybersecurity",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Week 4 — Cybersecurity Project",
+        "core_work": "Structured security assessment; risk & controls documentation; incident-response procedure; complete cybersecurity capstone",
+        "evidence": "Assessment log; risk register; IR procedure document; full professional security report + supporting evidence",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-4-task-1",
+            "title": "Structured security assessment",
+            "instructions": "Structured security assessment\nExpected evidence: Assessment log",
+            "expected_evidence": "Assessment log",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cybersecurity",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-2",
+            "title": "risk & controls documentation",
+            "instructions": "risk & controls documentation\nExpected evidence: risk register",
+            "expected_evidence": "risk register",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cybersecurity",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-3",
+            "title": "incident-response procedure",
+            "instructions": "incident-response procedure\nExpected evidence: IR procedure document",
+            "expected_evidence": "IR procedure document",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cybersecurity",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-4",
+            "title": "complete cybersecurity capstone",
+            "instructions": "complete cybersecurity capstone\nExpected evidence: full professional security report + supporting evidence",
+            "expected_evidence": "full professional security report + supporting evidence",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:cybersecurity",
+            "source_page": 3
+          }
+        ]
+      }
+    ],
+    "key": "handbook:cybersecurity",
+    "version": "2027.01.8147e2ad",
+    "options": [
+      {
+        "issuer": "Forage",
+        "url": "https://www.theforage.com/simulations?careers=security",
+        "source_page": 4,
+        "title": "Forage — cybersecurity credential option",
+        "description": "Forage FREE • CERTIFICATE Complete a free Cybersecurity job simulation for practical, industry-style exposure. Forage security simulations are self-paced and can provide a completion certificate. Official link: Forage Cybersecurity simulations Submit evidence: Certificate PDF or clear completion- certificate screenshot + your Forage completion/profile link."
+      },
+      {
+        "issuer": "IBM SkillsBuild",
+        "url": "https://www.skillsbuild.org/",
+        "source_page": 4,
+        "title": "IBM SkillsBuild — cybersecurity credential option",
+        "description": "IBM SkillsBuild FREE • DIGITAL CREDENTIALS Choose a free IBM SkillsBuild cybersecurity learning pathway or course that clearly awards an IBM digital credential or certificate. Official link: IBM SkillsBuild Submit evidence: Platform-issued cybersecurity digital credential/certificate screenshot or PDF showing your name and credential title."
+      },
+      {
+        "issuer": "Infosys Springboard",
+        "url": "https://infyspringboard.onwingspan.com/",
+        "source_page": 4,
+        "title": "Infosys Springboard — cybersecurity credential option",
+        "description": "Infosys Springboard FREE • CERTIFICATION Choose a free cybersecurity, network security, information-security or related course on Infosys Springboard that clearly provides a completion certificate. Official link: Infosys Springboard (India) Submit evidence: Course completion certificate PDF/screenshot showing your name, course title and completion status."
+      },
+      {
+        "issuer": "AWS Educate",
+        "url": "https://aws.amazon.com/education/awseducate/",
+        "source_page": 4,
+        "title": "AWS Educate — cybersecurity credential option",
+        "description": "AWS Educate FREE • DIGITAL BADGES Use free AWS Educate or AWS security learning resources to build cloud-security awareness. Select a free path or activity that provides clear completion evidence or a shareable badge where available. Official link: AWS Educate Submit evidence: AWS Educate badge/completion evidence or an eligible AWS training badge relevant to cloud/security learning. Note: Free training badges/learning credentials are not the same as an AWS Certification exam. AWS Certification exams are separate unless a voucher is explicitly provided."
+      },
+      {
+        "issuer": "Cisco",
+        "url": "https://skillsforall.com/",
+        "source_page": 4,
+        "title": "Cisco — cybersecurity credential option",
+        "description": "Cisco Networking Academy / Skills for All FREE LEARNING • BADGES / COURSE CREDENTIALS Choose a free Cisco Skills for All / Networking Academy cybersecurity course or career-path module that clearly awards a badge or course credential. Official link: Cisco Skills for All Submit evidence: Cybersecurity badge/course- completion credential screenshot or PDF showing learner name and completion. Note: Course badges are learning credentials. A Cisco certification exam such as CCST Cybersecurity is a separate certification unless specifically included by the platform/program. https://skillsetgoedu.in/   SKILL SET GO EDUTECH • Learn. Build. Prove. Page 5"
+      }
+    ]
+  },
+  {
+    "filename": "Skill_Set_Go_Data_Science_Handbook_Jan_2027_Final.pdf",
+    "domain": "data-science",
+    "sha256": "4a83656bbd2bed98acd216b6eeb2c5a93238ba8672eb8cdbf151d924daa06969",
+    "byte_size": 859741,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Week 1 — Foundations",
+        "core_work": "Python & Pandas exercises; dataset cleaning; EDA; SQL query practice",
+        "evidence": "GitHub solutions; cleaned CSV + notebook; EDA charts/insights; SQL script + outputs",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-1-task-1",
+            "title": "Python & Pandas exercises",
+            "instructions": "Python & Pandas exercises\nExpected evidence: GitHub solutions",
+            "expected_evidence": "GitHub solutions",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:data-science",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-2",
+            "title": "dataset cleaning",
+            "instructions": "dataset cleaning\nExpected evidence: cleaned CSV + notebook",
+            "expected_evidence": "cleaned CSV + notebook",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:data-science",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-3",
+            "title": "EDA",
+            "instructions": "EDA\nExpected evidence: EDA charts/insights",
+            "expected_evidence": "EDA charts/insights",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:data-science",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-4",
+            "title": "SQL query practice",
+            "instructions": "SQL query practice\nExpected evidence: SQL script + outputs",
+            "expected_evidence": "SQL script + outputs",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:data-science",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Week 2 — Business Analytics",
+        "core_work": "Excel business analysis; Power BI dashboard; KPI/metrics definition; insight presentation",
+        "evidence": "Excel workbook; .pbix + screenshots; KPI sheet; 5–7 slide presentation",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-2-task-1",
+            "title": "Excel business analysis",
+            "instructions": "Excel business analysis\nExpected evidence: Excel workbook",
+            "expected_evidence": "Excel workbook",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:data-science",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-2",
+            "title": "Power BI dashboard",
+            "instructions": "Power BI dashboard\nExpected evidence: .pbix + screenshots",
+            "expected_evidence": ".pbix + screenshots",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:data-science",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-3",
+            "title": "KPI/metrics definition",
+            "instructions": "KPI/metrics definition\nExpected evidence: KPI sheet",
+            "expected_evidence": "KPI sheet",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:data-science",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-4",
+            "title": "insight presentation",
+            "instructions": "insight presentation\nExpected evidence: 5–7 slide presentation",
+            "expected_evidence": "5–7 slide presentation",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:data-science",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Week 3 — Advanced Analytics",
+        "core_work": "Hypothesis testing; predictive model; time-series forecasting; model evaluation comparison",
+        "evidence": "Test-results notebook; trained model notebook; forecasting notebook; comparison report",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-3-task-1",
+            "title": "Hypothesis testing",
+            "instructions": "Hypothesis testing\nExpected evidence: Test-results notebook",
+            "expected_evidence": "Test-results notebook",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:data-science",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-2",
+            "title": "predictive model",
+            "instructions": "predictive model\nExpected evidence: trained model notebook",
+            "expected_evidence": "trained model notebook",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:data-science",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-3",
+            "title": "time-series forecasting",
+            "instructions": "time-series forecasting\nExpected evidence: forecasting notebook",
+            "expected_evidence": "forecasting notebook",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:data-science",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-4",
+            "title": "model evaluation comparison",
+            "instructions": "model evaluation comparison\nExpected evidence: comparison report",
+            "expected_evidence": "comparison report",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:data-science",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Week 4 — End-to-End Data Project",
+        "core_work": "Multi-source data integration; analytics pipeline; interactive business dashboard; end-to-end analytics capstone",
+        "evidence": "Integrated dataset; pipeline notebook + flow diagram; dashboard + screenshots; GitHub repo/report + dashboard + presentation",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-4-task-1",
+            "title": "Multi-source data integration",
+            "instructions": "Multi-source data integration\nExpected evidence: Integrated dataset",
+            "expected_evidence": "Integrated dataset",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:data-science",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-2",
+            "title": "analytics pipeline",
+            "instructions": "analytics pipeline\nExpected evidence: pipeline notebook + flow diagram",
+            "expected_evidence": "pipeline notebook + flow diagram",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:data-science",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-3",
+            "title": "interactive business dashboard",
+            "instructions": "interactive business dashboard\nExpected evidence: dashboard + screenshots",
+            "expected_evidence": "dashboard + screenshots",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:data-science",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-4",
+            "title": "end-to-end analytics capstone",
+            "instructions": "end-to-end analytics capstone\nExpected evidence: GitHub repo/report + dashboard + presentation",
+            "expected_evidence": "GitHub repo/report + dashboard + presentation",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:data-science",
+            "source_page": 3
+          }
+        ]
+      }
+    ],
+    "key": "handbook:data-science",
+    "version": "2027.01.4a83656b",
+    "options": [
+      {
+        "issuer": "Forage",
+        "url": "https://www.theforage.com/simulations/bcg/data-science-ccdz",
+        "source_page": 4,
+        "title": "Forage — data science credential option",
+        "description": "Forage FREE • CERTIFICATE Complete a relevant Data Science virtual job simulation. A strong option is BCG — Data Science. Forage simulations are free, self-paced, and issue a completion certificate. Official link: BCG Data Science Submit evidence: Certificate PDF or completion certificate screenshot + your Forage profile/completion page link."
+      },
+      {
+        "issuer": "IBM SkillsBuild",
+        "url": "https://www.skillsbuild.org/",
+        "source_page": 4,
+        "title": "IBM SkillsBuild — data science credential option",
+        "description": "IBM SkillsBuild FREE • DIGITAL CREDENTIALS IBM SkillsBuild provides free learning in data science, data analytics, AI and technology, with IBM digital credentials available for eligible learning paths. Official link: IBM SkillsBuild Submit evidence: Platform-issued digital credential/certificate screenshot or PDF showing your name and credential title."
+      },
+      {
+        "issuer": "Infosys Springboard",
+        "url": "https://infyspringboard.onwingspan.com/",
+        "source_page": 4,
+        "title": "Infosys Springboard — data science credential option",
+        "description": "Infosys Springboard FREE • CERTIFICATION Infosys Springboard offers free digital learning in data science and related technologies. Choose a Data Science, Python for Data Science, analytics or similar course that clearly provides a completion certificate. Official link: Infosys Springboard (India) Submit evidence: Course completion certificate PDF/screenshot, preferably a Data Science, Data Analytics, Python-for-Data, or related credential."
+      },
+      {
+        "issuer": "AWS Educate",
+        "url": "https://aws.amazon.com/education/awseducate/",
+        "source_page": 4,
+        "title": "AWS Educate — data science credential option",
+        "description": "AWS Educate FREE • DIGITAL BADGES Use AWS Educate for free, self-paced cloud and data learning. Choose a data, analytics or cloud path; eligible courses/labs can award shareable digital badges. Official link: AWS Educate Submit evidence: AWS Educate digital badge or completion evidence from a data/analytics/cloud learning path. Note: The free badge/learning credential is not the same as an AWS Certification exam; official AWS Certification exams are separate unless a voucher is provided."
+      },
+      {
+        "issuer": "Cisco",
+        "url": "https://skillsforall.com/",
+        "source_page": 5,
+        "title": "Cisco — data science credential option",
+        "description": "Cisco Networking Academy / Skills for All FREE LEARNING • BADGES / COURSE CREDENTIALS Cisco Skills for All offers free practical technology learning, including Data Science and Python topics. Select https://skillsetgoedu.in/   SKILL SET GO EDUTECH • Learn. Build. Prove. Page 5 a Data Science, Data Analytics or Python-relevant course that clearly provides a completion badge or credential. Official link: Cisco Skills for All Submit evidence: Badge/course-completion credential screenshot or PDF showing learner name and completion. Note: Credential availability varies by course. Confirm that your chosen course issues a badge/certificate before investing time."
+      }
+    ]
+  },
+  {
+    "filename": "Skill_Set_Go_Digital_Marketing_SEO_Handbook_Jan_2027_Final.pdf",
+    "domain": "digital-marketing-seo",
+    "sha256": "30383f90d57d3801ba704db7b7669ab853bd75522775c46ee005ac5f500120e3",
+    "byte_size": 853700,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Week 1 — SEO Foundations",
+        "core_work": "Keyword research; on-page SEO audit; content optimization; 30-day SEO/content plan",
+        "evidence": "Keyword research sheet; SEO audit report; before/after optimization document; content calendar document",
+        "source_page": 2,
+        "tasks": [
+          {
+            "id": "week-1-task-1",
+            "title": "Keyword research",
+            "instructions": "Keyword research\nExpected evidence: Keyword research sheet",
+            "expected_evidence": "Keyword research sheet",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:digital-marketing-seo",
+            "source_page": 2
+          },
+          {
+            "id": "week-1-task-2",
+            "title": "on-page SEO audit",
+            "instructions": "on-page SEO audit\nExpected evidence: SEO audit report",
+            "expected_evidence": "SEO audit report",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:digital-marketing-seo",
+            "source_page": 2
+          },
+          {
+            "id": "week-1-task-3",
+            "title": "content optimization",
+            "instructions": "content optimization\nExpected evidence: before/after optimization document",
+            "expected_evidence": "before/after optimization document",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:digital-marketing-seo",
+            "source_page": 2
+          },
+          {
+            "id": "week-1-task-4",
+            "title": "30-day SEO/content plan",
+            "instructions": "30-day SEO/content plan\nExpected evidence: content calendar document",
+            "expected_evidence": "content calendar document",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:digital-marketing-seo",
+            "source_page": 2
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Week 2 — Content & Social Media",
+        "core_work": "Social media content strategy; multi-platform content creation; one-month content calendar; campaign launch & engagement tracking",
+        "evidence": "Strategy document; content assets; content calendar; campaign report with engagement metrics",
+        "source_page": 2,
+        "tasks": [
+          {
+            "id": "week-2-task-1",
+            "title": "Social media content strategy",
+            "instructions": "Social media content strategy\nExpected evidence: Strategy document",
+            "expected_evidence": "Strategy document",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:digital-marketing-seo",
+            "source_page": 2
+          },
+          {
+            "id": "week-2-task-2",
+            "title": "multi-platform content creation",
+            "instructions": "multi-platform content creation\nExpected evidence: content assets",
+            "expected_evidence": "content assets",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:digital-marketing-seo",
+            "source_page": 2
+          },
+          {
+            "id": "week-2-task-3",
+            "title": "one-month content calendar",
+            "instructions": "one-month content calendar\nExpected evidence: content calendar",
+            "expected_evidence": "content calendar",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:digital-marketing-seo",
+            "source_page": 2
+          },
+          {
+            "id": "week-2-task-4",
+            "title": "campaign launch & engagement tracking",
+            "instructions": "campaign launch & engagement tracking\nExpected evidence: campaign report with engagement metrics",
+            "expected_evidence": "campaign report with engagement metrics",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:digital-marketing-seo",
+            "source_page": 2
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Week 3 — Performance Marketing",
+        "core_work": "Google Ads campaign structure; audience segmentation & objectives; conversion tracking plan; campaign performance analysis",
+        "evidence": "Campaign structure document; audience/objective document; tracking plan document; performance analysis report",
+        "source_page": 2,
+        "tasks": [
+          {
+            "id": "week-3-task-1",
+            "title": "Google Ads campaign structure",
+            "instructions": "Google Ads campaign structure\nExpected evidence: Campaign structure document",
+            "expected_evidence": "Campaign structure document",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:digital-marketing-seo",
+            "source_page": 2
+          },
+          {
+            "id": "week-3-task-2",
+            "title": "audience segmentation & objectives",
+            "instructions": "audience segmentation & objectives\nExpected evidence: audience/objective document",
+            "expected_evidence": "audience/objective document",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:digital-marketing-seo",
+            "source_page": 2
+          },
+          {
+            "id": "week-3-task-3",
+            "title": "conversion tracking plan",
+            "instructions": "conversion tracking plan\nExpected evidence: tracking plan document",
+            "expected_evidence": "tracking plan document",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:digital-marketing-seo",
+            "source_page": 2
+          },
+          {
+            "id": "week-3-task-4",
+            "title": "campaign performance analysis",
+            "instructions": "campaign performance analysis\nExpected evidence: performance analysis report",
+            "expected_evidence": "performance analysis report",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:digital-marketing-seo",
+            "source_page": 2
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Week 4 — Marketing Project",
+        "core_work": "Complete digital marketing strategy; competitor & market analysis; integrated SEO + social + paid plan; marketing campaign capstone",
+        "evidence": "Strategy document; analysis report; integrated marketing plan; campaign report PDF + presentation deck",
+        "source_page": 2,
+        "tasks": [
+          {
+            "id": "week-4-task-1",
+            "title": "Complete digital marketing strategy",
+            "instructions": "Complete digital marketing strategy\nExpected evidence: Strategy document",
+            "expected_evidence": "Strategy document",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:digital-marketing-seo",
+            "source_page": 2
+          },
+          {
+            "id": "week-4-task-2",
+            "title": "competitor & market analysis",
+            "instructions": "competitor & market analysis\nExpected evidence: analysis report",
+            "expected_evidence": "analysis report",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:digital-marketing-seo",
+            "source_page": 2
+          },
+          {
+            "id": "week-4-task-3",
+            "title": "integrated SEO + social + paid plan",
+            "instructions": "integrated SEO + social + paid plan\nExpected evidence: integrated marketing plan",
+            "expected_evidence": "integrated marketing plan",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:digital-marketing-seo",
+            "source_page": 2
+          },
+          {
+            "id": "week-4-task-4",
+            "title": "marketing campaign capstone",
+            "instructions": "marketing campaign capstone\nExpected evidence: campaign report PDF + presentation deck",
+            "expected_evidence": "campaign report PDF + presentation deck",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:digital-marketing-seo",
+            "source_page": 2
+          }
+        ]
+      }
+    ],
+    "key": "handbook:digital-marketing-seo",
+    "version": "2027.01.30383f90",
+    "options": [
+      {
+        "issuer": "Forage",
+        "url": "https://www.theforage.com/simulations/pearson/marketing-oxce",
+        "source_page": 3,
+        "title": "Forage — digital marketing seo credential option",
+        "description": "Forage FREE • CERTIFICATE Complete Pearson’s free Marketing Explorer job simulation to practice creative strategy, performance analysis, customer/product marketing and digital marketing tasks. Official link: Pearson Marketing Explorer Submit evidence: Forage completion certificate PDF/screenshot + your completion page/profile link."
+      },
+      {
+        "issuer": "HubSpot",
+        "url": "https://academy.hubspot.com/courses/digital-marketing",
+        "source_page": 3,
+        "title": "HubSpot — digital marketing seo credential option",
+        "description": "HubSpot Academy FREE • CERTIFICATION Complete the free Digital Marketing Certification covering digital strategy, SEO, social media, email and advertising fundamentals. Official link: HubSpot Digital Marketing Certification Submit evidence: HubSpot Academy certificate PDF/screenshot showing your name and Digital Marketing Certification."
+      },
+      {
+        "issuer": "Google Skillshop",
+        "url": "https://skillshop.withgoogle.com/googleads/",
+        "source_page": 3,
+        "title": "Google Skillshop — digital marketing seo credential option",
+        "description": "Google Skillshop FREE • CERTIFICATION Use Google Skillshop’s free Google Ads learning path and earn an available Google Ads certification relevant to search advertising and campaign optimization. Official link: Google Ads — Skillshop Submit evidence: Google Skillshop certification/badge screenshot or downloadable credential showing your name and certification title. Note: Certification names and renewal/assessment requirements can change. Complete the currently available Google Ads certification shown in Skillshop."
+      },
+      {
+        "issuer": "Semrush",
+        "url": "https://www.semrush.com/academy/courses/digital-marketing/",
+        "source_page": 3,
+        "title": "Semrush — digital marketing seo credential option",
+        "description": "Semrush Academy FREE • CERTIFICATION Complete a free Semrush Academy certification in SEO or digital marketing, such as an SEO fundamentals, keyword research, content or marketing analytics course. Official link: Semrush Academy — Digital Marketing Submit evidence: Downloadable Semrush Academy certificate showing your name and completed certification course. Note: Semrush Academy course titles change over time; choose a current certification clearly marked as free and certificate- eligible. https://skillsetgoedu.in/   SKILL SET GO EDUTECH • Learn. Build. Prove. Page 4"
+      },
+      {
+        "issuer": "Infosys Springboard",
+        "url": "https://infyspringboard.onwingspan.com/",
+        "source_page": 4,
+        "title": "Infosys Springboard — digital marketing seo credential option",
+        "description": "Infosys Springboard FREE • CERTIFICATE / COURSE CREDENTIAL Choose a Digital Marketing, SEO, social media, content marketing, analytics or related Springboard course that clearly shows a completion certificate or credential. Official link: Infosys Springboard (India) Submit evidence: Platform-issued certificate/credential PDF or screenshot showing your name, course title and completion status. Note: Course availability and certificate rules can vary. Confirm the selected course issues a credential before starting."
+      }
+    ]
+  },
+  {
+    "filename": "Skill_Set_Go_Financial_Engineering_Handbook_Jan_2027_Final.pdf",
+    "domain": "financial-engineering",
+    "sha256": "e319a62d84a9e9d04785fe43e80d49ca85afcf9aebcd0b7f07213b6191b75a1a",
+    "byte_size": 845143,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Week 1 — Finance & Python Foundations",
+        "core_work": "Financial market fundamentals; financial data collection with Python; returns, volatility & correlation metrics; exploratory market-data analysis",
+        "evidence": "Notes document; notebook with collected dataset; metrics notebook; EDA notebook",
+        "source_page": 2,
+        "tasks": [
+          {
+            "id": "week-1-task-1",
+            "title": "Financial market fundamentals",
+            "instructions": "Financial market fundamentals\nExpected evidence: Notes document",
+            "expected_evidence": "Notes document",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:financial-engineering",
+            "source_page": 2
+          },
+          {
+            "id": "week-1-task-2",
+            "title": "financial data collection with Python",
+            "instructions": "financial data collection with Python\nExpected evidence: notebook with collected dataset",
+            "expected_evidence": "notebook with collected dataset",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:financial-engineering",
+            "source_page": 2
+          },
+          {
+            "id": "week-1-task-3",
+            "title": "returns, volatility & correlation metrics",
+            "instructions": "returns, volatility & correlation metrics\nExpected evidence: metrics notebook",
+            "expected_evidence": "metrics notebook",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:financial-engineering",
+            "source_page": 2
+          },
+          {
+            "id": "week-1-task-4",
+            "title": "exploratory market-data analysis",
+            "instructions": "exploratory market-data analysis\nExpected evidence: EDA notebook",
+            "expected_evidence": "EDA notebook",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:financial-engineering",
+            "source_page": 2
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Week 2 — Quantitative Finance",
+        "core_work": "Probability/statistics & portfolio theory; portfolio risk/return calculation; portfolio optimization in Python; optimized portfolio analysis",
+        "evidence": "Notes + worked examples; calculation notebook; optimization notebook; analysis report + notebook",
+        "source_page": 2,
+        "tasks": [
+          {
+            "id": "week-2-task-1",
+            "title": "Probability/statistics & portfolio theory",
+            "instructions": "Probability/statistics & portfolio theory\nExpected evidence: Notes + worked examples",
+            "expected_evidence": "Notes + worked examples",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:financial-engineering",
+            "source_page": 2
+          },
+          {
+            "id": "week-2-task-2",
+            "title": "portfolio risk/return calculation",
+            "instructions": "portfolio risk/return calculation\nExpected evidence: calculation notebook",
+            "expected_evidence": "calculation notebook",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:financial-engineering",
+            "source_page": 2
+          },
+          {
+            "id": "week-2-task-3",
+            "title": "portfolio optimization in Python",
+            "instructions": "portfolio optimization in Python\nExpected evidence: optimization notebook",
+            "expected_evidence": "optimization notebook",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:financial-engineering",
+            "source_page": 2
+          },
+          {
+            "id": "week-2-task-4",
+            "title": "optimized portfolio analysis",
+            "instructions": "optimized portfolio analysis\nExpected evidence: analysis report + notebook",
+            "expected_evidence": "analysis report + notebook",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:financial-engineering",
+            "source_page": 2
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Week 3 — Algorithmic Trading & Risk",
+        "core_work": "Rule-based trading strategy; historical backtesting system; Sharpe/drawdown performance metrics; basic market risk analysis",
+        "evidence": "Strategy code + notes; backtest notebook/script; metrics report; risk-analysis notebook",
+        "source_page": 2,
+        "tasks": [
+          {
+            "id": "week-3-task-1",
+            "title": "Rule-based trading strategy",
+            "instructions": "Rule-based trading strategy\nExpected evidence: Strategy code + notes",
+            "expected_evidence": "Strategy code + notes",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:financial-engineering",
+            "source_page": 2
+          },
+          {
+            "id": "week-3-task-2",
+            "title": "historical backtesting system",
+            "instructions": "historical backtesting system\nExpected evidence: backtest notebook/script",
+            "expected_evidence": "backtest notebook/script",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:financial-engineering",
+            "source_page": 2
+          },
+          {
+            "id": "week-3-task-3",
+            "title": "Sharpe/drawdown performance metrics",
+            "instructions": "Sharpe/drawdown performance metrics\nExpected evidence: metrics report",
+            "expected_evidence": "metrics report",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:financial-engineering",
+            "source_page": 2
+          },
+          {
+            "id": "week-3-task-4",
+            "title": "basic market risk analysis",
+            "instructions": "basic market risk analysis\nExpected evidence: risk-analysis notebook",
+            "expected_evidence": "risk-analysis notebook",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:financial-engineering",
+            "source_page": 2
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Week 4 — Financial Engineering Project",
+        "core_work": "End-to-end quant application; portfolio/trading/risk model implementation; backtest & evaluation; Financial Engineering capstone",
+        "evidence": "GitHub repo; model code + documentation; evaluation report; repo + full report + presentation deck",
+        "source_page": 2,
+        "tasks": [
+          {
+            "id": "week-4-task-1",
+            "title": "End-to-end quant application",
+            "instructions": "End-to-end quant application\nExpected evidence: GitHub repo",
+            "expected_evidence": "GitHub repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:financial-engineering",
+            "source_page": 2
+          },
+          {
+            "id": "week-4-task-2",
+            "title": "portfolio/trading/risk model implementation",
+            "instructions": "portfolio/trading/risk model implementation\nExpected evidence: model code + documentation",
+            "expected_evidence": "model code + documentation",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:financial-engineering",
+            "source_page": 2
+          },
+          {
+            "id": "week-4-task-3",
+            "title": "backtest & evaluation",
+            "instructions": "backtest & evaluation\nExpected evidence: evaluation report",
+            "expected_evidence": "evaluation report",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:financial-engineering",
+            "source_page": 2
+          },
+          {
+            "id": "week-4-task-4",
+            "title": "Financial Engineering capstone",
+            "instructions": "Financial Engineering capstone\nExpected evidence: repo + full report + presentation deck",
+            "expected_evidence": "repo + full report + presentation deck",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:financial-engineering",
+            "source_page": 2
+          }
+        ]
+      }
+    ],
+    "key": "handbook:financial-engineering",
+    "version": "2027.01.e319a62d",
+    "options": [
+      {
+        "issuer": "Forage",
+        "url": "https://www.theforage.com/simulations/citi/global-quantitative-analysis-analyst-6b4m",
+        "source_page": 3,
+        "title": "Forage — financial engineering credential option",
+        "description": "Forage — Citi FREE • CERTIFICATE Complete Citi’s free Markets Quantitative Analysis (MQA) job simulation to practice financial-markets and quantitative-analysis work in a self-paced virtual experience. Official link: Citi Markets Quantitative Analysis (MQA) Submit evidence: Forage completion certificate PDF/screenshot + your completion page/profile link."
+      },
+      {
+        "issuer": "IBM SkillsBuild",
+        "url": "https://skillsbuild.org/college-students/data-science",
+        "source_page": 3,
+        "title": "IBM SkillsBuild — financial engineering credential option",
+        "description": "IBM SkillsBuild FREE • DIGITAL CREDENTIAL Complete an IBM SkillsBuild data credential such as Data Fundamentals to strengthen the analytics, data-cleaning and visualization skills used throughout quantitative finance. Official link: IBM SkillsBuild — Data Science Submit evidence: IBM SkillsBuild digital credential/badge screenshot or credential page showing your name and completed credential."
+      },
+      {
+        "issuer": "Kaggle",
+        "url": "https://www.kaggle.com/learn/python",
+        "source_page": 3,
+        "title": "Kaggle — financial engineering credential option",
+        "description": "Kaggle Learn FREE • CERTIFICATE Complete a no-cost Kaggle Learn course relevant to the track, such as Python or Pandas, and use the skills directly in your market-data and quantitative notebooks. Official link: Kaggle Learn — Python Submit evidence: Kaggle course completion certificate page/screenshot showing your name and course title. Kaggle Learn courses are short, practical and provide a completion certificate after finishing the course."
+      },
+      {
+        "issuer": "Simplilearn",
+        "url": "https://www.simplilearn.com/skillup-free-online-courses/finance",
+        "source_page": 3,
+        "title": "Simplilearn — financial engineering credential option",
+        "description": "Simplilearn SkillUp FREE • COMPLETION CERTIFICATE Choose a free finance course with a completion certificate — for example Finance Management, Finance Basics, Corporate Finance or AI in Finance — to strengthen the financial concepts behind your quantitative work. Official link: Simplilearn — Free Finance Courses Submit evidence: Simplilearn completion certificate Page 3 https://skillsetgoedu.in/   SKILL SET GO EDUTECH • Learn. Build. Prove. PDF/screenshot showing your name and completed course title. Choose a course that is currently marked FREE and includes a Completion Certificate."
+      },
+      {
+        "issuer": "Infosys Springboard",
+        "url": "https://infyspringboard.onwingspan.com/",
+        "source_page": 4,
+        "title": "Infosys Springboard — financial engineering credential option",
+        "description": "Infosys Springboard FREE • COURSE CERTIFICATE Choose a Springboard course that supports this track — such as Python, statistics, data analysis or a finance- related course — and confirm that the selected course issues a completion certificate. Official link: Infosys Springboard (India) Submit evidence: Platform-issued certificate PDF/screenshot showing your name, course title and completion status. Course availability varies. Confirm certificate eligibility before starting; Python completion certificates are available for selected Springboard courses."
+      }
+    ]
+  },
+  {
+    "filename": "Skill_Set_Go_Mechatronics_Handbook_Jan_2027_Final.pdf",
+    "domain": "mechatronics",
+    "sha256": "1a4f31e0f40f20d8967284aaaf9130f6ac6555a5bec629830b92ba864ca59114",
+    "byte_size": 676980,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Week 1 — AutoCAD & foundations",
+        "core_work": "System block diagrams; engineering drawing; 2D CAD, layers, dimensions and mechanical part drafting.",
+        "evidence": "DWG/DXF + PDF drawings; annotated system diagram.",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-1-task-1",
+            "title": "System block diagrams",
+            "instructions": "System block diagrams\nExpected evidence: DWG/DXF + PDF drawings; annotated system diagram.",
+            "expected_evidence": "DWG/DXF + PDF drawings; annotated system diagram.",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mechatronics",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-2",
+            "title": "engineering drawing",
+            "instructions": "engineering drawing\nExpected evidence: DWG/DXF + PDF drawings; annotated system diagram.",
+            "expected_evidence": "DWG/DXF + PDF drawings; annotated system diagram.",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mechatronics",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-3",
+            "title": "2D CAD, layers, dimensions and mechanical part drafting.",
+            "instructions": "2D CAD, layers, dimensions and mechanical part drafting.\nExpected evidence: DWG/DXF + PDF drawings; annotated system diagram.",
+            "expected_evidence": "DWG/DXF + PDF drawings; annotated system diagram.",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mechatronics",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Week 2 — Fusion CAD/CAM/CAE",
+        "core_work": "Parametric parts, assemblies and joints; drawings/BOM; introductory motion, stress or CAM preview.",
+        "evidence": "F3D/F3Z or equivalent native files, STEP, PDF, screenshots.",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-2-task-1",
+            "title": "Parametric parts, assemblies and joints",
+            "instructions": "Parametric parts, assemblies and joints\nExpected evidence: F3D/F3Z or equivalent native files, STEP, PDF, screenshots.",
+            "expected_evidence": "F3D/F3Z or equivalent native files, STEP, PDF, screenshots.",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mechatronics",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-2",
+            "title": "drawings/BOM",
+            "instructions": "drawings/BOM\nExpected evidence: F3D/F3Z or equivalent native files, STEP, PDF, screenshots.",
+            "expected_evidence": "F3D/F3Z or equivalent native files, STEP, PDF, screenshots.",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mechatronics",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-3",
+            "title": "introductory motion, stress or CAM preview.",
+            "instructions": "introductory motion, stress or CAM preview.\nExpected evidence: F3D/F3Z or equivalent native files, STEP, PDF, screenshots.",
+            "expected_evidence": "F3D/F3Z or equivalent native files, STEP, PDF, screenshots.",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mechatronics",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Week 3 — Electronics & controls",
+        "core_work": "Arduino IDE and circuit simulation; sensors/actuators; MATLAB/Simulink response; introductory PLC logic.",
+        "evidence": "Sketch/code, circuit diagrams, simulation results and test log.",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-3-task-1",
+            "title": "Arduino IDE and circuit simulation",
+            "instructions": "Arduino IDE and circuit simulation\nExpected evidence: Sketch/code, circuit diagrams, simulation results and test log.",
+            "expected_evidence": "Sketch/code, circuit diagrams, simulation results and test log.",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mechatronics",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-2",
+            "title": "sensors/actuators",
+            "instructions": "sensors/actuators\nExpected evidence: Sketch/code, circuit diagrams, simulation results and test log.",
+            "expected_evidence": "Sketch/code, circuit diagrams, simulation results and test log.",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mechatronics",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-3",
+            "title": "MATLAB/Simulink response",
+            "instructions": "MATLAB/Simulink response\nExpected evidence: Sketch/code, circuit diagrams, simulation results and test log.",
+            "expected_evidence": "Sketch/code, circuit diagrams, simulation results and test log.",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mechatronics",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-4",
+            "title": "introductory PLC logic.",
+            "instructions": "introductory PLC logic.\nExpected evidence: Sketch/code, circuit diagrams, simulation results and test log.",
+            "expected_evidence": "Sketch/code, circuit diagrams, simulation results and test log.",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mechatronics",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Week 4 — Integrated capstone",
+        "core_work": "Design requirements, CAD, control prototype, validation, report and portfolio.",
+        "evidence": "CAD assembly, source files, demo, test matrix and report.",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-4-task-1",
+            "title": "Design requirements, CAD, control prototype, validation, report and portfolio.",
+            "instructions": "Design requirements, CAD, control prototype, validation, report and portfolio.\nExpected evidence: CAD assembly, source files, demo, test matrix and report.",
+            "expected_evidence": "CAD assembly, source files, demo, test matrix and report.",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:mechatronics",
+            "source_page": 3
+          }
+        ]
+      }
+    ],
+    "key": "handbook:mechatronics",
+    "version": "2027.01.1a4f31e0",
+    "options": [
+      {
+        "issuer": "Autodesk",
+        "url": "https://www.autodesk.com/learn/ondemand/course/fusion360-cad-mechanical-design-cert-prep",
+        "source_page": 5,
+        "title": "Autodesk Fusion CAD Mechanical Design Certification Prep",
+        "description": "Autodesk — CAD for Mechanical Design Associate Certification Prep Build Fusion sketching, modeling, assembly and drawing skills. A passing final course test (75% or above) earns a completion certificate. Official link: Autodesk course"
+      },
+      {
+        "issuer": "Autodesk",
+        "url": "https://www.autodesk.com/learn/ondemand/course/drawing",
+        "source_page": 5,
+        "title": "Autodesk Drawing",
+        "description": "Autodesk — Drawing Practice technical drawings, annotation and assembly sheets. Pass the course test (75% or above) for a completion certificate. Official link: Autodesk Drawing course"
+      },
+      {
+        "issuer": "MathWorks",
+        "url": "https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted",
+        "source_page": 5,
+        "title": "MATLAB Onramp",
+        "description": "MathWorks — MATLAB Onramp Learn engineering calculations, arrays, plots and scripts. Complete 100% and export the course certificate. Official link: MATLAB Onramp"
+      },
+      {
+        "issuer": "MathWorks",
+        "url": "https://matlabacademy.mathworks.com/details/simulink-onramp/simulink",
+        "source_page": 5,
+        "title": "Simulink Onramp",
+        "description": "MathWorks — Simulink Onramp Learn block diagrams and dynamic-system simulation. Complete 100% and export the course certificate. Official link: Simulink Onramp"
+      },
+      {
+        "issuer": "Forage",
+        "url": "https://www.theforage.com/simulations/johnson-and-johnson/robotics-controls-aozc",
+        "source_page": 5,
+        "title": "Forage Robotics and Controls",
+        "description": "Forage — Robotics & Controls (Johnson & Johnson) Complete the virtual engineering job simulation and download its certificate. This is a simulation, not employment. Official link: Forage simulation"
+      }
+    ]
+  },
+  {
+    "filename": "Skill_Set_Go_Python_Development_Handbook_Jan_2027_Final.pdf",
+    "domain": "python-programming",
+    "sha256": "be5b8e6070f31302993dc993d40f5ed549d9c60949a1dcc7bd06e1123e914631",
+    "byte_size": 850024,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Week 1 — Core Python",
+        "core_work": "Python fundamentals & control structures; OOP application; file/exception handling with logging; CLI management app",
+        "evidence": "GitHub solutions; Python project repo; script + sample logs; CLI repo + README",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-1-task-1",
+            "title": "Python fundamentals & control structures",
+            "instructions": "Python fundamentals & control structures\nExpected evidence: GitHub solutions",
+            "expected_evidence": "GitHub solutions",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:python-programming",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-2",
+            "title": "OOP application",
+            "instructions": "OOP application\nExpected evidence: Python project repo",
+            "expected_evidence": "Python project repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:python-programming",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-3",
+            "title": "file/exception handling with logging",
+            "instructions": "file/exception handling with logging\nExpected evidence: script + sample logs",
+            "expected_evidence": "script + sample logs",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:python-programming",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-4",
+            "title": "CLI management app",
+            "instructions": "CLI management app\nExpected evidence: CLI repo + README",
+            "expected_evidence": "CLI repo + README",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:python-programming",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Week 2 — Backend Development",
+        "core_work": "REST API with Flask/FastAPI; CRUD operations; database integration; authentication & validation",
+        "evidence": "API repo + docs; CRUD API + Postman collection; DB integration code; auth-flow demo",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-2-task-1",
+            "title": "REST API with Flask/FastAPI",
+            "instructions": "REST API with Flask/FastAPI\nExpected evidence: API repo + docs",
+            "expected_evidence": "API repo + docs",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:python-programming",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-2",
+            "title": "CRUD operations",
+            "instructions": "CRUD operations\nExpected evidence: CRUD API + Postman collection",
+            "expected_evidence": "CRUD API + Postman collection",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:python-programming",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-3",
+            "title": "database integration",
+            "instructions": "database integration\nExpected evidence: DB integration code",
+            "expected_evidence": "DB integration code",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:python-programming",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-4",
+            "title": "authentication & validation",
+            "instructions": "authentication & validation\nExpected evidence: auth-flow demo",
+            "expected_evidence": "auth-flow demo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:python-programming",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Week 3 — Django Development",
+        "core_work": "Django setup; authentication & user roles; forms/templates/admin; functional Django web application",
+        "evidence": "Django repo; login/role screenshots; working UI screenshots; deployed/local demo + repo",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-3-task-1",
+            "title": "Django setup",
+            "instructions": "Django setup\nExpected evidence: Django repo",
+            "expected_evidence": "Django repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:python-programming",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-2",
+            "title": "authentication & user roles",
+            "instructions": "authentication & user roles\nExpected evidence: login/role screenshots",
+            "expected_evidence": "login/role screenshots",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:python-programming",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-3",
+            "title": "forms/templates/admin",
+            "instructions": "forms/templates/admin\nExpected evidence: working UI screenshots",
+            "expected_evidence": "working UI screenshots",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:python-programming",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-4",
+            "title": "functional Django web application",
+            "instructions": "functional Django web application\nExpected evidence: deployed/local demo + repo",
+            "expected_evidence": "deployed/local demo + repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:python-programming",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Week 4 — Production Backend",
+        "core_work": "Advanced APIs/business logic; secure auth/authorization; API docs & testing; production-ready Python web app capstone",
+        "evidence": "Updated repo; security notes; Swagger/OpenAPI docs + tests; deployed app + GitHub repo + report + demo",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-4-task-1",
+            "title": "Advanced APIs/business logic",
+            "instructions": "Advanced APIs/business logic\nExpected evidence: Updated repo",
+            "expected_evidence": "Updated repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:python-programming",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-2",
+            "title": "secure auth/authorization",
+            "instructions": "secure auth/authorization\nExpected evidence: security notes",
+            "expected_evidence": "security notes",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:python-programming",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-3",
+            "title": "API docs & testing",
+            "instructions": "API docs & testing\nExpected evidence: Swagger/OpenAPI docs + tests",
+            "expected_evidence": "Swagger/OpenAPI docs + tests",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:python-programming",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-4",
+            "title": "production-ready Python web app capstone",
+            "instructions": "production-ready Python web app capstone\nExpected evidence: deployed app + GitHub repo + report + demo",
+            "expected_evidence": "deployed app + GitHub repo + report + demo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:python-programming",
+            "source_page": 3
+          }
+        ]
+      }
+    ],
+    "key": "handbook:python-programming",
+    "version": "2027.01.be5b8e60",
+    "options": [
+      {
+        "issuer": "Forage",
+        "url": "https://www.theforage.com/simulations/walmart/software-engineering-fceb",
+        "source_page": 4,
+        "title": "Forage — python programming credential option",
+        "description": "Forage FREE • CERTIFICATE Complete a Software Engineering simulation. Recommended: Walmart USA — Advanced Software Engineering; it lists Python Programming among the skills. Forage is free, self-paced, and provides a completion certificate. Official link: Walmart Advanced Software Engineering Submit evidence: Certificate PDF or completion certificate screenshot + your Forage profile/completion page link."
+      },
+      {
+        "issuer": "IBM SkillsBuild",
+        "url": "https://www.skillsbuild.org/",
+        "source_page": 4,
+        "title": "IBM SkillsBuild — python programming credential option",
+        "description": "IBM SkillsBuild FREE • DIGITAL CREDENTIALS Choose a free Python or software-development learning path that clearly awards an IBM digital credential. Official link: IBM SkillsBuild Submit evidence: Platform-issued digital credential/certificate screenshot or PDF showing your name and credential title."
+      },
+      {
+        "issuer": "Infosys Springboard",
+        "url": "https://infyspringboard.onwingspan.com/",
+        "source_page": 4,
+        "title": "Infosys Springboard — python programming credential option",
+        "description": "Infosys Springboard FREE • CERTIFICATION Choose a free Python, Django, backend, database or software-development course that clearly provides a completion certificate. Official link: Infosys Springboard (India) Submit evidence: Course completion certificate PDF/screenshot, preferably for Python, Django, backend development, databases or a closely related topic."
+      },
+      {
+        "issuer": "AWS Educate",
+        "url": "https://aws.amazon.com/education/awseducate/",
+        "source_page": 4,
+        "title": "AWS Educate — python programming credential option",
+        "description": "AWS Educate FREE • DIGITAL BADGES Choose a free AWS Educate cloud/developer path relevant to Python backend work; eligible learning activities can award shareable digital badges. Official link: AWS Educate Submit evidence: AWS Educate digital badge or completion evidence from a cloud/developer learning path relevant to Python backend work. Note: The free badge/learning credential is not the same as an AWS Certification exam; official AWS Certification exams are separate unless a voucher is provided."
+      },
+      {
+        "issuer": "Cisco",
+        "url": "https://skillsforall.com/",
+        "source_page": 5,
+        "title": "Cisco — python programming credential option",
+        "description": "Cisco Networking Academy / Skills for All FREE LEARNING • BADGES / COURSE CREDENTIALS https://skillsetgoedu.in/   SKILL SET GO EDUTECH • Learn. Build. Prove. Page 5 Choose a free Python/programming course (for example, a Python Essentials path) that clearly awards a badge or course credential. Official link: Cisco Skills for All Submit evidence: Badge/course-completion credential screenshot or PDF showing learner name and completion. Note: Credential availability varies by course. Confirm that your chosen course issues a badge/certificate before investing time."
+      }
+    ]
+  },
+  {
+    "filename": "Skill_Set_Go_UI_UX_Design_Handbook_Jan_2027_Final.pdf",
+    "domain": "ui-ux-design",
+    "sha256": "08da7d05e21ecdafc061e6dc1b573d0fe94e4a9df6e2dd79ff829e9b3070d01c",
+    "byte_size": 700573,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Week 1 — Design Fundamentals",
+        "core_work": "UX principles & visual foundations; user personas; low- fidelity wireframes; high-fidelity Figma design",
+        "evidence": "Notes with examples; persona sheets; wireframe images/Figma file; high-fidelity Figma link",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-1-task-1",
+            "title": "UX principles & visual foundations",
+            "instructions": "UX principles & visual foundations\nExpected evidence: Notes with examples",
+            "expected_evidence": "Notes with examples",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ui-ux-design",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-2",
+            "title": "user personas",
+            "instructions": "user personas\nExpected evidence: persona sheets",
+            "expected_evidence": "persona sheets",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ui-ux-design",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-3",
+            "title": "low- fidelity wireframes",
+            "instructions": "low- fidelity wireframes\nExpected evidence: wireframe images/Figma file",
+            "expected_evidence": "wireframe images/Figma file",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ui-ux-design",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-4",
+            "title": "high-fidelity Figma design",
+            "instructions": "high-fidelity Figma design\nExpected evidence: high-fidelity Figma link",
+            "expected_evidence": "high-fidelity Figma link",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ui-ux-design",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Week 2 — User Research & Prototyping",
+        "core_work": "User research exercise; user journeys & information architecture; interactive Figma prototype; usability testing",
+        "evidence": "Research summary; journey map + IA diagram; Figma prototype link; usability-test report",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-2-task-1",
+            "title": "User research exercise",
+            "instructions": "User research exercise\nExpected evidence: Research summary",
+            "expected_evidence": "Research summary",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ui-ux-design",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-2",
+            "title": "user journeys & information architecture",
+            "instructions": "user journeys & information architecture\nExpected evidence: journey map + IA diagram",
+            "expected_evidence": "journey map + IA diagram",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ui-ux-design",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-3",
+            "title": "interactive Figma prototype",
+            "instructions": "interactive Figma prototype\nExpected evidence: Figma prototype link",
+            "expected_evidence": "Figma prototype link",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ui-ux-design",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-4",
+            "title": "usability testing",
+            "instructions": "usability testing\nExpected evidence: usability-test report",
+            "expected_evidence": "usability-test report",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ui-ux-design",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Week 3 — Design Systems",
+        "core_work": "Reusable design system; core UI components; responsive desktop/mobile interface; accessibility & usability improvements",
+        "evidence": "Figma design-system file; component library; desktop/mobile breakpoints; updated Figma file + change notes",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-3-task-1",
+            "title": "Reusable design system",
+            "instructions": "Reusable design system\nExpected evidence: Figma design-system file",
+            "expected_evidence": "Figma design-system file",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ui-ux-design",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-2",
+            "title": "core UI components",
+            "instructions": "core UI components\nExpected evidence: component library",
+            "expected_evidence": "component library",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ui-ux-design",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-3",
+            "title": "responsive desktop/mobile interface",
+            "instructions": "responsive desktop/mobile interface\nExpected evidence: desktop/mobile breakpoints",
+            "expected_evidence": "desktop/mobile breakpoints",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ui-ux-design",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-4",
+            "title": "accessibility & usability improvements",
+            "instructions": "accessibility & usability improvements\nExpected evidence: updated Figma file + change notes",
+            "expected_evidence": "updated Figma file + change notes",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ui-ux-design",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Week 4 — UX Case Study",
+        "core_work": "Complete digital product design; complete UI system; professional UX case study; final UX submission",
+        "evidence": "Figma project file; Figma UI kit; case-study document/webpage; final Figma link + design system + presentation deck",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-4-task-1",
+            "title": "Complete digital product design",
+            "instructions": "Complete digital product design\nExpected evidence: Figma project file",
+            "expected_evidence": "Figma project file",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ui-ux-design",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-2",
+            "title": "complete UI system",
+            "instructions": "complete UI system\nExpected evidence: Figma UI kit",
+            "expected_evidence": "Figma UI kit",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ui-ux-design",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-3",
+            "title": "professional UX case study",
+            "instructions": "professional UX case study\nExpected evidence: case-study document/webpage",
+            "expected_evidence": "case-study document/webpage",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ui-ux-design",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-4",
+            "title": "final UX submission",
+            "instructions": "final UX submission\nExpected evidence: final Figma link + design system + presentation deck",
+            "expected_evidence": "final Figma link + design system + presentation deck",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:ui-ux-design",
+            "source_page": 3
+          }
+        ]
+      }
+    ],
+    "key": "handbook:ui-ux-design",
+    "version": "2027.01.08da7d05",
+    "options": [
+      {
+        "issuer": "Forage",
+        "url": "https://www.theforage.com/simulations/lloyds-banking-group/ux-design-introduction-xhef",
+        "source_page": 4,
+        "title": "Forage — ui ux design credential option",
+        "description": "Forage FREE • CERTIFICATE Complete Lloyds Banking Group's free UX Design Introduction job simulation, covering competitive analysis, customer research and survey design. Official link: Lloyds UX Design Introduction Submit evidence: Forage completion certificate PDF/screenshot + your completion page/profile link."
+      },
+      {
+        "issuer": "IBM SkillsBuild",
+        "url": "https://skillsbuild.org/",
+        "source_page": 4,
+        "title": "IBM SkillsBuild — ui ux design credential option",
+        "description": "IBM SkillsBuild FREE • DIGITAL CREDENTIALS Choose a design-focused IBM SkillsBuild path such as Enterprise Design Thinking Practitioner or UX Design Fundamentals that clearly awards an IBM digital credential. Official link: IBM SkillsBuild Submit evidence: IBM-issued digital credential/certificate screenshot or PDF showing your name and credential title."
+      },
+      {
+        "issuer": "Infosys Springboard",
+        "url": "https://infyspringboard.onwingspan.com/",
+        "source_page": 4,
+        "title": "Infosys Springboard — ui ux design credential option",
+        "description": "Infosys Springboard FREE • CERTIFICATION Choose a UI/UX, Figma, design-thinking, visual-design or product-design course that clearly provides a completion certificate. Official link: Infosys Springboard (India) Submit evidence: Certificate PDF/screenshot showing your name, course title and completion status. Note: Course availability can change. Confirm that your selected course issues a certificate before starting."
+      },
+      {
+        "issuer": "Simplilearn",
+        "url": "https://www.simplilearn.com/skillup-free-online-courses/ui-ux",
+        "source_page": 4,
+        "title": "Simplilearn — ui ux design credential option",
+        "description": "Simplilearn SkillUp FREE • COMPLETION CERTIFICATE Choose a free UI/UX course such as UI-UX Basics, Figma Basics or Adobe XD and complete the course requirements for its completion certificate. Official link: Simplilearn Free UI/UX Courses Submit evidence: SkillUp completion certificate PDF/screenshot showing your name and completed UI/UX course."
+      },
+      {
+        "issuer": "HP LIFE",
+        "url": "https://www.life-global.org/",
+        "source_page": 4,
+        "title": "HP LIFE — ui ux design credential option",
+        "description": "HP LIFE FREE • CERTIFICATE OF COMPLETION Complete HP LIFE Design Thinking to strengthen human- centered problem definition, ideation and customer- feedback skills relevant to UX work. Official link: HP LIFE — Free Courses Submit evidence: HP LIFE Certificate of Completion PDF for Design Thinking (or another approved design- relevant course). https://skillsetgoedu.in/  SKILL SET GO EDUTECH • Learn. Build. Prove. Page 5 Note: HP LIFE certificates are completion certificates and are not professional/accredited certifications."
+      }
+    ]
+  },
+  {
+    "filename": "Skill_Set_Go_Web_Development_Handbook_Jan_2027_Final.pdf",
+    "domain": "web-development",
+    "sha256": "068ec8c71f63222e7f4fcade25a51c70c6e6abf62fdf37067c9bd53cd9110de7",
+    "byte_size": 850044,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Week 1 — HTML, CSS & JavaScript",
+        "core_work": "Responsive multi-page website; JavaScript DOM manipulation; client-side form validation; responsive landing page project",
+        "evidence": "GitHub repo + hosted site; working JavaScript features; validated form demo; landing page + GitHub repo",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-1-task-1",
+            "title": "Responsive multi-page website",
+            "instructions": "Responsive multi-page website\nExpected evidence: GitHub repo + hosted site",
+            "expected_evidence": "GitHub repo + hosted site",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:web-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-2",
+            "title": "JavaScript DOM manipulation",
+            "instructions": "JavaScript DOM manipulation\nExpected evidence: working JavaScript features",
+            "expected_evidence": "working JavaScript features",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:web-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-3",
+            "title": "client-side form validation",
+            "instructions": "client-side form validation\nExpected evidence: validated form demo",
+            "expected_evidence": "validated form demo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:web-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-1-task-4",
+            "title": "responsive landing page project",
+            "instructions": "responsive landing page project\nExpected evidence: landing page + GitHub repo",
+            "expected_evidence": "landing page + GitHub repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:web-development",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Week 2 — React Development",
+        "core_work": "React components & props; state management with hooks; public API integration; React mini project",
+        "evidence": "React repo; stateful features; API-connected demo; hosted/working React mini project + repo",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-2-task-1",
+            "title": "React components & props",
+            "instructions": "React components & props\nExpected evidence: React repo",
+            "expected_evidence": "React repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:web-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-2",
+            "title": "state management with hooks",
+            "instructions": "state management with hooks\nExpected evidence: stateful features",
+            "expected_evidence": "stateful features",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:web-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-3",
+            "title": "public API integration",
+            "instructions": "public API integration\nExpected evidence: API-connected demo",
+            "expected_evidence": "API-connected demo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:web-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-2-task-4",
+            "title": "React mini project",
+            "instructions": "React mini project\nExpected evidence: hosted/working React mini project + repo",
+            "expected_evidence": "hosted/working React mini project + repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:web-development",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Week 3 — Backend & Database",
+        "core_work": "Node.js/Express backend; REST API & CRUD; MongoDB/PostgreSQL connection; authentication & protected routes",
+        "evidence": "Backend repo; Postman collection; database integration code; authentication/protected- route demo",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-3-task-1",
+            "title": "Node.js/Express backend",
+            "instructions": "Node.js/Express backend\nExpected evidence: Backend repo",
+            "expected_evidence": "Backend repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:web-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-2",
+            "title": "REST API & CRUD",
+            "instructions": "REST API & CRUD\nExpected evidence: Postman collection",
+            "expected_evidence": "Postman collection",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:web-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-3",
+            "title": "MongoDB/PostgreSQL connection",
+            "instructions": "MongoDB/PostgreSQL connection\nExpected evidence: database integration code",
+            "expected_evidence": "database integration code",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:web-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-3-task-4",
+            "title": "authentication & protected routes",
+            "instructions": "authentication & protected routes\nExpected evidence: authentication/protected- route demo",
+            "expected_evidence": "authentication/protected- route demo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:web-development",
+            "source_page": 3
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Week 4 — Full-Stack Development",
+        "core_work": "Frontend-backend-database integration; search/filter/pagination; deployment; full-stack major capstone",
+        "evidence": "Full-stack GitHub repo; feature demo; live deployed link; capstone repo + report/demo",
+        "source_page": 3,
+        "tasks": [
+          {
+            "id": "week-4-task-1",
+            "title": "Frontend-backend-database integration",
+            "instructions": "Frontend-backend-database integration\nExpected evidence: Full-stack GitHub repo",
+            "expected_evidence": "Full-stack GitHub repo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:web-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-2",
+            "title": "search/filter/pagination",
+            "instructions": "search/filter/pagination\nExpected evidence: feature demo",
+            "expected_evidence": "feature demo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:web-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-3",
+            "title": "deployment",
+            "instructions": "deployment\nExpected evidence: live deployed link",
+            "expected_evidence": "live deployed link",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:web-development",
+            "source_page": 3
+          },
+          {
+            "id": "week-4-task-4",
+            "title": "full-stack major capstone",
+            "instructions": "full-stack major capstone\nExpected evidence: capstone repo + report/demo",
+            "expected_evidence": "capstone repo + report/demo",
+            "required": true,
+            "required_fields": [],
+            "evidence_required": true,
+            "allowed_evidence": [
+              "files",
+              "github",
+              "demo",
+              "drive"
+            ],
+            "source_document_key": "handbook:web-development",
+            "source_page": 3
+          }
+        ]
+      }
+    ],
+    "key": "handbook:web-development",
+    "version": "2027.01.068ec8c7",
+    "options": [
+      {
+        "issuer": "Forage",
+        "url": "https://www.theforage.com/simulations/walmart/software-engineering-fceb",
+        "source_page": 4,
+        "title": "Forage — web development credential option",
+        "description": "Forage FREE • CERTIFICATE Complete a free Software Engineering job simulation and use it as an additional industry-style credential. A software-engineering simulation complements the Web Development track with practical engineering exposure. Official link: Walmart Advanced Software Engineering Submit evidence: Certificate PDF or completion certificate screenshot + your Forage profile/completion page link."
+      },
+      {
+        "issuer": "IBM SkillsBuild",
+        "url": "https://www.skillsbuild.org/",
+        "source_page": 4,
+        "title": "IBM SkillsBuild — web development credential option",
+        "description": "IBM SkillsBuild FREE • DIGITAL CREDENTIALS Choose a free web/software-development learning path that clearly awards an IBM digital credential. Official link: IBM SkillsBuild Submit evidence: Platform-issued digital credential/certificate screenshot or PDF showing your name and credential title."
+      },
+      {
+        "issuer": "Infosys Springboard",
+        "url": "https://infyspringboard.onwingspan.com/",
+        "source_page": 4,
+        "title": "Infosys Springboard — web development credential option",
+        "description": "Infosys Springboard FREE • CERTIFICATION Choose a free HTML/CSS/JavaScript, React, Node.js, database or web-development course that clearly provides a completion certificate. Official link: Infosys Springboard (India) Submit evidence: Course completion certificate PDF/screenshot, preferably for web development, JavaScript, React, Node.js, databases or a closely related topic."
+      },
+      {
+        "issuer": "AWS Educate",
+        "url": "https://aws.amazon.com/education/awseducate/",
+        "source_page": 4,
+        "title": "AWS Educate — web development credential option",
+        "description": "AWS Educate FREE • DIGITAL BADGES Choose a free AWS Educate cloud/developer path relevant to hosting or deploying web applications; eligible learning activities can award shareable digital badges. Official link: AWS Educate Submit evidence: AWS Educate digital badge or completion evidence from a cloud/developer learning path relevant to web application deployment. Note: The free badge/learning credential is not the same as an AWS Certification exam; official AWS Certification exams are separate unless a voucher is provided."
+      },
+      {
+        "issuer": "Cisco",
+        "url": "https://skillsforall.com/",
+        "source_page": 5,
+        "title": "Cisco — web development credential option",
+        "description": "Cisco Networking Academy / Skills for All FREE LEARNING • BADGES / COURSE CREDENTIALS https://skillsetgoedu.in/   SKILL SET GO EDUTECH • Learn. Build. Prove. Page 5 Choose a free JavaScript, web, networking or developer course that clearly awards a badge or course credential. Official link: Cisco Skills for All Submit evidence: Badge/course-completion credential screenshot or PDF showing learner name and completion. Note: Credential availability varies by course. Confirm that your chosen course issues a badge/certificate before investing time."
+      }
+    ]
+  },
+  {
+    "filename": "Skill_Set_Go_Guidance_for_Step_by_Step_Completion_of_Internship.pdf",
+    "domain": null,
+    "sha256": "52a76ea9b91ee45f302a921166db6c249ff297ba084912567604b038de733c79",
+    "byte_size": 184899,
+    "weeks": [],
+    "key": "universal-guidance",
+    "version": "2027.01.52a76ea9",
+    "options": []
+  }
+]

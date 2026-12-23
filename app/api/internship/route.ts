@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
+import { createHash } from "node:crypto";
 import { internshipAction } from "@/lib/internship-server";
 import { sessionDb } from "@/lib/supabase/server";
 import { siteUrl } from "@/lib/site-config";
@@ -86,6 +87,38 @@ export async function POST(request: NextRequest) {
         p_data: data,
       });
       if (response.error) throw Error("Could not save");
+      result = response.data;
+    } else if (action === "handbook_manage") {
+      const db = await sessionDb(true);
+      if (
+        !db ||
+        !["admin", "reviewer"].includes((await accountAccess(true)).status)
+      )
+        throw Error("Staff verification required");
+      const identity = await db.auth.getUser();
+      if (
+        typeof data.path !== "string" ||
+        !data.path.startsWith(identity.data.user!.id + "/")
+      )
+        throw Error("Upload a new resource first");
+      const file = await db.storage
+        .from("learning-resources")
+        .download(data.path);
+      if (file.error) throw Error("Upload unavailable");
+      const bytes = Buffer.from(await file.data.arrayBuffer());
+      if (
+        bytes.length > 10485760 ||
+        bytes.subarray(0, 5).toString() !== "%PDF-"
+      )
+        throw Error("A PDF up to 10 MB is required");
+      const response = await db.rpc("ssg_handbook_manage", {
+        p_data: {
+          ...data,
+          sha256: createHash("sha256").update(bytes).digest("hex"),
+          byte_size: bytes.length,
+        },
+      });
+      if (response.error) throw Error("Resource could not save");
       result = response.data;
     } else if (action === "curriculum_resource") {
       const db = await sessionDb(true);

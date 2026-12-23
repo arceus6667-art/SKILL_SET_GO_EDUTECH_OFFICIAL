@@ -1,16 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import { InternshipTaskEditor } from "@/components/internship-task-editor";
+import {
+  InternshipHandbookAdmin,
+  type HandbookVersion,
+} from "@/components/internship-handbook-admin";
 
 import {
   InternshipForm,
   InternshipField,
-  InternshipUpload,
 } from "@/components/internship-portal";
 
 import {
   internshipDate,
   type InternshipSubmission,
+  type TaskRequirement,
   type InternshipCredential,
   type Meeting,
   type Opportunity,
@@ -107,6 +112,7 @@ export type InternshipAdminState = {
   }[];
 
   admin: boolean;
+  resource_versions?: HandbookVersion[];
   intake: {
     id: string;
     legal_name: string;
@@ -145,7 +151,7 @@ export type InternshipAdminState = {
 
     title: string;
 
-    task_requirements: unknown[];
+    task_requirements: TaskRequirement[];
 
     due_at: string;
 
@@ -270,7 +276,6 @@ export function InternshipAdmin({
     [tab, setTab] = useState("Overview"),
     [error, setError] = useState(""),
     [offset, setOffset] = useState(0),
-    [resourcePath, setResourcePath] = useState(""),
     [filter, setFilter] = useState({
       q: "",
 
@@ -717,49 +722,19 @@ export function InternshipAdmin({
                 required
               />
 
-              <label>
-                Task requirements (JSON array)
-                <textarea
-                  name="tasks_json"
-                  rows={12}
-                  required
-                  defaultValue={JSON.stringify(
-                    [
-                      {
-                        id: "task-1",
-
-                        title: "Practical task",
-
-                        instructions:
-                          "Add the approved domain-specific task instructions and expected deliverables.",
-
-                        required: true,
-
-                        required_fields: [
-                          "explanation",
-
-                          "methodology",
-
-                          "results",
-
-                          "files",
-                        ],
-                      },
-                    ],
-
-                    null,
-
-                    2,
-                  )}
-                />
-              </label>
-
-              <p>
-                Supported evidence: explanation, methodology, results, testing,
-                github, demo, linkedin, drive, video, files. Each task needs a
-                unique stable id, title and instructions.
-              </p>
-
+              <InternshipTaskEditor
+                initial={[
+                  {
+                    id: "task-1",
+                    title: "",
+                    instructions: "",
+                    required: true,
+                    required_fields: [],
+                    evidence_required: true,
+                    allowed_evidence: ["files", "github", "demo", "drive"],
+                  },
+                ]}
+              />
               <label className="internship-checkbox">
                 <input type="checkbox" name="published" />
                 Publish to students
@@ -800,16 +775,7 @@ export function InternshipAdmin({
                   required
                 />
 
-                <label>
-                  Task requirements (JSON array)
-                  <textarea
-                    name="tasks_json"
-                    rows={14}
-                    defaultValue={JSON.stringify(w.task_requirements, null, 2)}
-                    required
-                  />
-                </label>
-
+                <InternshipTaskEditor initial={w.task_requirements} />
                 <label className="internship-checkbox">
                   <input
                     type="checkbox"
@@ -834,56 +800,36 @@ export function InternshipAdmin({
       )}
 
       {tab === "Learning resources" && (
-        <section className="card">
-          <h2>Publish a protected learning resource</h2>
-
-          <p>
-            Upload a PDF, or provide an approved official learning URL.
-            Resources follow the selected domain and cohort permissions.
-          </p>
-
-          <InternshipUpload
-            enrollment="staff"
-            mode="resource"
-            onUploaded={setResourcePath}
-          />
-
-          <InternshipForm
-            action="curriculum_resource"
-            data={{
-              path: resourcePath || null,
-
-              state: "published",
-
-              category: "guide",
-            }}
+        <>
+          <InternshipHandbookAdmin
+            domains={state.domains}
+            versions={state.resource_versions ?? []}
             onSaved={saved}
-          >
-            {domainSelect}
-
-            {batchSelect}
-
-            <InternshipField name="title" label="Resource title" required />
-
-            <InternshipField
-              name="description"
-              label="Instructions"
-              type="textarea"
-            />
-
-            <InternshipField
-              name="url"
-              label="Official resource URL (leave blank when uploading PDF)"
-              type="url"
-            />
-
-            <p>
-              {resourcePath
-                ? "Protected PDF uploaded."
-                : "Provide a PDF or an official learning URL."}
-            </p>
-          </InternshipForm>
-        </section>
+          />
+          <section className="card">
+            <h2>Publish an official learning link</h2>
+            <InternshipForm
+              action="curriculum_resource"
+              data={{ path: null, state: "published", category: "guide" }}
+              onSaved={saved}
+            >
+              {domainSelect}
+              {batchSelect}
+              <InternshipField name="title" label="Resource title" required />
+              <InternshipField
+                name="description"
+                label="Instructions"
+                type="textarea"
+              />
+              <InternshipField
+                name="url"
+                label="Official learning URL"
+                type="url"
+                required
+              />
+            </InternshipForm>
+          </section>
+        </>
       )}
 
       {tab === "Submissions" && (
@@ -1673,4 +1619,3 @@ export function InternshipAdmin({
     </div>
   );
 }
-

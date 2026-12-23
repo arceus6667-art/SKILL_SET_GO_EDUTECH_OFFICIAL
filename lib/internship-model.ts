@@ -21,6 +21,11 @@ export type TaskRequirement = {
   instructions: string;
   required?: boolean;
   required_fields: string[];
+  source_document_key?: string;
+  source_page?: number;
+  expected_evidence?: string;
+  evidence_required?: boolean;
+  allowed_evidence?: string[];
 };
 export type TaskEvidence = Record<
   string,
@@ -168,6 +173,10 @@ export type InternshipState = {
     title: string;
     description: string;
     external_url: string | null;
+    document_key?: string;
+    document_version?: string;
+    document_kind?: string;
+    byte_size?: number;
   }[];
   notifications: {
     id: string;
@@ -246,6 +255,12 @@ export function internshipFileMime(name: string, size: number) {
       "dwg",
       "dxf",
       "f3d",
+      "f3z",
+      "fig",
+      "xlsx",
+      "docx",
+      "pptx",
+      "apk",
       "blend",
       "slx",
       "mat",
@@ -255,4 +270,38 @@ export function internshipFileMime(name: string, size: number) {
   )
     return "application/octet-stream";
   return null;
+}
+
+export function internshipTaskMissing(
+  task: TaskRequirement,
+  evidence: TaskEvidence[string] = {},
+  files: InternshipFile[] = [],
+): string[] {
+  const missing: string[] = [];
+  if (!evidence.ready) missing.push("Mark the task ready");
+  for (const key of task.required_fields) {
+    if (
+      key === "files"
+        ? !(evidence.files ?? []).some((id) => files.some((f) => f.id === id))
+        : String(evidence[key] ?? "").trim().length < 2
+    )
+      missing.push("Add " + key);
+  }
+  for (const key of ["github", "demo", "drive", "linkedin", "video"]) {
+    const value = String(evidence[key] ?? "");
+    if (
+      value &&
+      (value.length > 1000 || !/^https:\/\/[^/\s@]+(?:\/[^\s]*)?$/.test(value))
+    )
+      missing.push("Use a valid HTTPS " + key + " link");
+  }
+  const allowed = task.allowed_evidence ?? ["files", "github", "demo", "drive"];
+  const proof = allowed.some((key) =>
+    key === "files"
+      ? (evidence.files ?? []).some((id) => files.some((f) => f.id === id))
+      : /^https:\/\/[^/\s@]+(?:\/[^\s]*)?$/.test(String(evidence[key] ?? "")),
+  );
+  if (task.evidence_required && !proof)
+    missing.push("Attach an uploaded file or a valid evidence link");
+  return missing;
 }

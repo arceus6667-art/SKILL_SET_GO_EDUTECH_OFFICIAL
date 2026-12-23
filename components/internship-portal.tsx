@@ -15,11 +15,13 @@ import {
   internshipTabs,
   internshipDate,
   internshipDeclaration,
+  internshipTaskMissing,
   internshipFileMime,
   type InternshipState,
   type InternshipWeek,
   type TaskEvidence,
 } from "@/lib/internship-model";
+import { InternshipResources } from "@/components/internship-resources";
 import { InternshipRules } from "@/components/internship-rules";
 export async function internshipPost(
   action: string,
@@ -165,8 +167,16 @@ export function InternshipUpload({
     [message, setMessage] = useState("");
   async function upload(file: File) {
     const mime = internshipFileMime(file.name, file.size);
-    if (!mime) {
-      setMessage("Unsupported format or file exceeds 50 MB.");
+    if (
+      !mime ||
+      (mode === "resource" &&
+        (mime !== "application/pdf" || file.size > 10485760))
+    ) {
+      setMessage(
+        mode === "resource"
+          ? "Choose a PDF up to 10 MB."
+          : "Unsupported format or file exceeds 50 MB.",
+      );
       return;
     }
     setBusy(true);
@@ -216,7 +226,9 @@ export function InternshipUpload({
       onUploaded(ticket.id);
       setMessage(
         file.name +
-          " uploaded. Attach it to your submission; it is not approved yet.",
+          (mode === "resource"
+            ? " uploaded. Publish its document version below."
+            : " uploaded. Attach it to your submission; it is not approved yet."),
       );
     } catch (error) {
       setMessage(
@@ -229,11 +241,13 @@ export function InternshipUpload({
   return (
     <div className="internship-upload">
       <label>
-        Upload evidence (up to 50 MB)
+        {mode === "resource"
+          ? "Upload handbook PDF (up to 10 MB)"
+          : "Upload evidence (up to 50 MB)"}
         <input
           type="file"
           disabled={busy}
-          accept=".pdf,.png,.jpg,.jpeg,.webp,.zip,.txt,.md,.py,.js,.ts,.tsx,.jsx,.html,.css,.java,.c,.cpp,.h,.sql,.json,.ipynb,.csv,.r,.yaml,.yml,.xml,.ino,.scad,.pbix,.step,.stp,.stl,.dwg,.dxf,.f3d,.blend,.slx,.mat,.kicad_pcb,.sch"
+          accept=".pdf,.png,.jpg,.jpeg,.webp,.zip,.txt,.md,.py,.js,.ts,.tsx,.jsx,.html,.css,.java,.c,.cpp,.h,.sql,.json,.ipynb,.csv,.r,.yaml,.yml,.xml,.ino,.scad,.pbix,.step,.stp,.stl,.dwg,.dxf,.f3d,.f3z,.fig,.xlsx,.docx,.pptx,.apk,.blend,.slx,.mat,.kicad_pcb,.sch"
           onChange={(e) => {
             if (e.target.files?.[0]) void upload(e.target.files[0]);
           }}
@@ -254,7 +268,9 @@ function WeeklyWork({
   week,
   state,
   onSaved,
+  onMeet,
 }: {
+  onMeet: (task: string, week: number) => void;
   week: InternshipWeek;
   state: InternshipState;
   onSaved: () => void;
@@ -292,11 +308,20 @@ function WeeklyWork({
       setBusy(false);
     }
   }
+  const checklist = week.task_requirements
+    .filter((t) => t.required !== false)
+    .map((task) => ({
+      task,
+      missing: internshipTaskMissing(task, evidence[task.id], state.files),
+    }));
+  const ready = checklist.every((item) => item.missing.length === 0);
   return (
     <article className="card internship-week">
       <div className="internship-card-title">
         <h2>
-          Week {week.week}: {week.title}
+          {week.title.startsWith("Week ")
+            ? week.title
+            : `Week ${week.week}: ${week.title}`}
         </h2>
         <Status value={latest?.status ?? "not_started"} />
       </div>
@@ -312,88 +337,178 @@ function WeeklyWork({
         </p>
       ))}
       {week.task_requirements.map((task) => (
-        <fieldset key={task.id} disabled={Boolean(locked) || busy}>
-          <legend>
-            {task.title}
-            {task.required !== false ? " · Required" : ""}
-          </legend>
-          <p className="internship-preline">{task.instructions}</p>
-          {[
-            "explanation",
-            "methodology",
-            "results",
-            "testing",
-            "github",
-            "demo",
-            "linkedin",
-            "drive",
-            "video",
-          ].map((key) => (
-            <label key={key}>
-              {key.replaceAll("_", " ")}
-              {task.required_fields.includes(key) ? " *" : ""}
-              {["explanation", "methodology", "results", "testing"].includes(
-                key,
-              ) ? (
-                <textarea
-                  rows={3}
-                  maxLength={5000}
-                  value={String(evidence[task.id]?.[key] ?? "")}
-                  onChange={(e) => change(task.id, key, e.target.value)}
-                />
-              ) : (
+        <div key={task.id}>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => onMeet(task.id + " — " + task.title, week.week)}
+          >
+            Schedule a Meet for {task.title}
+          </Button>
+          <fieldset disabled={Boolean(locked) || busy}>
+            <legend>
+              {task.title}
+              {task.required !== false ? " · Required" : ""}
+            </legend>
+            <p>
+              Task {task.id} · Week {week.week}
+            </p>
+            <details open>
+              <summary>View instructions</summary>
+              <p className="internship-preline">{task.instructions}</p>
+            </details>
+            {task.source_page && (
+              <p>
+                Official handbook · page {task.source_page}{" "}
+                {state.resources
+                  .filter((r) => r.document_key === task.source_document_key)
+                  .map((r) => (
+                    <a
+                      key={r.id}
+                      href={
+                        "/student/resource/" +
+                        r.id +
+                        "?enrollment=" +
+                        state.enrollment.id +
+                        "&mode=read#page=" +
+                        task.source_page
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open relevant PDF page
+                    </a>
+                  ))}
+              </p>
+            )}
+            {[
+              "explanation",
+              "methodology",
+              "results",
+              "testing",
+              "github",
+              "demo",
+              "linkedin",
+              "drive",
+              "video",
+            ].map((key) => (
+              <label key={key}>
+                {key === "demo"
+                  ? "Demo, Figma or project URL"
+                  : key.replaceAll("_", " ")}
+                {task.required_fields.includes(key) ? " *" : ""}
+                {["explanation", "methodology", "results", "testing"].includes(
+                  key,
+                ) ? (
+                  <textarea
+                    rows={3}
+                    maxLength={5000}
+                    value={String(evidence[task.id]?.[key] ?? "")}
+                    onChange={(e) => change(task.id, key, e.target.value)}
+                  />
+                ) : (
+                  <input
+                    type="url"
+                    value={String(evidence[task.id]?.[key] ?? "")}
+                    onChange={(e) => change(task.id, key, e.target.value)}
+                    placeholder="https://"
+                  />
+                )}
+              </label>
+            ))}
+            <p>
+              Attached evidence
+              {task.required_fields.includes("files") ? " *" : ""}
+            </p>
+            {state.files.map((file) => (
+              <label className="internship-checkbox" key={file.id}>
                 <input
-                  type="url"
-                  value={String(evidence[task.id]?.[key] ?? "")}
-                  onChange={(e) => change(task.id, key, e.target.value)}
-                  placeholder="https://"
+                  type="checkbox"
+                  checked={(evidence[task.id]?.files ?? []).includes(file.id)}
+                  onChange={(e) => {
+                    const ids = evidence[task.id]?.files ?? [];
+                    change(
+                      task.id,
+                      "files",
+                      e.target.checked
+                        ? [...ids, file.id]
+                        : ids.filter((x) => x !== file.id),
+                    );
+                  }}
                 />
-              )}
-            </label>
-          ))}
-          <p>
-            Attached evidence
-            {task.required_fields.includes("files") ? " *" : ""}
-          </p>
-          {state.files.map((file) => (
-            <label className="internship-checkbox" key={file.id}>
+                {file.name}
+              </label>
+            ))}
+            <InternshipUpload
+              enrollment={state.enrollment.id}
+              onUploaded={(id) => {
+                change(task.id, "files", [
+                  ...(evidence[task.id]?.files ?? []),
+                  id,
+                ]);
+                onSaved();
+              }}
+            />
+            <label className="internship-checkbox">
               <input
                 type="checkbox"
-                checked={(evidence[task.id]?.files ?? []).includes(file.id)}
-                onChange={(e) => {
-                  const ids = evidence[task.id]?.files ?? [];
-                  change(
-                    task.id,
-                    "files",
-                    e.target.checked
-                      ? [...ids, file.id]
-                      : ids.filter((x) => x !== file.id),
-                  );
-                }}
+                checked={Boolean(evidence[task.id]?.ready)}
+                onChange={(e) => change(task.id, "ready", e.target.checked)}
               />
-              {file.name}
+              I have prepared this task’s evidence. Staff approval is separate.
             </label>
-          ))}
-          <InternshipUpload
-            enrollment={state.enrollment.id}
-            onUploaded={(id) => {
-              change(task.id, "files", [
-                ...(evidence[task.id]?.files ?? []),
-                id,
-              ]);
-              onSaved();
-            }}
-          />
-          <label className="internship-checkbox">
-            <input
-              type="checkbox"
-              checked={Boolean(evidence[task.id]?.ready)}
-              onChange={(e) => change(task.id, "ready", e.target.checked)}
-            />
-            I have prepared this task’s evidence. Staff approval is separate.
-          </label>
-        </fieldset>
+          </fieldset>
+        </div>
       ))}
+      <section aria-label="Submission checklist">
+        <h3>Before you submit</h3>
+        <ul>
+          {checklist.map(({ task, missing }) => (
+            <li key={task.id}>
+              <strong>{task.title}:</strong>{" "}
+              {missing.length
+                ? missing.join("; ")
+                : "Evidence prepared — awaiting staff review"}
+            </li>
+          ))}
+        </ul>
+        <p>
+          {accepted
+            ? "Originality declaration accepted"
+            : "Accept the originality declaration before submitting."}
+        </p>
+      </section>
+      <details>
+        <summary>Preview complete submission</summary>
+        {week.task_requirements.map((task) => (
+          <section key={task.id}>
+            <h3>{task.title}</h3>
+            {Object.entries(evidence[task.id] ?? {})
+              .filter(([key]) => key !== "files")
+              .map(([key, value]) => (
+                <p key={key}>
+                  <strong>{key}:</strong> {String(value)}
+                </p>
+              ))}
+            <ul>
+              {(evidence[task.id]?.files ?? []).map((id) => (
+                <li key={id}>
+                  {state.files.find((f) => f.id === id)?.name ??
+                    "File unavailable"}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </details>
+      {latest?.submitted_at && (
+        <p role="status">
+          Receipt {latest.id} · Version {latest.attempt} ·{" "}
+          {internshipDate(latest.submitted_at)} ·{" "}
+          {latest.status.replaceAll("_", " ")}. Submission does not mean
+          approval.
+        </p>
+      )}
       {!locked && (
         <>
           <label className="internship-checkbox">
@@ -413,7 +528,7 @@ function WeeklyWork({
               Save draft
             </Button>
             <Button
-              disabled={busy || !accepted}
+              disabled={busy || !accepted || !ready}
               onClick={() => void save(true)}
             >
               Submit week {week.week}
@@ -459,7 +574,12 @@ function CredentialCard({
     <article className="card">
       <h2>{option.title}</h2>
       <p>{option.issuer} · External provider</p>
-      <p>{option.description}</p>
+      <p>
+        {option.description.replace(
+          /https:\/\/skillsetgoedu\.in\/\s*SKILL SET GO EDUTECH\s*[\u2022]?\s*Learn\. Build\. Prove\. Page \d+/g,
+          " ",
+        )}
+      </p>
       <a href={option.url} target="_blank" rel="noopener noreferrer">
         Open official learning resource ↗
       </a>
@@ -543,7 +663,8 @@ export function InternshipPortal({ initial }: { initial: InternshipState }) {
   const [state, setState] = useState(initial),
     [tab, setTab] = useState<(typeof internshipTabs)[number]>("Overview"),
     [error, setError] = useState(""),
-    [issuing, setIssuing] = useState(false);
+    [issuing, setIssuing] = useState(false),
+    [meetingTask, setMeetingTask] = useState({ task: "", week: 1 });
   const refresh = useCallback(async () => {
     if (refreshing.current) return;
     refreshing.current = true;
@@ -756,6 +877,10 @@ export function InternshipPortal({ initial }: { initial: InternshipState }) {
                   </article>
                 ))}
               </section>
+              <InternshipResources
+                resources={state.resources}
+                enrollment={eid}
+              />
               <InternshipRules />
             </>
           )}
@@ -764,6 +889,7 @@ export function InternshipPortal({ initial }: { initial: InternshipState }) {
               !["Weekly Tasks", "Submit Work", "My Submissions"].includes(tab)
             }
           >
+            <InternshipResources resources={state.resources} enrollment={eid} />
             {state.weeks.length ? (
               state.weeks
                 .sort((a, b) => a.week - b.week)
@@ -771,6 +897,10 @@ export function InternshipPortal({ initial }: { initial: InternshipState }) {
                   <WeeklyWork
                     key={w.id}
                     week={w}
+                    onMeet={(task, week) => {
+                      setMeetingTask({ task, week });
+                      setTab("Schedule a Meet");
+                    }}
                     state={state}
                     onSaved={saved}
                   />
@@ -808,23 +938,7 @@ export function InternshipPortal({ initial }: { initial: InternshipState }) {
             )}
           </section>
           {tab === "Learning Resources" && (
-            <div className="internship-grid">
-              {state.resources.length ? (
-                state.resources.map((r) => (
-                  <article className="card" key={r.id}>
-                    <h2>{r.title}</h2>
-                    <p>{r.description}</p>
-                    <a href={"/student/resource/" + r.id}>
-                      Open protected resource
-                    </a>
-                  </article>
-                ))
-              ) : (
-                <p className="card">
-                  No resources have been published for your domain yet.
-                </p>
-              )}
-            </div>
+            <InternshipResources resources={state.resources} enrollment={eid} />
           )}
           <section hidden={tab !== "Schedule a Meet"}>
             <p>
@@ -832,6 +946,7 @@ export function InternshipPortal({ initial }: { initial: InternshipState }) {
               the meeting is confirmed only when staff provides the details.
             </p>
             <InternshipForm
+              key={meetingTask.task + meetingTask.week}
               action="meeting"
               data={{ enrollment: eid, key: crypto.randomUUID() }}
               label="Request mentorship"
@@ -840,13 +955,18 @@ export function InternshipPortal({ initial }: { initial: InternshipState }) {
               <div className="internship-grid">
                 <label>
                   Week
-                  <select name="week">
+                  <select name="week" defaultValue={meetingTask.week}>
                     {[1, 2, 3, 4].map((w) => (
                       <option key={w}>{w}</option>
                     ))}
                   </select>
                 </label>
-                <InternshipField name="task" label="Task or topic" required />
+                <InternshipField
+                  name="task"
+                  label="Task or topic"
+                  value={meetingTask.task}
+                  required
+                />
                 <InternshipField name="subject" label="Subject" required />
                 <InternshipField
                   name="preferred_at_ist"
@@ -1167,4 +1287,3 @@ export function InternshipPortal({ initial }: { initial: InternshipState }) {
     </div>
   );
 }
-

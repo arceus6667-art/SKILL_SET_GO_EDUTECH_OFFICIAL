@@ -1,11 +1,12 @@
 import { createRoot } from "react-dom/client";
 import Link from "next/link";
 import { ThemeProvider } from "next-themes";
+import { InternshipPdfReader } from "../../components/internship-pdf-reader";
 import { InternshipPortal } from "../../components/internship-portal";
 import { InternshipAdmin } from "../../components/internship-admin";
 declare global {
   interface Window {
-    INTERNSHIP_FIXTURE: { staff: boolean; state: unknown };
+    INTERNSHIP_FIXTURE: { reader?: {title:string;url:string}; staff: boolean; state: unknown };
   }
 }
 const fixture = window.INTERNSHIP_FIXTURE;
@@ -24,7 +25,7 @@ createRoot(document.getElementById("root")!).render(
       <Link href="/fixture/student">Student</Link> ·{" "}
       <Link href="/fixture/admin">Admin</Link>
     </p>
-    {fixture.staff ? (
+    {fixture.reader ? <InternshipPdfReader {...fixture.reader} /> : fixture.staff ? (
       <InternshipAdmin
         initial={
           fixture.state as Parameters<typeof InternshipAdmin>[0]["initial"]
