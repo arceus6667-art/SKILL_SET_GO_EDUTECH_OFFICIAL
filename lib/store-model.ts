@@ -16,8 +16,8 @@ export const storeOffers = [
   {
     id: "internship",
     title: "Internship Enrollment",
-    price: 400,
-    description: "Regular price ₹500 · Course student price ₹400 · Save ₹100.",
+    price: 1000,
+    description: "₹1,000 enrollment · Four weeks · All internship domains.",
   },
 ] as const;
 export type StoreOffer = (typeof storeOffers)[number]["id"];

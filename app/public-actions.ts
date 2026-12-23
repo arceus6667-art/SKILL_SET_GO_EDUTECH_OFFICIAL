@@ -86,7 +86,7 @@ export async function submitApplication(
     );
     return {
       message:
-        "Your application is saved. Proceed to the secure ₹500 enrollment payment below.",
+        "Your application is saved. Proceed to the secure ₹1,000 enrollment payment below.",
       ok: true,
       reference: result.reference,
     };

@@ -49,10 +49,35 @@ export async function POST(request: NextRequest) {
     return reply({ error: "Authentication is temporarily unavailable." }, 503);
   const jar = await cookies();
 
+  if (
+    ["invite", "recovery"].includes(input.type) &&
+    typeof input.access_token === "string" &&
+    input.access_token.length <= 8192 &&
+    typeof input.refresh_token === "string" &&
+    input.refresh_token.length <= 2048
+  ) {
+    const result = await db.auth.setSession({
+      access_token: input.access_token,
+      refresh_token: input.refresh_token,
+    });
+    const verified = await db.auth.getUser();
+    if (
+      result.error ||
+      verified.error ||
+      !verified.data.user?.email_confirmed_at
+    )
+      return reply(
+        { error: "This activation or recovery link is invalid or expired." },
+        400,
+      );
+    jar.set(recoveryCookie, verified.data.user.id, authCookie);
+    return reply({ destination: "/auth/recovery?reset=1" });
+  }
+
   if (typeof input.token === "string" && /^[\w-]{20,256}$/.test(input.token)) {
     const type =
-      input.type === "recovery"
-        ? "recovery"
+      input.type === "recovery" || input.type === "invite"
+        ? input.type
         : input.type === "email" || input.type === "magiclink"
           ? "email"
           : null;
@@ -61,7 +86,7 @@ export async function POST(request: NextRequest) {
     const result = await db.auth.verifyOtp({ token_hash: input.token, type });
     if (result.error || !result.data.user?.email_confirmed_at)
       return reply({ error: "This sign-in link is invalid or expired." }, 400);
-    if (type === "recovery") {
+    if (type === "recovery" || type === "invite") {
       jar.set(recoveryCookie, result.data.user.id, authCookie);
       return reply({ destination: "/auth/recovery?reset=1" });
     }

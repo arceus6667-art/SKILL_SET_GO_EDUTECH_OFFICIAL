@@ -1,6 +1,7 @@
 const config = {
   serverExternalPackages: ["pdfkit", "fontkit"],
   outputFileTracingIncludes: {
+    "/api/internship/completion": ["./assets/certificate/**/*"],
     "/courses/power-bi-applied-analytics/certificate": [
       "./assets/certificate/**/*",
     ],

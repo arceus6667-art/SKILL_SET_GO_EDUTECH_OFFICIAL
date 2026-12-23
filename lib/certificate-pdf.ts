@@ -41,7 +41,7 @@ export function credentialVerificationUrl(
   url.searchParams.set("token", record.verification_token);
   return url.href;
 }
-function drawName(doc: PDFKit.PDFDocument, name: string) {
+export function drawName(doc: PDFKit.PDFDocument, name: string) {
   const originalName = name;
   const firstLetter = [...name].find((c) => /\p{L}/u.test(c));
   if (firstLetter && /[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(firstLetter))

@@ -12,6 +12,7 @@ export type NavigationState = {
     | "registration"
     | "student";
   key: string;
+  internship?: boolean;
 };
 export function workspaceNavigation({
   id,
@@ -44,7 +45,7 @@ export function workspaceNavigation({
           : "reviewer",
       key: id,
     };
-  if (course) return { kind: registered ? "course" : "registration", key: id };
+  if (course) return { kind: registered ? "course" : "registration", key: id, ...(internship?{internship:true}:{}) };
   if (active && roles.includes("student") && internship)
     return { kind: "student", key: id };
   return { kind: "account", key: id };
@@ -78,6 +79,7 @@ export function workspaceRedirect(state: NavigationState, path: string) {
     return null;
   const policy = ["/privacy-policy", "/refund-policy", "/terms-and-conditions"].includes(path);
   if (state.kind === "course" || state.kind === "registration") {
+    if(state.internship && (path==='/student'||path.startsWith('/student/'))) return null;
     const resource = path === "/courses/dataset" || path.startsWith("/courses/evidence/") ||
       path.startsWith("/courses/exam-file/") ||
       path.startsWith("/courses/store-letter/") ||

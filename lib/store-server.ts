@@ -75,7 +75,11 @@ export async function prepareStoreCheckout(
   mode?: string;
 }> {
   const mode = cashfreeConfig().mode;
-  const result = await storeAction("prepare", { ...input, environment: mode });
+  const result = await storeAction("prepare", {
+    ...input,
+    environment: mode,
+    pricing_version: "2027-1000",
+  });
   if (result.paid) return { paid: true };
   const p = result.purchase as StorePurchase,
     id = String(result.order_id);

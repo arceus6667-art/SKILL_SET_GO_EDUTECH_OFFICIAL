@@ -105,7 +105,7 @@ export function SessionHeader({ children }: { children: React.ReactNode }) {
   const session = useNavigationSession();
   const path = usePathname();
   if (session.kind === "loading" || session.kind === "course" ||
-      session.kind === "registration" || courseWorkspacePath(path)) return null;
+      session.kind === "registration" || path==='/student' || path.startsWith('/student/') || courseWorkspacePath(path)) return null;
   return children;
 }
 

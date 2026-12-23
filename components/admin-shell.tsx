@@ -38,6 +38,7 @@ export function AdminShell({
         </Link>
         <nav aria-label="Admin sections">
           {links}
+          <Link href="/admin/internships">Internship operations</Link>
           <Link
             href="/admin/courses"
             aria-current={view === "courses" ? "page" : undefined}
@@ -66,6 +67,7 @@ export function AdminShell({
           <summary>Administration sections</summary>
           <nav aria-label="Mobile admin sections">
             {links}
+            <Link href="/admin/internships">Internship operations</Link>
             <Link
               href="/admin/courses"
               aria-current={view === "courses" ? "page" : undefined}
