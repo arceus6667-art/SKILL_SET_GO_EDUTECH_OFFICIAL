@@ -6,6 +6,7 @@ import {
 } from "@/components/session-navigation";
 import { navigationSession } from "@/lib/navigation-server";
 import type { Metadata } from "next";
+import Script from "next/script";
 import { ThemeProvider } from "next-themes";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import { description, name } from "@/lib/content";
@@ -71,6 +72,11 @@ export default async function RootLayout({
             </PublicNavigationOnly>
           </SessionNavigationProvider>
         </ThemeProvider>
+        <Script
+          id="skill-set-go-chatbot"
+          src="https://www.noupe.com/embed/01a2a4da9088700087715f1e766438abebab.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
