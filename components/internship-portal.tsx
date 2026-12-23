@@ -705,8 +705,8 @@ export function InternshipPortal({ initial }: { initial: InternshipState }) {
                 )}
                 <p>
                   Current internship week:{" "}
-                  {currentWeek === 0 ? "Not started" : currentWeek} � Tasks
-                  marked ready: {readyTasks}/{totalTasks} � Tasks to prepare:{" "}
+                  {currentWeek === 0 ? "Not started" : currentWeek} | Tasks
+                  marked ready: {readyTasks}/{totalTasks} | Tasks to prepare:{" "}
                   {Math.max(0, totalTasks - readyTasks)}
                 </p>
                 <p>
@@ -1167,3 +1167,4 @@ export function InternshipPortal({ initial }: { initial: InternshipState }) {
     </div>
   );
 }
+

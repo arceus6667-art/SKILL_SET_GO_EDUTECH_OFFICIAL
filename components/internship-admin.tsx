@@ -898,7 +898,7 @@ export function InternshipAdmin({
                 <p>
                   {s.student_id} · Version {s.attempt} ·{" "}
                   {s.status.replaceAll("_", " ")} ·{" "}
-                  {s.latest ? "Current" : "Historical version"} �{" "}
+                  {s.latest ? "Current" : "Historical version"} |{" "}
                   {s.late ? "Late submission" : "Within deadline"} ·{" "}
                   {internshipDate(s.submitted_at)}
                 </p>
@@ -1673,3 +1673,4 @@ export function InternshipAdmin({
     </div>
   );
 }
+
