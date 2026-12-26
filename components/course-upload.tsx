@@ -97,10 +97,15 @@ export function EvidenceUpload({
       });
       setPercent(100);
       setMessage("Upload complete. Verifying and saving your submission…");
-      await json({ action: "finish", ticket: prepared.ticket });
+      const finished = await json({
+        action: "finish",
+        ticket: prepared.ticket,
+      });
       setOk(true);
       setMessage(
-        "Pending review. Your submission has been saved; credit is awarded only after staff approval.",
+        finished.status === "approved"
+          ? "Submitted and approved automatically under course policy. No manual academic or issuer verification was performed."
+          : "Submitted. Manual review is enabled for this course.",
       );
       form.reset();
       router.refresh();
@@ -134,7 +139,7 @@ export function EvidenceUpload({
         {external
           ? "PDF, PNG or JPEG up to 10 MB"
           : "A separate .pbix file up to 50 MB"}
-        . Private storage; no approval is granted by uploading.
+        . Private storage. Acceptance follows the course approval setting.
       </small>
       {external && (
         <>

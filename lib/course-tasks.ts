@@ -104,6 +104,7 @@ export type CourseReview = {
   feedback: string;
   admin_note: string;
   checklist: Record<string, boolean>;
-  reviewer_id: string;
+  reviewer_id: string | null;
+  approval_method?: "manual" | "automatic" | "bulk_policy";
   decided_at: string;
 };

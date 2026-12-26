@@ -17,6 +17,7 @@ import { AdminCourseStudents } from "@/components/admin-course-students";
 import { CourseConfigForm } from "@/components/course-forms";
 import {
   EvidenceReview,
+  CourseApprovalControls,
   ApproveClassroomDataset,
 } from "@/components/course-review";
 import { Card } from "@/components/ui/card";
@@ -79,7 +80,7 @@ export default async function CourseManagement({
   let queueQuery = db
     .from("course_evidence")
     .select(
-      "id,enrollment_id,slot,status,feedback,current_version_id,submitted_at",
+      "id,enrollment_id,slot,status,approval_method,feedback,current_version_id,submitted_at",
       { count: "exact" },
     )
     .in("enrollment_id", learners.data?.map((e) => e.id) ?? []);
@@ -130,9 +131,10 @@ export default async function CourseManagement({
       <p className="eyebrow">Course operations</p>
       <h1>Power BI course management</h1>
       <p>
-        Review the current version against the official learner name and task
-        requirements. Decisions, reviewer identity and time are recorded.
-        Administrative notes stay visible to staff only.
+        Submissions follow the selected approval policy. Automatic acceptance is
+        recorded separately from manual academic and issuer verification.
+        Decisions and times are recorded. Administrative notes stay visible to
+        staff only.
       </p>
       {access === "admin" && <AdminCourseStudents query={query} />}
       {!course ||
@@ -144,6 +146,11 @@ export default async function CourseManagement({
         <p role="alert">Course data could not be loaded. Please retry.</p>
       ) : (
         <>
+          {access === "admin" && (
+            <CourseApprovalControls
+              mode={course.config.approval_mode ?? "manual"}
+            />
+          )}
           {access === "admin" && (
             <details className="course-panel">
               <summary>Edit external course configuration</summary>
@@ -258,7 +265,10 @@ export default async function CourseManagement({
                     {current.file_name}
                   </p>
                   <span className="course-status" data-status={row.status}>
-                    {reviewLabel[row.status]}
+                    {row.status === "approved" &&
+                    row.approval_method !== "manual"
+                      ? "Approved by policy"
+                      : reviewLabel[row.status]}
                   </span>
                   <Link
                     className="course-file-link"
@@ -356,7 +366,12 @@ export default async function CourseManagement({
                             >
                               <strong>{reviewLabel[review.decision]}</strong>
                               <p>
-                                Reviewer {review.reviewer_id} ·{" "}
+                                {review.approval_method &&
+                                review.approval_method !== "manual"
+                                  ? "Policy acceptance: " +
+                                    review.approval_method
+                                  : "Reviewer " + review.reviewer_id}{" "}
+                                ·{" "}
                                 {new Date(review.decided_at).toLocaleString(
                                   "en-IN",
                                 )}

@@ -13,6 +13,8 @@ export type SavedAnswer = {
 export type ExamAttempt = {
   id: string;
   attempt_no: number;
+  mcq_marks?: number | null;
+  dashboard_status?: "submitted" | "not_submitted";
   started_at: string;
   deadline: string;
   status: "in_progress" | "under_review" | "finalized";
@@ -68,9 +70,10 @@ export function indiaTime(value: string) {
   );
 }
 export function examWindowOpen(schedules: ExamSchedule[], now: number) {
-  return schedules.some((s) =>
-    Date.parse(s.opens_at) <= now &&
-    (s.last_start_at === "infinity" || Date.parse(s.last_start_at) >= now),
+  return schedules.some(
+    (s) =>
+      Date.parse(s.opens_at) <= now &&
+      (s.last_start_at === "infinity" || Date.parse(s.last_start_at) >= now),
   );
 }
 export function indiaInput(value: string) {

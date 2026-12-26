@@ -27,11 +27,20 @@ export function CourseSubmission({
   return (
     <div className="course-submission">
       <span className="course-status" data-status={evidence?.status}>
-        {reviewLabel[evidence?.status ?? "not_started"]}
+        {evidence?.status === "approved" &&
+        evidence.approval_method &&
+        evidence.approval_method !== "manual"
+          ? "Submitted · Approved automatically"
+          : reviewLabel[evidence?.status ?? "not_started"]}
       </span>
       {evidence?.feedback && (
         <p>
-          <strong>Staff feedback:</strong> {evidence.feedback}
+          <strong>
+            {evidence.approval_method && evidence.approval_method !== "manual"
+              ? "Acceptance policy:"
+              : "Staff feedback:"}
+          </strong>{" "}
+          {evidence.feedback}
         </p>
       )}
       {evidence?.current_version_id &&

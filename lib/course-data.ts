@@ -26,7 +26,9 @@ export const getPowerBi = cache(async function getPowerBi() {
     .maybeSingle();
   return config ? { ...course, config: config as CourseConfig } : null;
 });
-export const courseSession = cache(async function courseSession(mutable = false) {
+export const courseSession = cache(async function courseSession(
+  mutable = false,
+) {
   const db = await sessionDb(mutable);
   const user = db ? (await db.auth.getUser()).data.user : null;
   return { db, user };
@@ -44,13 +46,21 @@ export const getCourseState = cache(async function getCourseState() {
       message: enrolled.error?.message ?? "Course access is unavailable.",
     };
   const enrollment = enrolled.data as CourseEnrollment;
-  if (!enrollment.registration_completed_at)
-    return { kind: "registration" as const };
+  const registration = await db.rpc("ssg_course_registration", {
+    p_action: "state",
+    p_data: {},
+  });
+  if (registration.error)
+    return {
+      kind: "unavailable" as const,
+      message: "Your profile could not be checked. Please retry.",
+    };
+  if (!registration.data?.completed) return { kind: "registration" as const };
   const [evidence, exam, certificate, versions, dataset] = await Promise.all([
     db
       .from("course_evidence")
       .select(
-        "id,slot,status,feedback,object_path,submitted_at,current_version_id",
+        "id,slot,status,approval_method,feedback,object_path,submitted_at,current_version_id",
       )
       .eq("enrollment_id", enrollment.id),
     db

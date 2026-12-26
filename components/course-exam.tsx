@@ -81,7 +81,9 @@ export function CourseExam({
   useEffect(() => {
     // The Tasks panel may first open well after the portal was loaded.
     // Reconcile the attempt and server clock immediately without blocking tabs.
-    void Promise.resolve().then(refresh).catch(() => setSaveState("Reconnecting to assessment…"));
+    void Promise.resolve()
+      .then(refresh)
+      .catch(() => setSaveState("Reconnecting to assessment…"));
   }, [refresh]);
   const flush = useCallback(async () => {
     if (flushing.current) return flushing.current;
@@ -274,15 +276,17 @@ export function CourseExam({
   );
   for (const draft of Object.values(drafts))
     if (draft.action === "answer") answerMap[draft.position] = draft.answer;
-  const open = examWindowOpen(state.schedules,
-    clock.server + Math.max(0, tick - clock.received));
+  const open = examWindowOpen(
+    state.schedules,
+    clock.server + Math.max(0, tick - clock.received),
+  );
   const bankReady = state.readiness?.question_bank_ready ?? true;
   if (!attempt || attempt.status !== "in_progress")
     return (
       <Card className="course-panel">
         <h2>
           {attempt?.status === "under_review"
-            ? "Assessment under review"
+            ? "Assessment submitted"
             : attempt?.status === "finalized"
               ? "Your assessment result"
               : "Final Examination"}
@@ -299,9 +303,27 @@ export function CourseExam({
               ? "Time expired; saved work submitted"
               : "Submitted work is locked"}
             {attempt.operation_incomplete
-              ? " · Dashboard operation incomplete or awaiting verification"
-              : attempt.operation_uploaded ? " · Dashboard upload recorded" : " · Dashboard reviewed outside portal"}
+              ? " · Dashboard operation incomplete"
+              : attempt.operation_uploaded
+                ? " · Dashboard upload recorded"
+                : " · Dashboard reviewed outside portal"}
           </p>
+        )}
+        {attempt?.status === "under_review" && (
+          <section aria-label="Automatic exam summary">
+            <h3>MCQ score: {attempt.mcq_marks ?? "Unavailable"}/60</h3>
+            <p>
+              Dashboard:{" "}
+              {attempt.dashboard_status === "submitted"
+                ? "Submitted"
+                : "Not submitted"}
+              .
+            </p>
+            <p>
+              The practical score has not been assessed. No overall /100 score
+              or pass result is claimed without that assessment.
+            </p>
+          </section>
         )}
         {state.result && (
           <>
@@ -322,7 +344,10 @@ export function CourseExam({
             <p>{state.result.feedback}</p>
             <p>Published {indiaTime(state.result.graded_at)}</p>
             {state.result.passed && state.ready && (
-              <Link className="course-file-link" href="/courses/power-bi-applied-analytics/certificate">
+              <Link
+                className="course-file-link"
+                href="/courses/power-bi-applied-analytics/certificate"
+              >
                 Download your Certificate of Completion
               </Link>
             )}
@@ -338,8 +363,13 @@ export function CourseExam({
             "practical_3",
           ].map((slot) => (
             <li key={slot}>
-              {(state.readiness ? state.readiness.approved_slots.includes(slot)
-                : approvals.some((e) => e.slot === slot && e.status === "approved"))
+              {(
+                state.readiness
+                  ? state.readiness.approved_slots.includes(slot)
+                  : approvals.some(
+                      (e) => e.slot === slot && e.status === "approved",
+                    )
+              )
                 ? "✓ Approved"
                 : "○ Approval required"}
               : {slot.replaceAll("_", " ")}
@@ -350,7 +380,9 @@ export function CourseExam({
               ? "✓ Approved classroom dataset available"
               : "○ Staff must publish the classroom workbook before the exam can start"}
           </li>
-          {!bankReady && <li>○ Staff must publish all 30 assessment questions</li>}
+          {!bankReady && (
+            <li>○ Staff must publish all 30 assessment questions</li>
+          )}
         </ul>
         <h3>Assessment schedule (Asia/Kolkata)</h3>
         {state.schedules.length ? (
@@ -383,9 +415,17 @@ export function CourseExam({
                 : "Start Exam"}
           </Button>
         )}
-        <Button variant="outline" disabled={busy} onClick={() => {
-          void refresh().then(() => setNotice("Exam availability updated.")).catch(() => setNotice("Could not refresh. Please try again."));
-        }}>Refresh exam availability</Button>
+        <Button
+          variant="outline"
+          disabled={busy}
+          onClick={() => {
+            void refresh()
+              .then(() => setNotice("Exam availability updated."))
+              .catch(() => setNotice("Could not refresh. Please try again."));
+          }}
+        >
+          Refresh exam availability
+        </Button>
         {attempt && !state.retake_authorized && (
           <p>
             Reopening for grading or a new attempt requires a recorded staff

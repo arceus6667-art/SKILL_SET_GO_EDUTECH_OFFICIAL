@@ -2,6 +2,7 @@
 import { useActionState } from "react";
 import {
   courseStaffAction,
+  courseApprovalPolicyAction,
   type CourseActionState,
 } from "@/app/courses/actions";
 import { Button } from "@/components/ui/button";
@@ -88,5 +89,57 @@ export function ApproveClassroomDataset() {
       </Button>
       <p role={state.ok ? "status" : "alert"}>{state.message}</p>
     </form>
+  );
+}
+
+export function CourseApprovalControls({
+  mode,
+}: {
+  mode: "automatic" | "manual";
+}) {
+  const [setting, save, saving] = useActionState(
+    courseApprovalPolicyAction.bind(null, "set_mode"),
+    initial,
+  );
+  const [bulk, approve, approving] = useActionState(
+    courseApprovalPolicyAction.bind(null, "approve_all"),
+    initial,
+  );
+  return (
+    <section className="course-panel">
+      <h2>Submission approvals</h2>
+      <p>
+        Current mode:{" "}
+        <strong>{mode === "automatic" ? "Automatic" : "Manual"}</strong>.
+        Automatic mode accepts successfully uploaded certificates and coursework
+        under course policy; it does not claim manual verification or change
+        exam marks.
+      </p>
+      <form action={save} className="gateway-form">
+        <label>
+          Approval mode
+          <select name="mode" defaultValue={mode}>
+            <option value="automatic">
+              Automatic — accept new submissions immediately
+            </option>
+            <option value="manual">Manual — staff review required</option>
+          </select>
+        </label>
+        <Button disabled={saving}>
+          {saving ? "Saving…" : "Save approval mode"}
+        </Button>
+        <p role={setting.ok ? "status" : "alert"}>{setting.message}</p>
+      </form>
+      <form action={approve}>
+        <Button variant="outline" disabled={approving}>
+          {approving ? "Approving…" : "Approve All current course submissions"}
+        </Button>
+        <p>
+          Applies to the latest submitted certificate and assignment versions
+          across this course. History and exam grades remain intact.
+        </p>
+        <p role={bulk.ok ? "status" : "alert"}>{bulk.message}</p>
+      </form>
+    </section>
   );
 }

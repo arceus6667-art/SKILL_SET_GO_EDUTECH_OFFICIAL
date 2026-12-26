@@ -158,5 +158,10 @@ export async function POST(request: NextRequest) {
     );
   revalidatePath(coursePortal);
   revalidatePath("/admin/courses");
-  return reply({ ok: true, version: result.data.version });
+  return reply({
+    ok: true,
+    version: result.data.version,
+    status: result.data.status,
+    approval_method: result.data.approval_method,
+  });
 }

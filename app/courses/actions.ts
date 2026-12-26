@@ -94,3 +94,25 @@ export async function courseStaffAction(
     revalidatePath(path);
   return { message: "Changes saved.", ok: true };
 }
+
+export async function courseApprovalPolicyAction(
+  mode: "set_mode" | "approve_all",
+  _previous: CourseActionState,
+  form: FormData,
+): Promise<CourseActionState> {
+  if ((await accountAccess(true)).status !== "admin")
+    return { message: "Verified administrator MFA is required." };
+  const { db } = await courseSession(true);
+  if (!db) return { message: "Database unavailable. Retry." };
+  const result = await db.rpc("ssg_course_approval_admin", {
+    p_data: { action: mode, mode: form.get("mode") },
+  });
+  if (result.error)
+    return { message: "Approval settings were not saved. Refresh and retry." };
+  revalidatePath("/admin/courses");
+  revalidatePath(coursePortal);
+  return {
+    ok: true,
+    message: `${result.data.mode === "automatic" ? "Automatic" : "Manual"} mode. ${result.data.accepted} current submissions accepted. Existing exam marks were preserved.`,
+  };
+}

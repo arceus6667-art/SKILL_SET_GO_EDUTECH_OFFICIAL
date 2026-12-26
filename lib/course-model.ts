@@ -7,7 +7,16 @@ export function courseReturn(value: unknown): string | null {
 export function certificateName(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const name = value.normalize("NFC").trim();
-  return [...name].length >= 2 &&
+  return ![
+    "pending",
+    "name pending",
+    "unknown",
+    "not provided",
+    "n/a",
+    "under review",
+    "student",
+  ].includes(name.toLowerCase()) &&
+    [...name].length >= 2 &&
     [...name].length <= 160 &&
     !/\p{Cc}/u.test(name)
     ? name
@@ -15,6 +24,7 @@ export function certificateName(value: unknown): string | null {
 }
 export type CourseConfig = {
   course_id: string;
+  approval_mode?: "automatic" | "manual";
   issuer: string;
   estimated_minutes: number;
   external_courses: {
@@ -35,6 +45,7 @@ export type CourseEnrollment = {
   registration_completed_at?: string | null;
 };
 export type Evidence = {
+  approval_method?: "manual" | "automatic" | "bulk_policy";
   current_version_id?: string;
   id: string;
   slot: string;
@@ -66,7 +77,7 @@ export const reviewLabel: Record<string, string> = {
   not_started: "Not submitted",
   not_available: "Not yet available",
   in_progress: "In progress",
-  under_review: "Under review",
+  under_review: "Assessment submitted",
   passed: "Passed",
   failed: "Not passed",
 };

@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { courseSession } from "@/lib/course-data";
-import { registrationDetails, registrationErrors } from "@/lib/course-registration";
+import {
+  registrationDetails,
+  registrationErrors,
+} from "@/lib/course-registration";
 import { siteUrl } from "@/lib/site-config";
 export async function POST(request: NextRequest) {
   const reply = (body: object, status = 200) =>
@@ -25,13 +28,16 @@ export async function POST(request: NextRequest) {
   if (
     !details ||
     input.accepted !== true ||
+    input.name_confirmed !== true ||
     !Array.isArray(input.policy_ids) ||
     input.policy_ids.length !== 3
   )
     return reply(
       {
-        error:
-          !details ? Object.values(registrationErrors(input ?? {})).join(" ") || "Complete the required registration details." : "Accept the listed policy versions before continuing.",
+        error: !details
+          ? Object.values(registrationErrors(input ?? {})).join(" ") ||
+            "Complete the required registration details."
+          : "Confirm your official certificate name and accept the listed policy versions before continuing.",
       },
       400,
     );
@@ -43,7 +49,12 @@ export async function POST(request: NextRequest) {
     );
   const saved = await db.rpc("ssg_course_registration", {
     p_action: "complete",
-    p_data: { ...details, accepted: true, policy_ids: input.policy_ids },
+    p_data: {
+      ...details,
+      name_confirmed: true,
+      accepted: true,
+      policy_ids: input.policy_ids,
+    },
   });
   if (saved.error) {
     const state = await db.rpc("ssg_course_registration", {

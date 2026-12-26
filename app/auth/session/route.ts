@@ -142,10 +142,15 @@ export async function POST(request: NextRequest) {
       );
     jar.delete(courseReturnCookie);
     jar.delete(flowCookie);
+    const registration = await db.rpc("ssg_course_registration", {
+      p_action: "state",
+      p_data: {},
+    });
     return reply({
-      destination: enrolled.data?.registration_completed_at
-        ? returnTo + "?tab=home"
-        : courseRegistration,
+      destination:
+        !registration.error && registration.data?.completed
+          ? returnTo + "?tab=home"
+          : courseRegistration,
     });
   }
   jar.delete(courseReturnCookie);

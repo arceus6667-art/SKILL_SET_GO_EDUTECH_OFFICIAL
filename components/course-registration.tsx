@@ -27,13 +27,17 @@ export function CourseRegistrationForm({
   });
   const [policies, setPolicies] = useState(initial.policies),
     [accepted, setAccepted] = useState(false),
+    [nameConfirmed, setNameConfirmed] = useState(false),
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState("");
   const lock = useRef(false);
-  const [touched,setTouched]=useState<Record<string,boolean>>({});
-  const errors=registrationErrors(details);
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const errors = registrationErrors(details);
   const valid =
-    Boolean(registrationDetails(details)) && accepted && policies.length === 3;
+    Boolean(registrationDetails(details)) &&
+    accepted &&
+    nameConfirmed &&
+    policies.length === 3;
   const labels: [keyof RegistrationDetails, string, string, number][] = [
     ["name", "Official certificate name", "text", 160],
     ["phone", "Phone number", "tel", 10],
@@ -56,6 +60,7 @@ export function CourseRegistrationForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...details,
+          name_confirmed: nameConfirmed,
           accepted,
           policy_ids: policies.map((p) => p.id),
         }),
@@ -84,11 +89,23 @@ export function CourseRegistrationForm({
   return (
     <Card className="course-panel registration-card">
       <p className="eyebrow">Enrollment approved</p>
-      <p>Your course place is active. Complete or correct the required details below to open your portal.</p>
-      {Object.keys(errors).length>0 && <div className="registration-issues" role="status">
-        <strong>Details to complete or correct</strong>
-        <ul>{Object.entries(errors).map(([key,error])=><li key={key}><a href={`#registration-${key}`}>{error}</a></li>)}</ul>
-      </div>}
+      <p>
+        <strong>Edit your profile to proceed.</strong> Your course place is
+        active. Confirm your official name and correct the required details
+        below to open your portal.
+      </p>
+      {Object.keys(errors).length > 0 && (
+        <div className="registration-issues" role="status">
+          <strong>Details to complete or correct</strong>
+          <ul>
+            {Object.entries(errors).map(([key, error]) => (
+              <li key={key}>
+                <a href={`#registration-${key}`}>{error}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <form onSubmit={submit} className="registration-form">
         <div className="registration-fields">
           <label>
@@ -111,16 +128,29 @@ export function CourseRegistrationForm({
                 name={key}
                 type={type}
                 value={details[key]}
-                onChange={(e) =>
-                  setDetails((d) => ({ ...d, [key]: e.target.value }))
-                }
+                onChange={(e) => {
+                  setDetails((d) => ({ ...d, [key]: e.target.value }));
+                  if (key === "name") setNameConfirmed(false);
+                }}
                 required={key !== "linkedin"}
                 readOnly={key === "name" && initial.issued_name_locked}
-                onBlur={()=>setTouched(old=>({...old,[key]:true}))}
+                onBlur={() => setTouched((old) => ({ ...old, [key]: true }))}
                 aria-invalid={touched[key] && Boolean(errors[key])}
-                aria-describedby={touched[key] && errors[key] ? `registration-error-${key}` : undefined}
+                aria-describedby={
+                  touched[key] && errors[key]
+                    ? `registration-error-${key}`
+                    : undefined
+                }
                 maxLength={max}
-                minLength={key === "phone" ? 10 : key === "academic_year" ? 1 : key === "linkedin" ? undefined : 2}
+                minLength={
+                  key === "phone"
+                    ? 10
+                    : key === "academic_year"
+                      ? 1
+                      : key === "linkedin"
+                        ? undefined
+                        : 2
+                }
                 pattern={key === "phone" ? "[0-9]{10}" : undefined}
                 inputMode={key === "phone" ? "numeric" : undefined}
                 autoComplete={
@@ -143,10 +173,21 @@ export function CourseRegistrationForm({
                 }
                 dir={key === "name" ? "auto" : undefined}
               />
-              {touched[key] && errors[key] && <small id={`registration-error-${key}`} role="alert">{errors[key]}</small>}
-              {key === "name" && initial.issued_name_locked && <small>Your issued certificate name is locked. Contact staff for a name correction.</small>}
+              {touched[key] && errors[key] && (
+                <small id={`registration-error-${key}`} role="alert">
+                  {errors[key]}
+                </small>
+              )}
+              {key === "name" && initial.issued_name_locked && (
+                <small>
+                  Your issued certificate name is locked. Contact staff for a
+                  name correction.
+                </small>
+              )}
               {key === "phone" && (
-                <small>Enter your 10-digit phone number. No country code needed.</small>
+                <small>
+                  Enter your 10-digit phone number. No country code needed.
+                </small>
               )}
             </label>
           ))}
@@ -158,6 +199,17 @@ export function CourseRegistrationForm({
           </strong>
           <small>Power BI Applied Analytics · Skill Set Go Edutech</small>
         </div>
+        <label className="registration-accept">
+          <input
+            type="checkbox"
+            required
+            checked={nameConfirmed}
+            onChange={(e) => setNameConfirmed(e.target.checked)}
+          />
+          <span>
+            I confirm that the name shown above is my official certificate name.
+          </span>
+        </label>
         <fieldset className="registration-policies">
           <legend>Review the current policy versions</legend>
           {policies.map((p) => (
@@ -204,7 +256,12 @@ export function CourseRegistrationForm({
               : "Continue to Portal"}
         </Button>
         <p role={message ? "alert" : "status"}>
-          {message || (!accepted ? "Review the listed policies and tick the acceptance checkbox to continue." : Object.keys(errors).length ? "Correct the details listed above to continue." : "Your course opens after your registration is saved.")}
+          {message ||
+            (!accepted
+              ? "Review the listed policies and tick the acceptance checkbox to continue."
+              : Object.keys(errors).length
+                ? "Correct the details listed above to continue."
+                : "Your course opens after your registration is saved.")}
         </p>
       </form>
     </Card>
