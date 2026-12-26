@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
+import { deliverCompletionEmails } from "@/lib/course-email-worker";
 import { accountAccess } from "@/lib/auth";
 import { courseSession } from "@/lib/course-data";
 import { certificateName, coursePortal } from "@/lib/course-model";
@@ -85,6 +87,7 @@ export async function courseStaffAction(
           ? "Check both titles, providers, durations and approved course destination links."
           : "Review was not saved. Add feedback for requested changes, or refresh if this record changed.",
     };
+  after(async () => { await deliverCompletionEmails(); });
   for (const path of [
     "/courses",
     "/courses/power-bi-applied-analytics",
@@ -109,6 +112,7 @@ export async function courseApprovalPolicyAction(
   });
   if (result.error)
     return { message: "Approval settings were not saved. Refresh and retry." };
+  after(async () => { await deliverCompletionEmails(); });
   revalidatePath("/admin/courses");
   revalidatePath(coursePortal);
   return {

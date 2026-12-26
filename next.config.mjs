@@ -1,6 +1,10 @@
 const config = {
   serverExternalPackages: ["pdfkit", "fontkit"],
   outputFileTracingIncludes: {
+    "/api/cron/course-completion-email": ["./assets/certificate/**/*"],
+    "/api/courses/uploads": ["./assets/certificate/**/*"],
+    "/admin/courses": ["./assets/certificate/**/*"],
+    "/admin/courses/exam": ["./assets/certificate/**/*"],
     "/api/internship/completion": ["./assets/certificate/**/*"],
     "/courses/power-bi-applied-analytics/certificate": [
       "./assets/certificate/**/*",

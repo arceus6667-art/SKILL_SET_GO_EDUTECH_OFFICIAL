@@ -1,5 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
+import { deliverCompletionEmails } from "@/lib/course-email-worker";
 import { accountAccess } from "@/lib/auth";
 import { sessionDb } from "@/lib/supabase/server";
 import { verifyExamFile } from "@/lib/exam-server";
@@ -123,6 +125,7 @@ export async function examStaffAction(
           ? error.message
           : "The change was not saved. Check the fields and refresh.",
     };
+  after(async () => { await deliverCompletionEmails(); });
   revalidatePath("/admin/courses/exam");
   revalidatePath(coursePortal);
   return { message: mode === "grade"

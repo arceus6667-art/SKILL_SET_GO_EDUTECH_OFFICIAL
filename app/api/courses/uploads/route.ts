@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
+import { deliverCompletionEmails } from "@/lib/course-email-worker";
 import { revalidatePath } from "next/cache";
 import { courseSession } from "@/lib/course-data";
 import { coursePortal } from "@/lib/course-model";
@@ -156,6 +157,7 @@ export async function POST(request: NextRequest) {
       },
       409,
     );
+  after(async () => { await deliverCompletionEmails(); });
   revalidatePath(coursePortal);
   revalidatePath("/admin/courses");
   return reply({
