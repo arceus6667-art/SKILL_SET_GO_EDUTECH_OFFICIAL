@@ -19,10 +19,16 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { GoogleSignIn } from "@/components/auth/forms";
 import { CertificateNameForm } from "@/components/course-forms";
+import { CourseExternal2Notice } from "@/components/course-external2-notice";
 import { CourseMilestones } from "@/components/course-milestones";
 import { signOut } from "@/app/login/actions";
 import { getCourseState, getPowerBi } from "@/lib/course-data";
-import { coursePortal, courseProgress } from "@/lib/course-model";
+import {
+  coursePortal,
+  courseProgress,
+  external2Course,
+  needsExternal2AlternativeNotice,
+} from "@/lib/course-model";
 import { hasGateway, sessionDb } from "@/lib/supabase/server";
 import "../../course.css";
 export const dynamic = "force-dynamic";
@@ -68,6 +74,11 @@ export default async function CoursePortalPage({
   } catch {}
   const progress = courseProgress(evidence, exam);
   const confirmed = Boolean(enrollment.name_confirmed_at);
+  const external2 = external2Course(course.config);
+  const showExternal2Notice =
+    confirmed &&
+    Boolean(external2) &&
+    needsExternal2AlternativeNotice(evidence, course.config);
   const firstMissing = progress.milestones.findIndex((complete) => !complete);
   const nextHref =
     firstMissing < 0
@@ -131,6 +142,12 @@ export default async function CoursePortalPage({
         </Card>
       ) : (
         <>
+          {showExternal2Notice && external2 && (
+            <CourseExternal2Notice
+              enrollmentId={enrollment.id}
+              course={external2}
+            />
+          )}
           <CourseProgressSummary>
             <Card className="course-progress-card">
               <div className="course-progress-heading">

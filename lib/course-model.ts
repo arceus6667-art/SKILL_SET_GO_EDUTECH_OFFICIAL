@@ -35,6 +35,7 @@ export type CourseConfig = {
     url: string;
   }[];
 };
+export type ExternalCourse = CourseConfig["external_courses"][number];
 export type CourseEnrollment = {
   course_id: string;
   id: string;
@@ -55,6 +56,35 @@ export type Evidence = {
   submitted_at: string;
 };
 export type ExamRecord = { status: string; passed_at: string | null };
+export function external2Course(
+  config: Pick<CourseConfig, "external_courses"> | null | undefined,
+): ExternalCourse | null {
+  return (
+    config?.external_courses.find((item) => item.slot === "external_2") ?? null
+  );
+}
+export function needsExternal2AlternativeNotice(
+  evidence: Pick<Evidence, "slot" | "status">[],
+  config: Pick<CourseConfig, "external_courses"> | null | undefined,
+): boolean {
+  const course = external2Course(config);
+  if (!course || course.provider !== "Simplilearn SkillUp") return false;
+  const record = evidence.find((item) => item.slot === "external_2");
+  return !record || record.status === "changes_requested";
+}
+export function externalProvidersSummary(
+  config: Pick<CourseConfig, "external_courses"> | null | undefined,
+): string {
+  const providers = (config?.external_courses ?? [])
+    .map((item) => item.provider.trim())
+    .filter(Boolean);
+  if (!providers.length) return "Two Simplilearn SkillUp courses";
+  const unique = [...new Set(providers)];
+  if (unique.length === 1 && providers.length === 2) {
+    return `Two ${unique[0]} courses`;
+  }
+  return unique.join(" + ");
+}
 export function courseProgress(
   evidence: Pick<Evidence, "slot" | "status">[],
   exam: ExamRecord | null,

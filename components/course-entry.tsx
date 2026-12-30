@@ -9,7 +9,7 @@ import {
 import { GoogleSignIn } from "@/components/auth/forms";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { coursePortal } from "@/lib/course-model";
+import { coursePortal, externalProvidersSummary } from "@/lib/course-model";
 import { courseSession, getPowerBi } from "@/lib/course-data";
 import { hasGateway } from "@/lib/supabase/server";
 
@@ -58,7 +58,7 @@ export async function CourseEntry() {
           </h2>
           <ul>
             {[
-              "Simplilearn SkillUp + Infosys Springboard",
+              externalProvidersSummary(course?.config),
               "Three practical assignments",
               "30 questions + a dashboard operation",
               "Progress saved to your Google account",

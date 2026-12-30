@@ -609,3 +609,69 @@
   .course-code { font-size:.85rem; padding:.75rem; }
   .store-price { font-size:1.8rem; }
 }
+
+.course-notice-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--navy) 58%, transparent);
+  backdrop-filter: blur(3px);
+}
+.course-notice-dialog {
+  width: min(560px, 100%);
+  padding: 1.75rem;
+  display: grid;
+  gap: 1rem;
+  box-shadow: 0 20px 44px #101c2e40;
+}
+.course-notice-dialog:focus {
+  outline: none;
+}
+.course-notice-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.course-notice-dialog h2 {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+}
+.course-notice-dialog > p {
+  color: var(--muted-foreground);
+}
+.course-notice-course {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1rem 1.15rem;
+  background: var(--hero);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+.course-notice-course strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--foreground);
+}
+.course-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  padding-top: 0.35rem;
+}
+@media (max-width: 760px) {
+  .course-notice-dialog {
+    padding: 1.25rem;
+  }
+  .course-notice-actions {
+    flex-direction: column;
+  }
+  .course-notice-actions .button {
+    width: 100%;
+    min-height: 48px;
+    white-space: normal;
+  }
+}

@@ -2,7 +2,10 @@ import { PGlite } from "@electric-sql/pglite";
 import fs from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { taskChecks } from "../../lib/course-tasks.ts";
-export async function courseTestDb({ legacyStore = false } = {}) {
+export async function courseTestDb({
+  legacyStore = false,
+  skipExternal2 = false,
+} = {}) {
   const db = new PGlite();
   await db.exec(`create role anon;create role authenticated;create schema auth;create schema storage;
  create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);create table auth.identities(user_id uuid,provider text);
@@ -26,6 +29,7 @@ export async function courseTestDb({ legacyStore = false } = {}) {
     "20261221000200_published_results_leaderboard.sql",
     "20261221000300_grade_publication_guard.sql",
     "20261221000400_course_enrollment_approval.sql",
+    ...(skipExternal2 ? [] : ["20261230203000_replace_second_power_bi_course.sql"]),
   ]) {
     if (legacyStore && file.endsWith("course_optional_store.sql"))
       await db.exec(
