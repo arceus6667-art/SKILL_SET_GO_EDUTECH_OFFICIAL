@@ -1,4 +1,5 @@
 import "server-only";
+import { cookies } from "next/headers";
 import { cache } from "react";
 import { sessionDb } from "@/lib/supabase/server";
 import {
@@ -7,6 +8,9 @@ import {
 } from "@/lib/navigation-model";
 export const navigationSession = cache(
   async (mutable = false): Promise<NavigationState> => {
+    const jar = await cookies();
+    if (!jar.getAll().some((cookie) => cookie.name.startsWith("sb-")))
+      return { kind: "public", key: "guest" };
     const db = await sessionDb(mutable);
     if (!db) return { kind: "loading", key: "unavailable" };
     return resolveNavigation(db);

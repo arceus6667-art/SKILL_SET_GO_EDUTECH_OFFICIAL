@@ -31,7 +31,8 @@ export function CourseAcademicProvider({
     [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const revision = useRef(academicRevision(initial)),
-    running = useRef<Promise<void> | null>(null);
+    running = useRef<Promise<void> | null>(null),
+    lastRefresh = useRef(0);
   const router = useRouter();
   const [, startTransition] = useTransition();
   const refresh = useCallback(() => {
@@ -47,6 +48,7 @@ export function CourseAcademicProvider({
           );
         const fresh = (await response.json()) as AcademicStatus;
         const next = academicRevision(fresh);
+        lastRefresh.current = Date.now();
         setStatus(fresh);
         setError("");
         if (next !== revision.current) {
@@ -68,19 +70,23 @@ export function CourseAcademicProvider({
     return running.current;
   }, [router]);
   useEffect(() => {
-    const update = () => {
-      if (document.visibilityState === "visible") void refresh();
+    const update = (force = false) => {
+      if (document.visibilityState !== "visible") return;
+      if (!force && Date.now() - lastRefresh.current < 10000) return;
+      void refresh();
     };
-    update();
-    const timer = setInterval(update, 20000);
-    window.addEventListener("focus", update);
-    document.addEventListener("visibilitychange", update);
+    if (initial) lastRefresh.current = Date.now();
+    else update(true);
+    const timer = setInterval(() => update(true), 45000);
+    const onFocus = () => update(false);
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onFocus);
     return () => {
       clearInterval(timer);
-      window.removeEventListener("focus", update);
-      document.removeEventListener("visibilitychange", update);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onFocus);
     };
-  }, [refresh]);
+  }, [initial, refresh]);
   return (
     <Context.Provider value={{ status, refresh, error }}>
       {notice && (

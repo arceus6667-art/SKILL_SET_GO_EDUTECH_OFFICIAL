@@ -29,7 +29,7 @@ export async function signIn(
 ): Promise<AuthState> {
   const db = await sessionDb(true);
   if (!db) return { message: "Sign-in is temporarily unavailable." };
-  const limited = await gateway("auth");
+  const limited = await gateway(mode === "google" ? "auth_oauth" : "auth");
   if (limited.status !== "ok")
     return {
       message:

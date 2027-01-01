@@ -115,11 +115,11 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  if ((await accountAccess(true)).status === "password")
+  const access = await accountAccess(true);
+  if (access.status === "password")
     return reply({ destination: "/auth/password" });
   const returnTo = courseReturn(jar.get(courseReturnCookie)?.value);
   if (returnTo && jar.get(flowCookie)?.value !== "staff") {
-    const access = await accountAccess(true);
     if (["admin", "reviewer", "mfa"].includes(access.status)) {
       jar.delete(courseReturnCookie);
       jar.delete(flowCookie);
@@ -154,7 +154,6 @@ export async function POST(request: NextRequest) {
     });
   }
   jar.delete(courseReturnCookie);
-  const access = await accountAccess(true);
   if (
     jar.get(flowCookie)?.value !== "staff" &&
     !["admin", "reviewer", "mfa", "suspended"].includes(access.status)

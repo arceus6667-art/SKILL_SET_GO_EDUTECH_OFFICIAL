@@ -29,18 +29,21 @@ export function SessionNavigationProvider({
   const path = usePathname(),
     router = useRouter(),
     [state, setState] = useState(initial),
-    sequence = useRef(0);
+    sequence = useRef(0),
+    mountedPath = useRef<string | null>(null),
+    lastChecked = useRef(0);
   useLayoutEffect(() => {
     delete document.documentElement.dataset.navigationPending;
   }, [state]);
   useEffect(() => {
     let alive = true;
     let refreshing = false;
-    const refresh = async () => {
+    const refresh = async (blocking: boolean, force: boolean) => {
       if (refreshing) return;
+      if (!force && Date.now() - lastChecked.current < 15000) return;
       refreshing = true;
       const request = ++sequence.current;
-      document.documentElement.dataset.navigationPending = "true";
+      if (blocking) document.documentElement.dataset.navigationPending = "true";
       try {
         const response = await fetch("/api/navigation", {
           cache: "no-store",
@@ -49,6 +52,7 @@ export function SessionNavigationProvider({
         });
         if (!response.ok) throw Error("Session unavailable");
         const next = (await response.json()) as NavigationState;
+        lastChecked.current = Date.now();
         if (alive && request === sequence.current) {
           setState(next);
           const destination = next.kind === "public" && courseWorkspacePath(path)
@@ -56,35 +60,45 @@ export function SessionNavigationProvider({
           if (destination) router.replace(destination);
         }
       } catch {
-        if (alive && request === sequence.current)
+        if (alive && request === sequence.current && blocking)
           setState({ kind: "loading", key: "unavailable" });
       } finally {
         refreshing = false;
+        if (blocking) delete document.documentElement.dataset.navigationPending;
       }
     };
     const hide = () => {
       document.documentElement.dataset.navigationPending = "true";
     };
-    const show = () => {
-      void refresh();
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) void refresh(true, true);
     };
-    const visible = () => {
-      if (document.visibilityState === "visible") show();
+    const onFocus = () => {
+      void refresh(false, false);
+    };
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void refresh(false, false);
     };
     window.addEventListener("pagehide", hide);
-    window.addEventListener("pageshow", show);
-    window.addEventListener("focus", show);
-    document.addEventListener("visibilitychange", visible);
-    // Revalidate cached App Router layouts and cross-tab authentication on every route.
-    void refresh();
+    window.addEventListener("pageshow", onPageShow);
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisible);
+    const isInitialMount = mountedPath.current === null;
+    mountedPath.current = path;
+    if (isInitialMount && initial.kind !== "loading") {
+      lastChecked.current = Date.now();
+    } else {
+      // Revalidate cached App Router layouts across client-side navigations or unknown initial state.
+      void refresh(initial.kind === "loading", true);
+    }
     return () => {
       alive = false;
       window.removeEventListener("pagehide", hide);
-      window.removeEventListener("pageshow", show);
-      window.removeEventListener("focus", show);
-      document.removeEventListener("visibilitychange", visible);
+      window.removeEventListener("pageshow", onPageShow);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [path, router]);
+  }, [initial.kind, path, router]);
   const destination = state.kind === "public" && courseWorkspacePath(path)
     ? "/courses" : workspaceRedirect(state, path);
   useEffect(() => {

@@ -1,13 +1,23 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { resolveNavigation } from "@/lib/navigation-server";
-import { workspaceRedirect } from "@/lib/navigation-model";
+import { authTransitionPath, workspaceRedirect } from "@/lib/navigation-model";
 
 export async function proxy(request: NextRequest) {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_PUBLISHABLE_KEY;
   let response = NextResponse.next({ request });
-  if (!url || !key) return response;
+  const pathname = request.nextUrl.pathname;
+  if (
+    !url ||
+    !key ||
+    authTransitionPath(pathname) ||
+    pathname === "/auth/session" ||
+    !request.cookies.getAll().some((cookie) => cookie.name.startsWith("sb-"))
+  ) {
+    response.headers.set("Cache-Control", "private, no-store");
+    return response;
+  }
 
   const supabase = createServerClient(url, key, {
     cookieOptions: {
@@ -27,7 +37,7 @@ export async function proxy(request: NextRequest) {
     },
   });
   const navigation = await resolveNavigation(supabase);
-  const destination = workspaceRedirect(navigation, request.nextUrl.pathname);
+  const destination = workspaceRedirect(navigation, pathname);
   if (destination) {
     const target = new URL(destination, request.url);
     const redirect = NextResponse.redirect(target);
