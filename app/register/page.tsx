@@ -27,6 +27,7 @@ export default async function Register({ searchParams }: { searchParams: Promise
 
   return <ContentPage label="Internship enrollment" title={selected?.title ?? "Get started"} description={message}>
     <Image className="registration-logo" src="/logo.webp" alt="Skill Set Go Edutech" width={110} height={110} />
+    <p className="availability-message">Enrolling in the <strong>Power BI Applied Analytics</strong> course? <Link className="back-link" href="/courses">Sign in with Google on the Courses page</Link> instead of this internship form.</p>
     {existingApplication && <p className="availability-message">Already applied in this browser? <Link className="back-link" href="/payment/return">Resume checkout or check payment status</Link>.</p>}
     <form className="selection-form" action="/register" method="get">
       <label htmlFor="domain">Internship domain</label>

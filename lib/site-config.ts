@@ -13,6 +13,27 @@ function httpsUrl(value?: string) {
 
 export const siteUrl = httpsUrl(process.env.SITE_URL) ?? "https://skillsetgoedu.in";
 
+export function isTrustedSameOrigin(request: {
+  nextUrl: { origin: string };
+  headers: { get(name: string): string | null };
+}): boolean {
+  const allowed = [request.nextUrl.origin, new URL(siteUrl).origin];
+  const origin = request.headers.get("origin");
+  if (origin !== null) return allowed.includes(origin);
+  const fetchSite = request.headers.get("sec-fetch-site");
+  if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "none")
+    return false;
+  const referer = request.headers.get("referer");
+  if (referer) {
+    try {
+      return allowed.includes(new URL(referer).origin);
+    } catch {
+      return false;
+    }
+  }
+  return fetchSite === "same-origin";
+}
+
 const batch: Batch = {
   id: process.env.SSG_BATCH_ID?.trim() || "SSG-DEC-2026",
   startsAt: process.env.SSG_BATCH_START_AT || "2026-12-15T00:00:00+05:30",

@@ -96,6 +96,11 @@ export function CourseRegistrationForm({
         document.getElementById("registration-confirm-all")?.focus();
         return;
       }
+      if (policies.length !== 3) {
+        setMessage(
+          "The current policies could not be loaded. Refresh this page and try again.",
+        );
+      }
       return;
     }
     lock.current = true;

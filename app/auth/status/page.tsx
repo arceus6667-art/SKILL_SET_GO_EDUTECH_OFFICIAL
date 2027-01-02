@@ -25,8 +25,8 @@ export default async function Status() {
     <p>Your enrollment is approved. Continue with your Google account to restore course access and complete or correct any required registration details.</p>
     <GoogleSignIn enabled={hasGateway} returnTo={coursePortal} />
   </ContentPage>;
-  return <ContentPage label="Account details" title="Complete your enrollment details">
-    <p>Your account is signed in. Open the course registration form to enter or correct your official name and required details. The form explains each missing or invalid field; you do not need to wait for manual course approval.</p>
-    <Button asChild variant="accent"><Link href={courseRegistration}>Open course registration</Link></Button>
+  return <ContentPage label="Course access" title="Continue with Google to open your course">
+    <p>Power BI Applied Analytics requires Google sign-in. Continue with your Google account below to open registration or enter your course portal immediately.</p>
+    <GoogleSignIn enabled={hasGateway} returnTo={coursePortal} />
   </ContentPage>;
 }

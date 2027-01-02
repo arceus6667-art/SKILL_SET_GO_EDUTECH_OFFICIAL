@@ -55,6 +55,12 @@ export function SignInForms({
         </p>
       )}
       <GoogleSignIn staff={staff} enabled={enabled} />
+      {!staff && (
+        <p className="auth-feedback">
+          Power BI course students: use <strong>Continue with Google</strong>{" "}
+          above to enter registration and your course portal.
+        </p>
+      )}
       <p className="auth-divider">or use your email</p>
       <div className="auth-modes" role="group" aria-label="Sign-in method">
         <Button

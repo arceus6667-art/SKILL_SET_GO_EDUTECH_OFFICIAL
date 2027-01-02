@@ -49,6 +49,8 @@ test("Registration accepts exactly ten phone digits and Unicode names without op
   assert.equal(registrationDetails(details).phone, "9876543210");
   assert.equal(registrationDetails(details).name, details.name);
   assert.equal(normalizePhoneInput("+91 98765-43210"), "9876543210");
+  assert.equal(normalizePhoneInput("+91 09876543210"), "9876543210");
+  assert.equal(normalizePhoneInput("0091 9876543210"), "9876543210");
   assert.equal(normalizePhoneInput("09876543210"), "9876543210");
   assert.equal(normalizePhoneInput("98765432109"), "98765432109");
   assert.equal(
@@ -63,10 +65,20 @@ test("Registration accepts exactly ten phone digits and Unicode names without op
     "https://www.linkedin.com/in/test-user",
   );
   assert.equal(
+    normalizeLinkedinInput("https://m.linkedin.com/in/test-user/en/"),
+    "https://www.linkedin.com/in/test-user",
+  );
+  assert.equal(
+    normalizeLinkedinInput("https://www.linkedin.com/mwlite/in/test-user?trk=public"),
+    "https://www.linkedin.com/in/test-user",
+  );
+  assert.equal(
     normalizeLinkedinInput("linkedin.com/in/test-user"),
     "https://www.linkedin.com/in/test-user",
   );
-  assert.equal(normalizeLinkedinInput(""), "");
+  for (const placeholder of ["", "NA", "N/A", "None", "nil", "-", "Don't have"]) {
+    assert.equal(normalizeLinkedinInput(placeholder), "", placeholder);
+  }
   assert.equal(
     registrationDetails({
       ...details,

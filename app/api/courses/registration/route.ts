@@ -6,18 +6,14 @@ import {
   registrationDetails,
   registrationErrors,
 } from "@/lib/course-registration";
-import { siteUrl } from "@/lib/site-config";
+import { isTrustedSameOrigin } from "@/lib/site-config";
 export async function POST(request: NextRequest) {
   const reply = (body: object, status = 200) =>
     NextResponse.json(body, {
       status,
       headers: { "Cache-Control": "private, no-store" },
     });
-  if (
-    ![request.nextUrl.origin, new URL(siteUrl).origin].includes(
-      request.headers.get("origin") ?? "",
-    )
-  )
+  if (!isTrustedSameOrigin(request))
     return reply(
       { error: "The registration request could not be verified." },
       403,

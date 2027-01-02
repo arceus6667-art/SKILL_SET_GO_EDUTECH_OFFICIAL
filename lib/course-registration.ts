@@ -67,24 +67,44 @@ export const policyLinks = {
 };
 export function normalizePhoneInput(value: unknown): string {
   const digits = String(value ?? "").replace(/\D/g, "");
+  if (digits.length === 14 && digits.startsWith("0091")) return digits.slice(4);
+  if (digits.length === 13 && digits.startsWith("910")) return digits.slice(3);
   if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
   if (digits.length === 11 && digits.startsWith("0")) return digits.slice(1);
   return digits;
 }
+const emptyLinkedinPlaceholders = new Set([
+  "na",
+  "n/a",
+  "none",
+  "nil",
+  "no",
+  "-",
+  "--",
+  "not available",
+  "not applicable",
+  "dont have",
+  "don't have",
+]);
 export function normalizeLinkedinInput(value: unknown): string {
   let text = String(value ?? "").trim();
-  if (!text) return "";
-  if (/^(www\.|in\.)?linkedin\.com\/in\//i.test(text)) {
+  if (!text || emptyLinkedinPlaceholders.has(text.toLowerCase())) return "";
+  if (/^([a-z]{1,3}\.)?linkedin\.com\/(mwlite\/)?in\//i.test(text)) {
     text = "https://" + text;
   }
   try {
     const parsed = new URL(text);
     if (
       (parsed.protocol === "https:" || parsed.protocol === "http:") &&
-      /^(www\.|in\.)?linkedin\.com$/i.test(parsed.hostname) &&
-      /^\/in\/[A-Za-z0-9_%.-]+\/?$/.test(parsed.pathname)
+      /^([a-z]{1,3}\.)?linkedin\.com$/i.test(parsed.hostname)
     ) {
-      return `https://www.linkedin.com${parsed.pathname.replace(/\/$/, "")}`;
+      const cleanedPath = parsed.pathname
+        .replace(/^\/mwlite(?=\/in\/)/i, "")
+        .replace(/\/[a-z]{2}(?:-[a-z]{2})?\/?$/i, "")
+        .replace(/\/+$/, "");
+      if (/^\/in\/[A-Za-z0-9_%.-]+$/.test(cleanedPath)) {
+        return `https://www.linkedin.com${cleanedPath}`;
+      }
     }
   } catch {}
   return text;

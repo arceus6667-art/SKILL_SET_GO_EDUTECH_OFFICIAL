@@ -6,7 +6,7 @@ import {
   flowCookie,
   recoveryCookie,
 } from "@/lib/auth";
-import { siteUrl } from "@/lib/site-config";
+import { isTrustedSameOrigin } from "@/lib/site-config";
 import { sessionDb } from "@/lib/supabase/server";
 import { courseReturn, courseReturnCookie } from "@/lib/course-model";
 import { courseRegistration } from "@/lib/course-registration";
@@ -28,11 +28,7 @@ export async function POST(request: NextRequest) {
       status,
       headers: { "Cache-Control": "no-store" },
     });
-  if (
-    ![request.nextUrl.origin, new URL(siteUrl).origin].includes(
-      request.headers.get("origin") ?? "",
-    )
-  )
+  if (!isTrustedSameOrigin(request))
     return reply({ error: "Sign-in request could not be verified." }, 403);
   const input = await request.json().catch(() => null);
   if (!input || typeof input !== "object")
