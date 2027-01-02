@@ -1,7 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { courseTestDb } from "./support/course-db.mjs";
-import { registrationDetails, registrationErrors } from "../lib/course-registration.ts";
+import {
+  normalizeLinkedinInput,
+  normalizePhoneInput,
+  registrationDetails,
+  registrationErrors,
+} from "../lib/course-registration.ts";
 import {
   workspaceNavigation,
   workspaceHome,
@@ -43,6 +48,32 @@ test("Registration accepts exactly ten phone digits and Unicode names without op
   assert.deepEqual(registrationErrors(details),{});
   assert.equal(registrationDetails(details).phone, "9876543210");
   assert.equal(registrationDetails(details).name, details.name);
+  assert.equal(normalizePhoneInput("+91 98765-43210"), "9876543210");
+  assert.equal(normalizePhoneInput("09876543210"), "9876543210");
+  assert.equal(normalizePhoneInput("98765432109"), "98765432109");
+  assert.equal(
+    registrationDetails({
+      ...details,
+      phone: normalizePhoneInput("98765432109"),
+    }),
+    null,
+  );
+  assert.equal(
+    normalizeLinkedinInput("https://in.linkedin.com/in/test-user/?utm_source=share"),
+    "https://www.linkedin.com/in/test-user",
+  );
+  assert.equal(
+    normalizeLinkedinInput("linkedin.com/in/test-user"),
+    "https://www.linkedin.com/in/test-user",
+  );
+  assert.equal(normalizeLinkedinInput(""), "");
+  assert.equal(
+    registrationDetails({
+      ...details,
+      linkedin: normalizeLinkedinInput("https://evil.invalid/profile"),
+    }),
+    null,
+  );
   for (const invalid of [
     { phone: "+919876543210" },
     { phone: "919876543210" },

@@ -156,12 +156,34 @@ export async function POST(request: NextRequest) {
   jar.delete(courseReturnCookie);
   if (
     jar.get(flowCookie)?.value !== "staff" &&
-    !["admin", "reviewer", "mfa", "suspended"].includes(access.status)
+    ![
+      "admin",
+      "reviewer",
+      "mfa",
+      "suspended",
+      "signed-out",
+      "unavailable",
+    ].includes(access.status)
   ) {
-    const course = await db.rpc("ssg_course_registration", {
+    let course = await db.rpc("ssg_course_registration", {
       p_action: "state",
       p_data: {},
     });
+    if (
+      (course.error || !course.data?.enrollment_id) &&
+      (access.status === "new" || access.status === "pending")
+    ) {
+      const enrolled = await db.rpc("ssg_course_action", {
+        p_action: "enroll",
+        p_data: {},
+      });
+      if (!enrolled.error && enrolled.data?.id) {
+        course = await db.rpc("ssg_course_registration", {
+          p_action: "state",
+          p_data: {},
+        });
+      }
+    }
     if (!course.error && course.data?.enrollment_id) {
       jar.delete(flowCookie);
       return reply({

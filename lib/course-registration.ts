@@ -65,6 +65,30 @@ export const policyLinks = {
   refund: { label: "Refund Policy", href: "/refund-policy" },
   terms: { label: "Terms and Conditions", href: "/terms-and-conditions" },
 };
+export function normalizePhoneInput(value: unknown): string {
+  const digits = String(value ?? "").replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+  if (digits.length === 11 && digits.startsWith("0")) return digits.slice(1);
+  return digits;
+}
+export function normalizeLinkedinInput(value: unknown): string {
+  let text = String(value ?? "").trim();
+  if (!text) return "";
+  if (/^(www\.|in\.)?linkedin\.com\/in\//i.test(text)) {
+    text = "https://" + text;
+  }
+  try {
+    const parsed = new URL(text);
+    if (
+      (parsed.protocol === "https:" || parsed.protocol === "http:") &&
+      /^(www\.|in\.)?linkedin\.com$/i.test(parsed.hostname) &&
+      /^\/in\/[A-Za-z0-9_%.-]+\/?$/.test(parsed.pathname)
+    ) {
+      return `https://www.linkedin.com${parsed.pathname.replace(/\/$/, "")}`;
+    }
+  } catch {}
+  return text;
+}
 export function registrationDetails(
   value: Record<string, unknown>,
 ): RegistrationDetails | null {

@@ -19,6 +19,8 @@ export default async function Status() {
   ]);
   if(profile.data?.status==='suspended') return <ContentPage label="Account access" title="Account access is restricted"><p>Contact staff to resolve the restriction on this account.</p><Button asChild variant="outline"><Link href="/contact">Contact support</Link></Button></ContentPage>;
   if(['admin','reviewer','mfa','course','registration','student'].includes(nav.kind)) redirect(workspaceHome(nav));
+  const enrolled = await db.rpc('ssg_course_action', { p_action: 'enroll', p_data: {} });
+  if (!enrolled.error && enrolled.data?.id) redirect(courseRegistration);
   if(course.data) return <ContentPage label="Enrollment approved" title="Continue to your course">
     <p>Your enrollment is approved. Continue with your Google account to restore course access and complete or correct any required registration details.</p>
     <GoogleSignIn enabled={hasGateway} returnTo={coursePortal} />

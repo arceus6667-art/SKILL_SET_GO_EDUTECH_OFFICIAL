@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { courseSession } from "@/lib/course-data";
 import {
+  normalizeLinkedinInput,
+  normalizePhoneInput,
   registrationDetails,
   registrationErrors,
 } from "@/lib/course-registration";
@@ -21,9 +23,17 @@ export async function POST(request: NextRequest) {
       403,
     );
   const input = await request.json().catch(() => null);
+  const normalizedInput =
+    input && typeof input === "object"
+      ? {
+          ...input,
+          phone: normalizePhoneInput(input.phone),
+          linkedin: normalizeLinkedinInput(input.linkedin),
+        }
+      : null;
   const details =
-    input && JSON.stringify(input).length <= 12000
-      ? registrationDetails(input)
+    normalizedInput && JSON.stringify(normalizedInput).length <= 12000
+      ? registrationDetails(normalizedInput)
       : null;
   if (
     !details ||
@@ -35,7 +45,7 @@ export async function POST(request: NextRequest) {
     return reply(
       {
         error: !details
-          ? Object.values(registrationErrors(input ?? {})).join(" ") ||
+          ? Object.values(registrationErrors(normalizedInput ?? {})).join(" ") ||
             "Complete the required registration details."
           : "Confirm your official certificate name and accept the listed policy versions before continuing.",
       },

@@ -4,12 +4,25 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { coursePortal } from "@/lib/course-model";
 import {
+  normalizeLinkedinInput,
+  normalizePhoneInput,
   policyLinks,
   registrationDetails,
   registrationErrors,
   type RegistrationState,
   type RegistrationDetails,
 } from "@/lib/course-registration";
+
+const requiredFieldKeys: (keyof RegistrationDetails)[] = [
+  "name",
+  "phone",
+  "country",
+  "institution",
+  "degree",
+  "specialization",
+  "academic_year",
+];
+
 export function CourseRegistrationForm({
   initial,
 }: {
@@ -17,40 +30,74 @@ export function CourseRegistrationForm({
 }) {
   const [details, setDetails] = useState<RegistrationDetails>({
     name: initial.name ?? "",
-    phone: initial.profile.phone?.replace(/^\+91(?=[0-9]{10}$)/, "") ?? "",
+    phone: normalizePhoneInput(initial.profile.phone),
     country: initial.profile.country ?? "",
     institution: initial.profile.institution ?? "",
     degree: initial.profile.degree ?? "",
     specialization: initial.profile.specialization ?? "",
     academic_year: initial.profile.academic_year ?? "",
-    linkedin: initial.profile.linkedin ?? "",
+    linkedin: normalizeLinkedinInput(initial.profile.linkedin),
   });
   const [policies, setPolicies] = useState(initial.policies),
-    [accepted, setAccepted] = useState(false),
-    [nameConfirmed, setNameConfirmed] = useState(false),
+    [confirmed, setConfirmed] = useState(false),
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState("");
   const lock = useRef(false);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
-  const errors = registrationErrors(details);
+  const normalizedDetails: RegistrationDetails = {
+    ...details,
+    phone: normalizePhoneInput(details.phone),
+    linkedin: normalizeLinkedinInput(details.linkedin),
+  };
+  const errors = registrationErrors(normalizedDetails);
   const valid =
-    Boolean(registrationDetails(details)) &&
-    accepted &&
-    nameConfirmed &&
+    Boolean(registrationDetails(normalizedDetails)) &&
+    confirmed &&
     policies.length === 3;
   const labels: [keyof RegistrationDetails, string, string, number][] = [
-    ["name", "Official certificate name", "text", 160],
-    ["phone", "Phone number", "tel", 10],
-    ["country", "Country", "text", 80],
-    ["institution", "College or institution", "text", 180],
-    ["degree", "Degree", "text", 120],
-    ["specialization", "Specialization", "text", 120],
-    ["academic_year", "Academic year", "text", 40],
+    ["name", "Official certificate name *", "text", 160],
+    ["phone", "Phone number (10 digits) *", "tel", 20],
+    ["country", "Country *", "text", 80],
+    ["institution", "College or institution *", "text", 180],
+    ["degree", "Degree *", "text", 120],
+    ["specialization", "Specialization *", "text", 120],
+    ["academic_year", "Academic year *", "text", 40],
     ["linkedin", "LinkedIn profile URL (optional)", "url", 1000],
   ];
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (lock.current || !valid) return;
+    if (lock.current) return;
+    if (!valid) {
+      setTouched({
+        name: true,
+        phone: true,
+        country: true,
+        institution: true,
+        degree: true,
+        specialization: true,
+        academic_year: true,
+        linkedin: true,
+      });
+      const firstInvalid = [...requiredFieldKeys, "linkedin"].find(
+        (key) => errors[key as keyof RegistrationDetails],
+      );
+      if (firstInvalid) {
+        setMessage(
+          errors[firstInvalid as keyof RegistrationDetails] ??
+            "Please complete all required fields.",
+        );
+        document.getElementById(`registration-${firstInvalid}`)?.focus();
+        return;
+      }
+      if (!confirmed) {
+        setMessage(
+          "Tick the confirmation checkbox below to complete registration and open your portal.",
+        );
+        document.getElementById("registration-confirm-all")?.focus();
+        return;
+      }
+      return;
+    }
     lock.current = true;
     setBusy(true);
     setMessage("");
@@ -59,9 +106,9 @@ export function CourseRegistrationForm({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...details,
-          name_confirmed: nameConfirmed,
-          accepted,
+          ...normalizedDetails,
+          name_confirmed: confirmed,
+          accepted: confirmed,
           policy_ids: policies.map((p) => p.id),
         }),
       });
@@ -69,7 +116,7 @@ export function CourseRegistrationForm({
       if (!response.ok) {
         if (result.policies) {
           setPolicies(result.policies);
-          setAccepted(false);
+          setConfirmed(false);
         }
         throw Error(
           result.error || "Your registration could not be saved. Please retry.",
@@ -90,13 +137,13 @@ export function CourseRegistrationForm({
     <Card className="course-panel registration-card">
       <p className="eyebrow">Enrollment approved</p>
       <p>
-        <strong>Edit your profile to proceed.</strong> Your course place is
-        active. Confirm your official name and correct the required details
-        below to open your portal.
+        <strong>Complete your profile to enter the portal.</strong> Fill in all
+        required fields below (LinkedIn is optional), tick the single
+        confirmation checkbox, and your course opens immediately.
       </p>
       {Object.keys(errors).length > 0 && (
         <div className="registration-issues" role="status">
-          <strong>Details to complete or correct</strong>
+          <strong>Required details to complete</strong>
           <ul>
             {Object.entries(errors).map(([key, error]) => (
               <li key={key}>
@@ -106,7 +153,7 @@ export function CourseRegistrationForm({
           </ul>
         </div>
       )}
-      <form onSubmit={submit} className="registration-form">
+      <form onSubmit={submit} className="registration-form" noValidate>
         <div className="registration-fields">
           <label>
             Google email
@@ -129,12 +176,23 @@ export function CourseRegistrationForm({
                 type={type}
                 value={details[key]}
                 onChange={(e) => {
-                  setDetails((d) => ({ ...d, [key]: e.target.value }));
-                  if (key === "name") setNameConfirmed(false);
+                  const next =
+                    key === "phone"
+                      ? normalizePhoneInput(e.target.value)
+                      : e.target.value;
+                  setDetails((d) => ({ ...d, [key]: next }));
                 }}
                 required={key !== "linkedin"}
                 readOnly={key === "name" && initial.issued_name_locked}
-                onBlur={() => setTouched((old) => ({ ...old, [key]: true }))}
+                onBlur={() => {
+                  if (key === "linkedin") {
+                    setDetails((d) => ({
+                      ...d,
+                      linkedin: normalizeLinkedinInput(d.linkedin),
+                    }));
+                  }
+                  setTouched((old) => ({ ...old, [key]: true }));
+                }}
                 aria-invalid={touched[key] && Boolean(errors[key])}
                 aria-describedby={
                   touched[key] && errors[key]
@@ -186,7 +244,7 @@ export function CourseRegistrationForm({
               )}
               {key === "phone" && (
                 <small>
-                  Enter your 10-digit phone number. No country code needed.
+                  Enter your 10-digit phone number (no country code needed).
                 </small>
               )}
             </label>
@@ -199,19 +257,8 @@ export function CourseRegistrationForm({
           </strong>
           <small>Power BI Applied Analytics · Skill Set Go Edutech</small>
         </div>
-        <label className="registration-accept">
-          <input
-            type="checkbox"
-            required
-            checked={nameConfirmed}
-            onChange={(e) => setNameConfirmed(e.target.checked)}
-          />
-          <span>
-            I confirm that the name shown above is my official certificate name.
-          </span>
-        </label>
         <fieldset className="registration-policies">
-          <legend>Review the current policy versions</legend>
+          <legend>Policies &amp; final confirmation</legend>
           {policies.map((p) => (
             <p key={p.id}>
               <a
@@ -238,30 +285,32 @@ export function CourseRegistrationForm({
           )}
           <label className="registration-accept">
             <input
+              id="registration-confirm-all"
               type="checkbox"
-              checked={accepted}
-              onChange={(e) => setAccepted(e.target.checked)}
+              checked={confirmed}
+              onChange={(e) => setConfirmed(e.target.checked)}
               required
             />
             <span>
-              I have reviewed and accept the policy versions listed above.
+              I confirm that my official certificate name and required details
+              above are accurate, and I accept the policy versions listed above.
             </span>
           </label>
         </fieldset>
-        <Button type="submit" variant="accent" disabled={!valid || busy}>
+        <Button type="submit" variant="accent" disabled={busy}>
           {busy
             ? "Saving registration…"
             : message
-              ? "Retry · Continue to Portal"
-              : "Continue to Portal"}
+              ? "Retry · Complete Registration & Enter Portal"
+              : "Complete Registration & Enter Portal"}
         </Button>
         <p role={message ? "alert" : "status"}>
           {message ||
-            (!accepted
-              ? "Review the listed policies and tick the acceptance checkbox to continue."
-              : Object.keys(errors).length
-                ? "Correct the details listed above to continue."
-                : "Your course opens after your registration is saved.")}
+            (Object.keys(errors).length
+              ? "Fill in all required fields above (LinkedIn is optional)."
+              : !confirmed
+                ? "Tick the single confirmation checkbox above to complete registration."
+                : "Ready! Click the button above to enter your course portal immediately.")}
         </p>
       </form>
     </Card>
